@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선긋기 CS — 1인 사장님 전용 5초 CS 방패</title>
+  <meta name="description" content="진상 고객의 억지 환불·노쇼 메시지를 붙여넣으면 소비자분쟁해결기준 요약과 강도별 실전 거절 답변 3종을 5초 만에 만들어 드립니다." />
+  <meta property="og:title" content="선긋기 CS — 감정 쓰지 말고 5초 만에 선 그으세요" />
+  <meta property="og:description" content="무조건 죄송하다는 로봇 말투는 끝! 회원가입 없이 법적 근거 요약 + 강도별 거절 답변 3종 즉시 생성." />
+  <meta name="theme-color" content="#142422" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Pretendard Variable"', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            canvas: '#F6F5F1',
+            surface: '#FFFFFF',
+            'surface-subtle': '#EFECE6',
+            'sidebar-bg': '#142422',
+            'sidebar-hover': '#1D3330',
+            'sidebar-active': '#233E3A',
+            'border-default': '#E5E2DC',
+            'border-strong': '#CFC9BE',
+            'ink-primary': '#181B1A',
+            'ink-secondary': '#4E5653',
+            'ink-muted': '#7D8581',
+            'brand-primary': '#0F5C52',
+            'brand-primary-hover': '#0B473F',
+            'brand-tint': '#E7F2F0',
+            'shield-brass': '#9A6B16',
+            'shield-tint': '#FBF7EC',
+            'shield-border': '#E8D8B5',
+            'tone-gentle': '#1E6B52',
+            'tone-gentle-tint': '#ECF6F2',
+            'tone-firm': '#1E3A5F',
+            'tone-firm-tint': '#EEF3F9',
+            'tone-legal': '#8C2D2D',
+            'tone-legal-tint': '#FDF1F1',
+          },
+          boxShadow: {
+            'card': '0 1px 3px rgba(20, 36, 34, 0.04), 0 8px 24px rgba(20, 36, 34, 0.03)',
+            'floating': '0 16px 40px rgba(20, 36, 34, 0.16)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: #F6F5F1;
+      color: #181B1A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in-card {
+      animation: fadeSlideUp 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row selection:bg-brand-tint selection:text-brand-primary">
+
+  <!-- Desktop Left Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-sidebar-bg text-[#F4F6F5] border-r border-[#1F3532] z-30">
+    <!-- Brand Logo -->
+    <div class="px-5 pt-6 pb-5 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-brand-primary flex items-center justify-center shadow-inner border border-white/15">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V7l7-4z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12.2l1.8 1.8 3.4-3.6" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-[16px] font-bold tracking-tight leading-tight flex items-center gap-1.5">
+            선긋기 CS
+            <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white/10 text-[#A7D7CE]">FREE</span>
+          </div>
+          <p class="text-[11.5px] text-[#9CB0AC] mt-0.5">1인 사장님 5초 CS 방패</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" aria-label="주 메뉴">
+      <button onclick="switchView('generator')" data-nav="generator" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-start gap-3 transition-colors">
+        <svg class="w-[18px] h-[18px] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V7l7-4z" />
+        </svg>
+        <div class="min-w-0">
+          <div class="text-[13.5px] font-semibold leading-snug">방패 답변 생성</div>
+          <div class="text-[11px] text-[#9CB0AC] truncate">감정 빼고 5초 만에 선 긋기</div>
+        </div>
+      </button>
+
+      <button onclick="switchView('policy')" data-nav="policy" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-start gap-3 transition-colors">
+        <svg class="w-[18px] h-[18px] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+        <div class="min-w-0">
+          <div class="text-[13.5px] font-semibold leading-snug">내 가게 규정</div>
+          <div class="text-[11px] text-[#9CB0AC] truncate">매장 환불·노쇼 원칙 관리</div>
+        </div>
+      </button>
+
+      <button onclick="switchView('history')" data-nav="history" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-start gap-3 transition-colors">
+        <svg class="w-[18px] h-[18px] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <div class="min-w-0 flex-1">
+          <div class="text-[13.5px] font-semibold leading-snug flex items-center justify-between">
+            <span>답변 히스토리</span>
+            <span id="sidebar-history-count" class="tabular-nums text-[10.5px] px-1.5 py-0.5 rounded-full bg-white/10 text-[#CFE3DF]">0</span>
+          </div>
+          <div class="text-[11px] text-[#9CB0AC] truncate">이전 응대 기록 다시 꺼내기</div>
+        </div>
+      </button>
+
+      <button onclick="switchView('community')" data-nav="community" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-start gap-3 transition-colors">
+        <svg class="w-[18px] h-[18px] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+        </svg>
+        <div class="min-w-0">
+          <div class="text-[13.5px] font-semibold leading-snug">진상 퇴치 게시판</div>
+          <div class="text-[11px] text-[#9CB0AC] truncate">사장님 실전 대처 & 공감</div>
+        </div>
+      </button>
+
+      <button onclick="switchView('secret')" data-nav="secret" class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl flex items-start gap-3 transition-colors">
+        <svg class="w-[18px] h-[18px] mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        <div class="min-w-0 flex-1">
+          <div class="text-[13.5px] font-semibold leading-snug flex items-center justify-between gap-1">
+            <span>악성 리뷰 치트키</span>
+            <span id="sidebar-secret-badge" class="text-[10px] px-1.5 py-0.5 rounded bg-[#9A6B16]/30 text-[#F3D79B] font-semibold">잠금</span>
+          </div>
+          <div class="text-[11px] text-[#9CB0AC] truncate">배민·스토어 공개 답글 10선</div>
+        </div>
+      </button>
+    </nav>
+
+    <!-- Bottom Brand & PRO Card -->
+    <div class="p-3.5 border-t border-white/10">
+      <div class="rounded-xl bg-[#1B302D] border border-white/10 p-3.5">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-[11px] font-bold tracking-wide text-[#A7D7CE] uppercase">사장님 보호 PRO</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/10 text-white/80">출시 예정</span>
+        </div>
+        <p class="text-[12px] text-[#D7E2E0] leading-relaxed mb-3">
+          내용증명 자동 작성과 업종별 심화 약관 보호 기능을 준비 중입니다.
+        </p>
+        <button onclick="openProModal()" class="w-full py-2 px-3 rounded-lg bg-white/10 hover:bg-white/15 text-white text-[12px] font-semibold transition-colors flex items-center justify-center gap-1.5">
+          <span>사전 알림 신청하기</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-0">
+    <!-- Sticky Top Utility Bar -->
+    <header class="sticky top-0 z-20 bg-canvas/90 backdrop-blur-md border-b border-border-default">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[60px] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Mobile Logo -->
+          <div class="lg:hidden w-8 h-8 rounded-lg bg-sidebar-bg flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V7l7-4z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 id="header-title" class="text-[16px] sm:text-[18px] font-bold tracking-tight text-ink-primary truncate">방패 답변 생성</h1>
+            <p id="header-subtitle" class="hidden sm:block text-[12px] text-ink-secondary truncate">진상 문자를 붙여넣으면 법적 기준 요약과 강도별 답변 3종을 5초 만에 만듭니다.</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="switchView('policy')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium border border-border-default bg-surface hover:border-border-strong transition-colors">
+            <span id="header-policy-dot" class="w-2 h-2 rounded-full bg-brand-primary"></span>
+            <span class="text-ink-secondary">내 가게 규정:</span>
+            <span id="header-policy-status" class="font-semibold text-brand-primary">반영 중</span>
+          </button>
+
+          <button onclick="openSyncModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-semibold border border-border-default bg-surface hover:bg-surface-subtle text-ink-primary transition-colors">
+            <svg class="w-3.5 h-3.5 text-brand-primary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span id="sync-status-label">기기 동기화</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+
+      <!-- ==================== VIEW 1: GENERATOR ==================== -->
+      <section id="view-generator" class="view-section">
+        <!-- Zero-Friction Trust & 1-Click Sample Strip -->
+        <div class="mb-5 rounded-2xl bg-surface border border-border-default p-4 shadow-card">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-tint text-brand-primary text-[11px] font-bold">1클릭 체험</span>
+              <span class="text-[13px] font-semibold text-ink-primary">지금 당장 붙여넣을 문자가 없다면 실제 사례를 눌러보세요</span>
+            </div>
+            <span class="text-[11.5px] text-ink-muted">로그인 없이 무료 · 이 기기에 안전하게 자동 저장됨</span>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            <button onclick="applySample(0)" class="sample-chip shrink-0 px-3 py-1.5 rounded-full text-[12.5px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary border border-transparent hover:border-brand-primary/30 text-ink-primary transition-all">
+              다 먹고 맛없다며 환불 협박
+            </button>
+            <button onclick="applySample(1)" class="sample-chip shrink-0 px-3 py-1.5 rounded-full text-[12.5px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary border border-transparent hover:border-brand-primary/30 text-ink-primary transition-all">
+              당일 노쇼 후 예약금 요구
+            </button>
+            <button onclick="applySample(2)" class="sample-chip shrink-0 px-3 py-1.5 rounded-full text-[12.5px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary border border-transparent hover:border-brand-primary/30 text-ink-primary transition-all">
+              착용 흔적 있는 옷 반품 우기기
+            </button>
+            <button onclick="applySample(3)" class="sample-chip shrink-0 px-3 py-1.5 rounded-full text-[12.5px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary border border-transparent hover:border-brand-primary/30 text-ink-primary transition-all">
+              시안 다 받고 전액 환불 요구
+            </button>
+          </div>
+        </div>
+
+        <!-- 2-Column Split Workspace -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left Input Panel (5 cols ~42%) -->
+          <div class="lg:col-span-5 lg:sticky lg:top-[84px] rounded-2xl bg-surface border border-border-default p-5 shadow-card space-y-4">
+            <!-- Category & Dispute Tag -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[12px] font-semibold text-ink-secondary mb-1.5">내 업종</label>
+                <select id="input-category" class="w-full px-3 py-2 rounded-[10px] border border-border-default bg-canvas/50 text-[13.5px] font-medium text-ink-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15">
+                  <option value="food">요식 · 카페 · 배달</option>
+                  <option value="ecommerce">온라인 쇼핑몰 · 마켓</option>
+                  <option value="reservation">예약샵 · 뷰티 · 공방</option>
+                  <option value="freelance">프리랜서 · 외주</option>
+                  <option value="other">기타 1인 사업</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[12px] font-semibold text-ink-secondary mb-1.5">분쟁 상황</label>
+                <select id="input-tag" class="w-full px-3 py-2 rounded-[10px] border border-border-default bg-canvas/50 text-[13.5px] font-medium text-ink-primary focus:outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15">
+                  <option value="taste_complaint">취식·이용 후 환불 클레임</option>
+                  <option value="refund_abuse">억지 환불 · 보상 요구</option>
+                  <option value="noshow">당일 노쇼 · 직전 취소</option>
+                  <option value="used_item">개봉·착용 후 반품 요구</option>
+                  <option value="rude_threat">별점 테러 협박 · 폭언</option>
+                  <option value="custom">직접 입력 / 기타</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Customer Message Textarea -->
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="input-message" class="text-[12px] font-semibold text-ink-secondary">고객이 보낸 메시지 원문</label>
+                <button onclick="clearInputMessage()" class="text-[11.5px] text-ink-muted hover:text-ink-primary transition-colors">내용 비우기</button>
+              </div>
+              <textarea id="input-message" rows="6" maxlength="1500"
+                placeholder="카톡, 문자, 배민 리뷰, 인스타 DM 내용을 그대로 복사해서 붙여넣으세요. 전화번호나 실명은 빼고 넣으셔도 됩니다."
+                class="w-full px-3.5 py-3 rounded-xl border border-border-default bg-canvas/40 text-[14px] leading-relaxed text-ink-primary placeholder:text-ink-muted focus:outline-none focus:bg-surface focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/15 resize-y"></textarea>
+              <div class="flex items-center justify-between mt-1 text-[11.5px] text-ink-muted tabular-nums">
+                <span>최소 2자 이상 입력</span>
+                <span><span id="input-char-count">0</span> / 1,500자</span>
+              </div>
+            </div>
+
+            <!-- Reply Length Toggle -->
+            <div>
+              <label class="block text-[12px] font-semibold text-ink-secondary mb-1.5">답변 길이</label>
+              <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-surface-subtle border border-border-default">
+                <button type="button" onclick="setReplyLength('short')" data-length="short" class="length-btn py-2 rounded-lg text-[12.5px] font-semibold transition-all">짧게 (카톡 단답)</button>
+                <button type="button" onclick="setReplyLength('normal')" data-length="normal" class="length-btn py-2 rounded-lg text-[12.5px] font-semibold transition-all">보통 (표준)</button>
+                <button type="button" onclick="setReplyLength('long')" data-length="long" class="length-btn py-2 rounded-lg text-[12.5px] font-semibold transition-all">길게 (공식 안내)</button>
+              </div>
+            </div>
+
+            <!-- Store Policy Toggle Switch -->
+            <div class="rounded-xl bg-canvas/70 border border-border-default p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[13px] font-semibold text-ink-primary">내 가게 규정 자동 반영</span>
+                  <button onclick="switchView('policy')" class="text-[11px] font-semibold text-brand-primary hover:underline">편집</button>
+                </div>
+                <p id="generator-policy-preview" class="text-[11.5px] text-ink-secondary truncate mt-0.5"></p>
+              </div>
+              <button type="button" id="policy-toggle-btn" onclick="togglePolicyEnabled()" role="switch" aria-checked="true"
+                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-brand-primary">
+                <span id="policy-toggle-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 ease-in-out translate-x-5"></span>
+              </button>
+            </div>
+
+            <!-- Primary CTA -->
+            <button id="generate-btn" onclick="handleGenerate()"
+              class="w-full py-3.5 px-5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white font-bold text-[14.5px] shadow-sm transition-all flex items-center justify-center gap-2 active:scale-[0.99]">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V7l7-4z" />
+              </svg>
+              <span>방패 답변 3종 만들기</span>
+            </button>
+          </div>
+
+          <!-- Right Results Panel (7 cols ~58%) -->
+          <div id="results-panel" class="lg:col-span-7 space-y-4">
+            <!-- Empty State (shown before first generation, though we pre-load or show clean guide) -->
+            <div id="results-empty" class="hidden rounded-2xl bg-surface border border-dashed border-border-strong p-8 text-center">
+              <div class="w-12 h-12 rounded-2xl bg-brand-tint text-brand-primary flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <h3 class="text-[15px] font-bold text-ink-primary mb-1">고객 메시지를 입력하거나 상단 체험 칩을 눌러보세요</h3>
+              <p class="text-[13px] text-ink-secondary">법적·규정 방패 3줄 요약과 강도별 실전 답변 3종이 즉시 생성됩니다.</p>
+            </div>
+
+            <!-- Loading Skeleton -->
+            <div id="results-loading" class="hidden space-y-4">
+              <div class="rounded-2xl bg-shield-tint border border-shield-border p-5 animate-pulse">
+                <div class="h-4 w-40 bg-shield-border/60 rounded mb-3"></div>
+                <div class="space-y-2">
+                  <div class="h-3.5 w-full bg-shield-border/40 rounded"></div>
+                  <div class="h-3.5 w-5/6 bg-shield-border/40 rounded"></div>
+                </div>
+              </div>
+              <div class="rounded-2xl bg-surface border border-border-default p-5 animate-pulse space-y-3">
+                <div class="h-4 w-32 bg-surface-subtle rounded"></div>
+                <div class="h-16 w-full bg-surface-subtle rounded"></div>
+              </div>
+            </div>
+
+            <!-- Actual Result Content -->
+            <div id="results-content" class="space-y-4">
+              <!-- Legal Shield Box -->
+              <div class="rounded-2xl bg-shield-tint border border-shield-border p-5 shadow-card animate-in-card">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-lg bg-shield-brass/15 text-shield-brass flex items-center justify-center">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+                      </svg>
+                    </span>
+                    <h2 id="shield-title" class="text-[14.5px] font-bold text-ink-primary">법적 · 규정 방패 3줄 브리핑</h2>
+                  </div>
+                  <span id="shield-basis" class="text-[11.5px] font-semibold px-2.5 py-1 rounded-full bg-white/80 border border-shield-border text-shield-brass"></span>
+                </div>
+                <ul id="shield-lines" class="space-y-1.5 text-[13.5px] text-ink-primary leading-relaxed mb-3"></ul>
+                <div class="rounded-xl bg-white/75 border border-shield-border/70 px-3.5 py-2.5 flex items-start gap-2 text-[12.5px] text-ink-secondary">
+                  <svg class="w-4 h-4 text-shield-brass shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span id="shield-tip"></span>
+                </div>
+                <p class="text-[11px] text-ink-muted mt-2.5">※ 본 안내는 일반적 분쟁해결기준 참고 정보이며 개별 법률 자문을 대체하지 않습니다.</p>
+              </div>
+
+              <!-- 3-Tier Reply Cards Container -->
+              <div id="reply-cards-container" class="space-y-3.5"></div>
+
+              <!-- Share-to-Unlock Promo Banner -->
+              <div id="generator-unlock-banner" class="rounded-2xl bg-sidebar-bg text-white p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-card">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-brand-primary text-[#D2F0EA]">무료 보너스</span>
+                    <span class="text-[14px] font-bold">배민·스마트스토어 악성 리뷰 공개 답글 10선</span>
+                  </div>
+                  <p class="text-[12.5px] text-[#B6C7C4]">위 답변 중 하나를 이미지 카드로 공유하거나 단톡방에 링크 1회 공유 시 평생 열람됩니다.</p>
+                </div>
+                <button onclick="switchView('secret')" class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-sidebar-bg hover:bg-canvas text-[12.5px] font-bold transition-colors">
+                  보너스 확인하기
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: STORE POLICY ==================== -->
+      <section id="view-policy" class="view-section hidden max-w-3xl mx-auto">
+        <div class="rounded-2xl bg-surface border border-border-default p-6 shadow-card space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-border-default">
+            <div>
+              <h2 class="text-[17px] font-bold text-ink-primary">내 가게 환불 · 예약 규정 설정</h2>
+              <p class="text-[13px] text-ink-secondary mt-0.5">저장해 두면 매번 입력하지 않아도 답변 생성 시 우리 가게 원칙을 자동으로 인용합니다.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-[12.5px] font-semibold text-ink-secondary">자동 반영</span>
+              <button type="button" id="policy-page-toggle-btn" onclick="togglePolicyEnabled()" role="switch"
+                class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 bg-brand-primary">
+                <span id="policy-page-toggle-knob" class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition duration-200 translate-x-5"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Presets -->
+          <div>
+            <span class="block text-[12px] font-semibold text-ink-secondary mb-2">업종별 추천 규정 템플릿 빠르게 채우기</span>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="fillPolicyPreset('food')" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary transition-colors">카페·디저트·배달 기본형</button>
+              <button onclick="fillPolicyPreset('ecommerce')" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary transition-colors">쇼핑몰·의류·주문제작형</button>
+              <button onclick="fillPolicyPreset('reservation')" class="px-3 py-1.5 rounded-full text-[12px] font-medium bg-surface-subtle hover:bg-brand-tint hover:text-brand-primary transition-colors">뷰티샵·공방 예약금 규정</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="policy-store-name" class="block text-[12.5px] font-semibold text-ink-secondary mb-1.5">매장 / 브랜드 이름 (선택)</label>
+              <input id="policy-store-name" type="text" maxlength="40" placeholder="예: 온기 디저트 공방"
+                class="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-canvas/40 text-[14px] focus:outline-none focus:bg-surface focus:border-brand-primary" />
+            </div>
+            <div>
+              <label for="policy-category" class="block text-[12.5px] font-semibold text-ink-secondary mb-1.5">기본 업종</label>
+              <select id="policy-category" class="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-canvas/40 text-[14px] focus:outline-none focus:bg-surface focus:border-brand-primary">
+                <option value="food">요식 · 카페 · 배달</option>
+                <option value="ecommerce">온라인 쇼핑몰 · 마켓</option>
+                <option value="reservation">예약샵 · 뷰티 · 공방</option>
+                <option value="freelance">프리랜서 · 외주</option>
+                <option value="other">기타 1인 사업</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="policy-text" class="block text-[12.5px] font-semibold text-ink-secondary mb-1.5">우리 가게 핵심 규정 (최대 500자)</label>
+            <textarea id="policy-text" rows="5" maxlength="500"
+              placeholder="예: 식품 특성상 수령·취식 이후 단순 기호 차이에 의한 환불은 어렵습니다. 제품 이상 시 수령 당일 사진과 함께 연락 주시면 즉시 재발송해 드립니다."
+              class="w-full px-3.5 py-3 rounded-xl border border-border-default bg-canvas/40 text-[14px] leading-relaxed focus:outline-none focus:bg-surface focus:border-brand-primary"></textarea>
+            <div class="flex justify-end mt-1 text-[11.5px] text-ink-muted tabular-nums">
+              <span id="policy-char-count">0</span> / 500자
+            </div>
+          </div>
+
+          <div class="flex justify-end gap-2.5 pt-2">
+            <button onclick="switchView('generator')" class="px-4 py-2.5 rounded-xl border border-border-default text-[13.5px] font-semibold text-ink-secondary hover:bg-surface-subtle transition-colors">답변 화면으로</button>
+            <button onclick="saveStorePolicy()" class="px-5 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-[13.5px] font-bold transition-colors">규정 저장하기</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: HISTORY ==================== -->
+      <section id="view-history" class="view-section hidden max-w-4xl mx-auto space-y-4">
+        <div class="rounded-2xl bg-surface border border-border-default p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[16px] font-bold text-ink-primary">내 답변 히스토리 보관함</h2>
+            <p class="text-[12.5px] text-ink-secondary">이전에 만든 답변을 다시 열람하고 원클릭으로 복사할 수 있습니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="history-search" oninput="renderHistory()" type="text" placeholder="키워드 검색..."
+              class="px-3 py-2 rounded-xl border border-border-default bg-canvas/50 text-[13px] w-44 sm:w-56 focus:outline-none focus:border-brand-primary" />
+            <button onclick="confirmClearHistory()" class="px-3 py-2 rounded-xl border border-border-default text-[12.5px] font-semibold text-tone-legal hover:bg-tone-legal-tint transition-colors">전체 비우기</button>
+          </div>
+        </div>
+        <div id="history-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== VIEW 4: COMMUNITY ==================== -->
+      <section id="view-community" class="view-section hidden max-w-5xl mx-auto space-y-4">
+        <div class="rounded-2xl bg-surface border border-border-default p-4 sm:p-5 shadow-card flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h2 class="text-[16px] font-bold text-ink-primary">익명 진상 퇴치 오픈 게시판</h2>
+            <p class="text-[12.5px] text-ink-secondary">다른 사장님들의 정중하고 통쾌한 방어 사례를 구경하고, 내 입력창으로 바로 불러와 테스트해 보세요.</p>
+          </div>
+          <button onclick="openNewPostModal()" class="shrink-0 px-4 py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-[13px] font-bold transition-colors inline-flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>내 대처 사례 익명 등록</span>
+          </button>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <button onclick="filterCommunity('all')" data-cfilter="all" class="cfilter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors">전체 사례</button>
+          <button onclick="filterCommunity('food')" data-cfilter="food" class="cfilter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors">요식 · 카페</button>
+          <button onclick="filterCommunity('ecommerce')" data-cfilter="ecommerce" class="cfilter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors">쇼핑몰 · 마켓</button>
+          <button onclick="filterCommunity('reservation')" data-cfilter="reservation" class="cfilter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors">예약 · 뷰티</button>
+          <button onclick="filterCommunity('freelance')" data-cfilter="freelance" class="cfilter-btn px-3.5 py-1.5 rounded-full text-[12.5px] font-semibold transition-colors">프리랜서</button>
+        </div>
+
+        <div id="community-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- ==================== VIEW 5: SECRET TEMPLATES ==================== -->
+      <section id="view-secret" class="view-section hidden max-w-4xl mx-auto space-y-4">
+        <div id="secret-lock-banner" class="rounded-2xl bg-sidebar-bg text-white p-6 shadow-card flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#9A6B16] text-white">Share-to-Unlock 보너스 부록</span>
+            <h2 class="text-[18px] font-bold">배민 · 스마트스토어 · 네이버 영수증 악성 리뷰 공개 답글 10선</h2>
+            <p class="text-[13px] text-[#C4D4D1]">제3자 잠재 고객이 함께 보는 공개 리뷰창에서 억지 비방을 품격 있게 반박하는 실전 템플릿입니다.</p>
+          </div>
+          <button id="unlock-cta-btn" onclick="unlockSecretByShare()" class="shrink-0 px-5 py-3 rounded-xl bg-white text-sidebar-bg hover:bg-canvas font-bold text-[13.5px] transition-colors shadow-sm">
+            카톡·단톡방에 링크 1회 공유하고 무료로 평생 열기
+          </button>
+        </div>
+
+        <div id="secret-templates-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface/95 backdrop-blur-md border-t border-border-default px-1 py-1.5 grid grid-cols-5">
+    <button onclick="switchView('generator')" data-mnav="generator" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10.5px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V7l7-4z"/></svg>
+      <span>답변생성</span>
+    </button>
+    <button onclick="switchView('policy')" data-mnav="policy" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10.5px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2"/></svg>
+      <span>내규정</span>
+    </button>
+    <button onclick="switchView('history')" data-mnav="history" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10.5px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      <span>히스토리</span>
+    </button>
+    <button onclick="switchView('community')" data-mnav="community" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10.5px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586"/></svg>
+      <span>게시판</span>
+    </button>
+    <button onclick="switchView('secret')" data-mnav="secret" class="mnav-btn flex flex-col items-center justify-center py-1 rounded-lg text-[10.5px] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      <span>치트키</span>
+    </button>
+  </nav>
+
+  <!-- ==================== MODAL: IMAGE CARD SHARE ==================== -->
+  <div id="image-card-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-floating border border-border-default space-y-4 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-[16px] font-bold text-ink-primary">사이다 명답변 이미지 카드</h3>
+          <p class="text-[12px] text-ink-secondary">저장하거나 공유하면 악성 리뷰 치트키 10선이 무료 열람됩니다.</p>
+        </div>
+        <button onclick="closeModal('image-card-modal')" class="p-1.5 rounded-lg hover:bg-surface-subtle text-ink-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="rounded-xl overflow-hidden border border-border-default bg-canvas flex justify-center p-2">
+        <canvas id="share-canvas" width="1080" height="1350" class="w-full max-w-[320px] h-auto rounded-lg shadow-sm"></canvas>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="downloadCardPng()" class="py-2.5 px-3 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-[13px] font-bold transition-colors flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+          <span>PNG 저장</span>
+        </button>
+        <button onclick="shareCardNativeOrCopy()" class="py-2.5 px-3 rounded-xl border border-border-strong bg-surface hover:bg-surface-subtle text-ink-primary text-[13px] font-bold transition-colors flex items-center justify-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+          <span>카톡 · 링크 공유</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NEW COMMUNITY POST ==================== -->
+  <div id="new-post-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface rounded-2xl max-w-lg w-full p-5 shadow-floating border border-border-default space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-bold text-ink-primary">내 대처 사례 익명 등록</h3>
+        <button onclick="closeModal('new-post-modal')" class="p-1.5 rounded-lg hover:bg-surface-subtle text-ink-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="rounded-xl bg-shield-tint border border-shield-border px-3.5 py-2.5 text-[12px] text-shield-brass">
+        안심 안내: 고객 실명, 연락처, 상호명은 절대 적지 마세요. 작성자 별명은 자동으로 익명 생성됩니다.
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-[12px] font-semibold text-ink-secondary mb-1">업종</label>
+          <select id="post-category" class="w-full px-3 py-2 rounded-xl border border-border-default bg-canvas/40 text-[13px]">
+            <option value="food">요식 · 카페</option>
+            <option value="ecommerce">쇼핑몰 · 마켓</option>
+            <option value="reservation">예약 · 뷰티</option>
+            <option value="freelance">프리랜서</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[12px] font-semibold text-ink-secondary mb-1">사용한 답변 강도</label>
+          <select id="post-tone" class="w-full px-3 py-2 rounded-xl border border-border-default bg-canvas/40 text-[13px]">
+            <option value="gentle">Lv.1 완곡 거절</option>
+            <option value="firm" selected>Lv.2 단호한 원칙</option>
+            <option value="legal">Lv.3 법적 선 긋기</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold text-ink-secondary mb-1">진상 요구 상황 요약 (최대 200자)</label>
+        <input id="post-summary" type="text" maxlength="200" placeholder="예: 케이크 다 드시고 다음날 맛없다고 전액 환불 요구"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-canvas/40 text-[13.5px] focus:outline-none focus:border-brand-primary" />
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold text-ink-secondary mb-1">실제로 보낸 명답변</label>
+        <textarea id="post-reply" rows="4" maxlength="800" placeholder="정중하지만 단호하게 선을 그었던 답변 내용을 적어주세요."
+          class="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-canvas/40 text-[13.5px] focus:outline-none focus:border-brand-primary"></textarea>
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold text-ink-secondary mb-1">적용한 규정 / 법적 포인트</label>
+        <input id="post-legal" type="text" maxlength="150" placeholder="예: 식품 위생 이상 외 단순 기호 차이 환불 불가"
+          class="w-full px-3.5 py-2 rounded-xl border border-border-default bg-canvas/40 text-[13px] focus:outline-none focus:border-brand-primary" />
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button onclick="closeModal('new-post-modal')" class="px-4 py-2 rounded-xl border border-border-default text-[13px] font-semibold text-ink-secondary">취소</button>
+        <button onclick="submitNewPost()" class="px-5 py-2 rounded-xl bg-brand-primary text-white text-[13px] font-bold hover:bg-brand-primary-hover">익명 등록하기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SYNC (OPTIONAL AUTH) ==================== -->
+  <div id="sync-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface rounded-2xl max-w-sm w-full p-5 shadow-floating border border-border-default space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-bold text-ink-primary">스마트폰 ↔ 매장 PC 기기 동기화</h3>
+        <button onclick="closeModal('sync-modal')" class="p-1.5 rounded-lg hover:bg-surface-subtle text-ink-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-[13px] text-ink-secondary leading-relaxed">
+        로그인 없이도 모든 기능을 바로 쓸 수 있습니다. 매장에서 쓰던 내 가게 규정과 히스토리를 다른 기기에서도 이어 보려면 간편 로그인을 연결하세요.
+      </p>
+      <div class="space-y-2.5">
+        <button onclick="simulateSync('카카오')" class="w-full py-2.5 px-4 rounded-xl bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] text-[13.5px] font-bold transition-colors">
+          카카오 계정으로 기기 동기화
+        </button>
+        <button onclick="simulateSync('구글')" class="w-full py-2.5 px-4 rounded-xl border border-border-strong bg-surface hover:bg-surface-subtle text-ink-primary text-[13.5px] font-bold transition-colors">
+          Google 계정으로 기기 동기화
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PRO WAITLIST ==================== -->
+  <div id="pro-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface rounded-2xl max-w-md w-full p-5 shadow-floating border border-border-default space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-[16px] font-bold text-ink-primary">사장님 보호 PRO 사전 알림 신청</h3>
+        <button onclick="closeModal('pro-modal')" class="p-1.5 rounded-lg hover:bg-surface-subtle text-ink-muted">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <p class="text-[13px] text-ink-secondary">가장 필요한 기능을 골라주시면 출시 시 얼리버드 혜택을 가장 먼저 보내드립니다.</p>
+      <div class="space-y-2">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-border-default cursor-pointer hover:bg-canvas/50">
+          <input type="radio" name="pro-feature" value="certified_mail" checked class="accent-brand-primary" />
+          <span class="text-[13px] font-medium text-ink-primary">악성 분쟁용 내용증명 초안 자동 생성</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-border-default cursor-pointer hover:bg-canvas/50">
+          <input type="radio" name="pro-feature" value="custom_terms" class="accent-brand-primary" />
+          <span class="text-[13px] font-medium text-ink-primary">업종별 심화 환불·계약 특약 조항 생성기</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-border-default cursor-pointer hover:bg-canvas/50">
+          <input type="radio" name="pro-feature" value="unlimited_team" class="accent-brand-primary" />
+          <span class="text-[13px] font-medium text-ink-primary">매장 직원 공용 CS 규정집 공유</span>
+        </label>
+      </div>
+      <div>
+        <label class="block text-[12px] font-semibold text-ink-secondary mb-1">알림 받으실 이메일 또는 휴대폰 번호</label>
+        <input id="pro-contact" type="text" placeholder="owner@example.com 또는 010-0000-0000"
+          class="w-full px-3.5 py-2.5 rounded-xl border border-border-default bg-canvas/40 text-[13.5px] focus:outline-none focus:border-brand-primary" />
+      </div>
+      <button onclick="submitProWaitlist()" class="w-full py-2.5 rounded-xl bg-brand-primary hover:bg-brand-primary-hover text-white text-[13.5px] font-bold transition-colors">
+        출시 알림 신청하기
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: CUSTOM CONFIRM ==================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-surface rounded-2xl max-w-xs w-full p-5 shadow-floating border border-border-default space-y-4">
+      <h3 id="confirm-title" class="text-[15px] font-bold text-ink-primary">확인</h3>
+      <p id="confirm-desc" class="text-[13px] text-ink-secondary leading-relaxed"></p>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeModal('confirm-modal')" class="px-3.5 py-2 rounded-xl border border-border-default text-[12.5px] font-semibold text-ink-secondary">취소</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-tone-legal text-white text-[12.5px] font-bold">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Toast Notification -->
+  <div id="toast-container" class="fixed top-4 right-4 lg:top-auto lg:bottom-6 lg:right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // ==================== STATE & SEED DATA ====================
+    const STORAGE_KEY = 'linedraw_cs_proto_v1';
+
+    const SAMPLES = [
+      {
+        category: 'food',
+        tag: 'taste_complaint',
+        message: '방금 시킨 케이크 다 먹었는데 생각했던 달달한 맛이 아니네요. 너무 느끼해서 기분 상했으니 전액 환불해주세요. 안 해주면 배민이랑 인스타에 별점 1점 테러 올릴 겁니다.'
+      },
+      {
+        category: 'reservation',
+        tag: 'noshow',
+        message: '오늘 2시 네일 예약했는데 갑자기 급한 일이 생겨서 못 갈 것 같아요. 그냥 취소하고 예약금 3만원은 다시 계좌로 입금해 주세요.'
+      },
+      {
+        category: 'ecommerce',
+        tag: 'used_item',
+        message: '지난주에 받은 니트 사이즈가 안 맞아서 반품하려고요. 택은 떼고 한 번 잠깐 입고 나갔다 왔는데 냄새도 안 나니 단순변심 무료 반품 접수해 주세요.'
+      },
+      {
+        category: 'freelance',
+        tag: 'refund_abuse',
+        message: '보내주신 로고 시안 3개 다 받아봤는데 저희 회사 느낌과 안 맞는 것 같네요. 작업은 여기서 중단할 테니 선금 전액 환불 부탁드립니다.'
+      }
+    ];
+
+    const POLICY_PRESETS = {
+      food: '식품 위생 및 조리 특성상 수령·취식 이후 단순 기호 차이에 의한 환불은 어렵습니다. 제품 이상이나 누락 시 수령 당일 사진과 함께 연락 주시면 즉시 재발송 또는 환불해 드립니다.',
+      ecommerce: '상품 수령 후 7일 이내 미착용·택 미훼손 상태에 한해 교환 및 반품이 가능하며, 단순변심 시 왕복 배송비가 부과됩니다. 주문제작 및 착용 흔적이 있는 상품은 반품이 불가합니다.',
+      reservation: '1:1 예약제 운영 특성상 예약 당일 취소 및 노쇼(No-show) 시 해당 시간대 손실로 인해 예약금 환불이 불가합니다. 일정 변경은 예약 24시간 전까지 1회 가능합니다.'
+    };
+
+    const SEED_COMMUNITY = [
+      {
+        id: 'seed-1',
+        author_nickname: '단호한 디저트사장님',
+        business_category: 'food',
+        dispute_summary: '홀케이크를 80% 이상 드시고 나서 "크림이 취향이 아니다"라며 전액 환불 + 별점 1점 예고',
+        best_reply: '안녕하세요, 고객님. 먼저 소중한 시간에 저희 디저트를 찾아주셨는데 입맛에 맞지 않으셨다니 아쉽습니다. 다만 식품 특성상 이미 취식하신 이후 단순 기호 차이에 의한 환불은 소비자분쟁해결기준상 어려운 점 양해 부탁드립니다. 제품 변질이나 이물질 등 품질 이상이 확인될 경우 즉시 조치해 드리고 있으니 관련 사진이 있다면 전달 부탁드립니다.',
+        tone_level: 'firm',
+        legal_point: '소비자분쟁해결기준: 식품 이상 없는 단순 맛·기호 불만족은 환불 의무 없음',
+        cheer_count: 142,
+        helpful_count: 89
+      },
+      {
+        id: 'seed-2',
+        author_nickname: '차분한 네일원장님',
+        business_category: 'reservation',
+        dispute_summary: '예약 시간 15분 지나서 "못 간다, 예약금 3만 원 돌려달라"며 당일 환불 요구',
+        best_reply: '고객님, 갑작스러운 일정 변동으로 번거로우셨겠습니다. 다만 저희 매장은 100% 1:1 예약제로 운영되어 해당 시간대를 다른 고객님께 배정하지 못하고 비워두게 됩니다. 예약 시 사전 안내드린 당일 취소 및 노쇼 규정상 예약금 환불은 어려운 점 정중히 안내드립니다.',
+        tone_level: 'firm',
+        legal_point: '사전 고지된 예약금 위약금 규정은 민법상 손해배상 예정으로 효력 인정',
+        cheer_count: 118,
+        helpful_count: 74
+      },
+      {
+        id: 'seed-3',
+        author_nickname: '원칙주의 셀러',
+        business_category: 'ecommerce',
+        dispute_summary: '택 제거 및 향수 냄새가 배어 있는 의류를 "잠깐 입어만 봤다"며 반품 강행',
+        best_reply: '안녕하세요, 고객님. 반품 요청 건 확인하였습니다. 다만 입고 검수 결과 상품 택이 제거되어 있고 착향 및 착용 흔적이 확인되어 재판매가 불가능한 상태입니다. 전자상거래법 제17조 제2항에 따라 소비자의 사용으로 상품 가치가 현저히 감소한 경우 청약철회가 제한되는 점 안내드리며, 해당 상품은 착불 반송 처리됩니다.',
+        tone_level: 'legal',
+        legal_point: '전자상거래법 제17조 2항: 택 제거·착용으로 재판매 불가 시 반품 거절 가능',
+        cheer_count: 96,
+        helpful_count: 105
+      },
+      {
+        id: 'seed-4',
+        author_nickname: '깔끔한 로고디자이너',
+        business_category: 'freelance',
+        dispute_summary: '1차 시안 3종 모두 수령한 뒤 "마음에 안 드니 착수금 100% 환불" 요구',
+        best_reply: '대표님, 시안 방향성이 기대와 달라 아쉬우셨을 텐데요. 다만 착수금은 단순 결과물 비용이 아니라 기획 리서치와 1차 시안 3종 제작에 투입된 작업 리소스 대가입니다. 계약서상 시안 전달 이후 단계에서는 전액 환불이 불가하며, 원하시는 방향을 알려주시면 1회 수정으로 보완해 드리겠습니다.',
+        tone_level: 'gentle',
+        legal_point: '도급·용역 계약: 기성 작업물(시안) 제공 후 일방 해지 시 기투입 공수 공제 정당',
+        cheer_count: 84,
+        helpful_count: 67
+      },
+      {
+        id: 'seed-5',
+        author_nickname: '묵묵한 국밥집',
+        business_category: 'food',
+        dispute_summary: '배달 완료 2시간 뒤 "식었다"며 별점 테러 예고 및 현금 계좌이체 요구',
+        best_reply: '고객님, 식사 시간이 지연되어 불편을 겪으셨군요. 저희 매장은 조리 직후 보온 포장하여 라이더님께 전달하고 있으나, 배달 완료 후 시간 경과에 따른 온도 저하에 대해서는 직접적인 현금 환불이 어렵습니다. 다만 리뷰를 빌미로 한 과도한 보상 요구에는 응하기 어려운 점 양해 부탁드립니다.',
+        tone_level: 'legal',
+        legal_point: '조리·포장 이상 없는 배달 후 시간 경과 및 별점 협박은 정당한 거절 사유',
+        cheer_count: 73,
+        helpful_count: 51
+      },
+      {
+        id: 'seed-6',
+        author_nickname: '따뜻한 공방지기',
+        business_category: 'reservation',
+        dispute_summary: '원데이 클래스 재료 준비 완료된 당일 오전에 "비 와서 못 간다"며 전액 환불 요청',
+        best_reply: '고객님, 오늘 궂은 날씨로 이동이 부담스러우셨을 것 같습니다. 다만 수강 인원에 맞춰 생화 및 재료를 이미 당일 아침에 개별 발주하여 당일 취소 시 전액 환불은 어렵습니다. 대신 이번 달 내 다른 날짜로 1회 일정 변경을 도와드릴 수 있으니 편하신 날짜를 알려주세요.',
+        tone_level: 'gentle',
+        legal_point: '맞춤 재료 선투입 시 당일 전액 환불 거절 및 대체 일정 제안이 분쟁 예방에 유리',
+        cheer_count: 65,
+        helpful_count: 48
+      }
+    ];
+
+    const SECRET_TEMPLATES = [
+      { title: '배민 · 취식 후 맛/양 억지 별점 1점 반박', tag: '배달앱 공개 답글', body: '고객님, 소중한 시간 내어 주문해 주셔서 감사합니다. 다만 저희 매장은 정량 계량과 당일 신선 재료 사용을 원칙으로 조리하고 있으며, 모든 메뉴가 완식된 이후의 주관적인 기호 차이에 대해서는 별도 환불을 진행하지 않는 점 양해 부탁드립니다. 앞으로도 정직한 재료로 보답하겠습니다.' },
+      { title: '배민 · 배달 지연 책임 전가 방어 답글', tag: '배달앱 공개 답글', body: '식사 시간에 맞춰 기다리셨을 텐데 불편을 드려 송구합니다. 확인 결과 저희 매장에서는 주문 접수 후 14분 만에 조리 완료하여 보온 포장 상태로 픽업 전달하였습니다. 기상·배차 상황에 따른 배달 지연은 매장 측에서 직접 제어가 어려운 점 너그러운 양해 부탁드립니다.' },
+      { title: '스마트스토어 · 택 제거 후 반품 거절 클레임 반박', tag: '오픈마켓 답글', body: '안녕하세요, 고객님. 구매해 주셔서 감사합니다. 다만 입고 검수 시 상품 택 제거 및 착용 흔적이 확인될 경우, 전자상거래법상 재판매가 불가하여 반품이 제한되는 점 상세페이지에 사전 고지되어 있습니다. 추후 다른 상품 이용 시 참고 부탁드리며 언제든 친절히 안내드리겠습니다.' },
+      { title: '스마트스토어 · 단순변심 배송비 불만 반박', tag: '오픈마켓 답글', body: '고객님, 기대하셨던 핏과 달라 아쉬우셨겠습니다. 다만 상품 불량이 아닌 개인 취향 및 사이즈 변경에 따른 반품은 전자상거래법 기준 왕복 배송비가 구매자 부담으로 책정되어 있습니다. 안내된 기준에 따라 공정하게 처리해 드렸음을 정중히 말씀드립니다.' },
+      { title: '네이버 영수증 · 노쇼/대기 시간 악성 리뷰 방어', tag: '네이버 플레이스', body: '방문 일정으로 불편을 드려 아쉬운 마음입니다. 저희 매장은 모든 고객님께 공평한 시간을 배정하기 위해 예약 시간 기준 15분 경과 시 자동 노쇼 처리되는 규정을 운영 중입니다. 더 쾌적한 예약 환경으로 보답하겠습니다.' },
+      { title: '네이버 영수증 · 무리한 서비스/할인 거절 보복 리뷰', tag: '네이버 플레이스', body: '매장을 찾아주셔서 감사합니다. 저희는 모든 고객님께 동일한 가격과 서비스 기준을 적용하고 있어 개별적인 무상 서비스 제공은 어려운 점 정중히 양해 말씀드렸습니다. 앞으로도 변함없는 품질로 정성껏 모시겠습니다.' },
+      { title: '뷰티샵 · 시술 직후 무리한 재시술 강요 방어', tag: '예약샵 공개 답글', body: '고객님, 시술 후 꼼꼼히 확인하셨음에도 아쉬움이 남으셨다니 안타깝습니다. 상담 시 충분히 디자인 합의 후 진행하였으며, 매장 내 무상 A/S 기준(7일 이내 1회) 외의 무리한 요구는 응대가 어려운 점 안내드렸습니다. 더 세심한 상담으로 보완하겠습니다.' },
+      { title: '인스타 마켓 · 주문제작 취소 불가 불만 반박', tag: 'SNS 마켓 답글', body: '주문 제작 상품 특성상 원단 발주 및 제작이 시작된 이후에는 단순변심 취소가 어렵다는 점을 주문 전 2회 안내드리고 있습니다. 정성껏 제작하여 발송해 드린 만큼 너그러운 양해 부탁드립니다.' },
+      { title: '숙박/공간대여 · 기물 파손 및 퇴실 지연 변상 반박', tag: '공간대여 답글', body: '이용에 감사드립니다. 다음 예약 팀의 입실 준비와 쾌적한 환경 유지를 위해 퇴실 시간 준수 및 기물 파손 시 실비 청구 원칙을 엄격히 적용하고 있습니다. 공평한 이용 문화 정착을 위한 기준이니 참고 부탁드립니다.' },
+      { title: '공통 · 욕설/협박성 허위 사실 유포 단호 경고형', tag: '최종 법적 방어', body: '고객님, 사실과 다른 내용이나 인격 모독성 표현이 포함된 게시물은 정상적인 영업 활동을 저해할 수 있습니다. 저희 매장은 정당한 고객 의견은 겸허히 수용하되, 허위 사실 유포에 대해서는 관련 자료를 보관하여 원칙적으로 대응하고 있음을 정중히 안내드립니다.' }
+    ];
+
+    const CATEGORY_LABELS = {
+      food: '요식 · 카페',
+      ecommerce: '쇼핑몰 · 마켓',
+      reservation: '예약 · 뷰티',
+      freelance: '프리랜서',
+      other: '기타'
+    };
+
+    const TONE_META = {
+      gentle: { label: 'Lv.1 부드러운 공감 · 완곡 거절', desc: '단골 유지와 리뷰 방어가 최우선일 때', badgeBg: 'bg-tone-gentle-tint text-tone-gentle', bar: 'bg-tone-gentle' },
+      firm: { label: 'Lv.2 단호한 규정 · 원칙 고수', desc: '감정을 빼고 비즈니스 선을 분명히 그을 때', badgeBg: 'bg-tone-firm-tint text-tone-firm', bar: 'bg-tone-firm' },
+      legal: { label: 'Lv.3 최종 경고 · 법적 선 긋기', desc: '별점 협박·폭언·반복 억지 요구를 차단할 때', badgeBg: 'bg-tone-legal-tint text-tone-legal', bar: 'bg-tone-legal' }
+    };
+
+    let state = {
+      view: 'generator',
+      replyLength: 'normal',
+      policy: {
+        store_name: '온기 디저트 공방',
+        business_category: 'food',
+        policy_text: POLICY_PRESETS.food,
+        is_enabled: true
+      },
+      history: [],
+      community: [...SEED_COMMUNITY],
+      communityFilter: 'all',
+      reactedPostIds: [],
+      isSecretUnlocked: false,
+      currentResult: null,
+      modalCardData: null,
+      syncedProvider: null
+    };
+
+    // ==================== INITIALIZATION ====================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.policy = { ...state.policy, ...(parsed.policy || {}) };
+          state.history = Array.isArray(parsed.history) ? parsed.history : [];
+          state.community = Array.isArray(parsed.community) && parsed.community.length ? parsed.community : [...SEED_COMMUNITY];
+          state.reactedPostIds = Array.isArray(parsed.reactedPostIds) ? parsed.reactedPostIds : [];
+          state.isSecretUnlocked = Boolean(parsed.isSecretUnlocked);
+          state.syncedProvider = parsed.syncedProvider || null;
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          policy: state.policy,
+          history: state.history,
+          community: state.community,
+          reactedPostIds: state.reactedPostIds,
+          isSecretUnlocked: state.isSecretUnlocked,
+          syncedProvider: state.syncedProvider
+        }));
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      syncPolicyUI();
+      setReplyLength('normal');
+      switchView('generator');
+      updateSecretBadges();
+      renderCommunity();
+      renderHistory();
+      renderSecretTemplates();
+
+      // Pre-load first sample immediately so first-time visitor sees instant value
+      applySample(0, true);
+
+      document.getElementById('input-message').addEventListener('input', (e) => {
+        document.getElementById('input-char-count').textContent = e.target.value.length;
+      });
+      document.getElementById('policy-text').addEventListener('input', (e) => {
+        document.getElementById('policy-char-count').textContent = e.target.value.length;
+      });
+    });
+
+    // ==================== NAVIGATION ====================
+    const VIEW_HEADERS = {
+      generator: ['방패 답변 생성', '진상 문자를 붙여넣으면 법적 기준 요약과 강도별 답변 3종을 5초 만에 만듭니다.'],
+      policy: ['내 가게 규정', '우리 매장만의 환불·예약·노쇼 규정을 저장해 모든 답변에 자동 반영하세요.'],
+      history: ['답변 히스토리', '이전에 생성했던 고객 문의와 3종 답변을 언제든 다시 꺼내 쓸 수 있습니다.'],
+      community: ['진상 퇴치 게시판', '업종별 사장님들의 정중하고 통쾌한 실전 방어 사례를 확인해 보세요.'],
+      secret: ['악성 리뷰 치트키 10선', '배민·스마트스토어 공개 리뷰창에서 바로 쓰는 명답변 템플릿 모음입니다.']
+    };
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${viewName}`).classList.remove('hidden');
+
+      const [title, sub] = VIEW_HEADERS[viewName];
+      document.getElementById('header-title').textContent = title;
+      document.getElementById('header-subtitle').textContent = sub;
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === viewName;
+        btn.classList.toggle('bg-sidebar-active', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('hover:bg-sidebar-hover', !active);
+        btn.classList.toggle('text-[#D6E2DF]', !active);
+      });
+
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        const active = btn.dataset.mnav === viewName;
+        btn.classList.toggle('text-brand-primary', active);
+        btn.classList.toggle('bg-brand-tint', active);
+        btn.classList.toggle('text-ink-muted', !active);
+      });
+
+      if (viewName === 'history') renderHistory();
+      if (viewName === 'community') renderCommunity();
+      if (viewName === 'secret') renderSecretTemplates();
+    }
+
+    // ==================== CORE GENERATOR ENGINE ====================
+    function applySample(idx, silent = false) {
+      const s = SAMPLES[idx];
+      document.getElementById('input-category').value = s.category;
+      document.getElementById('input-tag').value = s.tag;
+      const msgEl = document.getElementById('input-message');
+      msgEl.value = s.message;
+      document.getElementById('input-char-count').textContent = s.message.length;
+      handleGenerate(silent);
+    }
+
+    function clearInputMessage() {
+      const msgEl = document.getElementById('input-message');
+      msgEl.value = '';
+      document.getElementById('input-char-count').textContent = '0';
+      msgEl.focus();
+    }
+
+    function setReplyLength(len) {
+      state.replyLength = len;
+      document.querySelectorAll('.length-btn').forEach(btn => {
+        const active = btn.dataset.length === len;
+        btn.classList.toggle('bg-surface', active);
+        btn.classList.toggle('text-brand-primary', active);
+        btn.classList.toggle('shadow-xs', active);
+        btn.classList.toggle('text-ink-secondary', !active);
+      });
+      if (state.currentResult && document.getElementById('input-message').value.trim().length >= 2) {
+        renderGeneratedOutput(buildCSResult(), false);
+      }
+    }
+
+    function buildCSResult() {
+      const category = document.getElementById('input-category').value;
+      const tag = document.getElementById('input-tag').value;
+      const message = document.getElementById('input-message').value.trim();
+      const len = state.replyLength;
+      const usePolicy = state.policy.is_enabled && state.policy.policy_text.trim().length > 0;
+      const storePrefix = state.policy.store_name.trim() ? `${state.policy.store_name.trim()}입니다. ` : '';
+      const policySnippet = usePolicy ? ` (${state.policy.policy_text.trim()})` : '';
+
+      const shields = {
+        taste_complaint: {
+          basis: '소비자분쟁해결기준 · 식품위생법',
+          lines: [
+            '1. 제품 자체의 변질·이물질 등 객관적 하자가 없는 단순 맛·기호 불만족은 환불 의무가 없습니다.',
+            '2. 이미 취식·소비 완료된 식품은 재판매가 불가능하므로 전액 환불 거절이 정당합니다.',
+            '3. "별점 1점 테러" 등 리뷰를 빌미로 한 금전 요구는 정당한 권리 행사 범위를 벗어납니다.'
+          ],
+          tip: '협박성 메시지 원문과 조리·포장 완료 시점 기록을 캡처해 두시면 플랫폼 악성 리뷰 소명에 유리합니다.'
+        },
+        noshow: {
+          basis: '민법 제398조(손해배상액의 예정) · 소비자분쟁해결기준',
+          lines: [
+            '1. 1:1 예약제 매장에서 사전 고지된 당일 취소·노쇼 위약금(예약금 미환불) 규정은 법적 효력이 인정됩니다.',
+            '2. 해당 시간대 기회비용 손실이 명확하므로 전액 환불 요구를 정중히 거절할 수 있습니다.',
+            '3. 분쟁 예방을 위해 향후 예약 안내 문구에 취소 기한을 한 줄 더 명시해 두시면 안전합니다.'
+          ],
+          tip: '예약 확정 당시 고객에게 전송한 예약금 안내 내역(카톡/문자)을 보관해 두세요.'
+        },
+        used_item: {
+          basis: '전자상거래법 제17조 제2항(청약철회 제한)',
+          lines: [
+            '1. 소비자의 사용 또는 일부 소비로 재화 가치가 현저히 감소한 경우(택 제거, 착용 흔적 등) 반품을 거절할 수 있습니다.',
+            '2. 단순변심 반품 시 왕복 배송비는 구매자 부담이 원칙입니다.',
+            '3. 입고 검수 시 훼손 부위를 사진으로 촬영해 안내하면 분쟁 조정 시 절대적으로 유리합니다.'
+          ],
+          tip: '반품 상품 개봉 과정을 언박싱 영상이나 사진으로 남긴 뒤 고객에게 객관적 근거로 안내하세요.'
+        },
+        refund_abuse: {
+          basis: '민법 도급·용역 계약 원칙 · 전자상거래법',
+          lines: [
+            '1. 시안·기획 등 기성 작업물이 이미 제공된 이후 일방적 계약 해지 시 기투입 공수에 대한 대가 공제가 정당합니다.',
+            '2. 제작 착수 전 고지된 환불 기준이 있다면 해당 기준이 우선 적용됩니다.',
+            '3. 감정적 대응 대신 계약 범위와 수정 지원 한도를 명확히 선 그어 안내하세요.'
+          ],
+          tip: '작업물 발송 이력과 사전 안내된 계약/환불 조건 캡처를 한 폴더에 정리해 두세요.'
+        },
+        rude_threat: {
+          basis: '형법 제314조(업무방해) · 정보통신망법',
+          lines: [
+            '1. 정당한 근거 없는 폭언, 협박, 허위 사실 유포 예고에는 무리하게 보상해 줄 의무가 없습니다.',
+            '2. 반복적인 폭언·협박 문자는 증거로 채증될 수 있음을 차분하고 건조하게 고지해야 합니다.',
+            '3. 통화보다 텍스트(문자·카톡)로만 기록을 남기시는 것이 사장님 보호에 훨씬 안전합니다.'
+          ],
+          tip: '모든 대화 내역의 날짜와 시간이 보이도록 전체 화면을 캡처해 보관하세요.'
+        },
+        custom: {
+          basis: '전자상거래법 · 소비자분쟁해결기준',
+          lines: [
+            '1. 사전 고지된 매장 규정 및 객관적 사실관계를 기준으로 정중하되 단호하게 선을 긋는 것이 핵심입니다.',
+            '2. 무조건적인 사과("죄송합니다")보다 고객 불편에 대한 유감 표명 후 원칙을 안내하세요.',
+            '3. 감정적 어휘를 배제하고 안내 가능한 대안(또는 불가 사유)만 명확히 전달하세요.'
+          ],
+          tip: '고객 메시지의 핵심 요구사항과 실제 사실관계를 구분해 짧게 기록해 두세요.'
+        }
+      };
+
+      const shield = shields[tag] || shields.custom;
+
+      // Build dynamic replies by length & store policy
+      let gentle = '', firm = '', legal = '';
+      if (len === 'short') {
+        gentle = `안녕하세요, ${storePrefix}기대와 달라 속상하셨을 마음은 충분히 이해합니다. 다만 저희 매장 원칙상 해당 경우는 전액 환불이 어려운 점 너그러이 양해 부탁드립니다.${usePolicy ? ' (참고: ' + state.policy.policy_text.slice(0, 60) + '...)' : ''}`;
+        firm = `안녕하세요, ${storePrefix}요청하신 환불 건은 관련 기준 및 매장 운영 원칙상 지원이 어렵습니다.${usePolicy ? ' 안내드린 규정(' + state.policy.policy_text.slice(0, 70) + ')에 따라' : ''} 공정하게 처리되고 있는 점 참고 부탁드립니다.`;
+        legal = `안녕하세요, ${storePrefix}해당 요구는 소비자분쟁해결기준 및 매장 규정에 부합하지 않아 응대가 어렵습니다. 사실과 다른 비방이나 협박성 조치는 관련 기록을 보관하여 원칙적으로 대응할 예정입니다.`;
+      } else if (len === 'long') {
+        gentle = `안녕하세요, ${storePrefix}먼저 소중한 시간 내어 저희를 찾아주셨는데 기대에 못 미쳐 아쉬운 마음이 크실 것 같습니다. 고객님 입장에서 충분히 속상하실 수 있는 부분이라 저희도 무겁게 받아들이고 있습니다. 다만 ${usePolicy ? '사전 안내드린 저희 매장 규정("' + state.policy.policy_text + '")과 ' : ''}일반적인 소비자분쟁해결기준상 이번 건은 전액 환불 처리가 어려운 점 정중히 양해 부탁드립니다. 대신 향후 이용 시 더 만족하실 수 있도록 세심히 살피겠습니다.`;
+        firm = `안녕하세요, ${storePrefix}전달주신 내용 확인하였습니다. 불편을 겪으신 점에 대해서는 유감스럽게 생각합니다. 다만 저희는 모든 고객님께 동일한 기준을 적용하고 있으며, ${usePolicy ? '사전 고지된 매장 규정("' + state.policy.policy_text + '")에 따라 ' : '소비자분쟁해결기준 및 전자상거래법 원칙에 따라 '}말씀하신 사유만으로는 환불 및 보상이 불가합니다. 정해진 원칙에 따른 안내이오니 너그러운 양해 부탁드립니다.`;
+        legal = `안녕하세요, ${storePrefix}고객님께서 요청하신 환불 및 보상 요구에 대해 안내드립니다. 객관적인 제품·서비스 하자 없이 진행되는 일방적인 환불 요구나 평가 테러 예고는 관련 법령(전자상거래법 및 소비자분쟁해결기준)상 정당한 사유로 인정되지 않습니다. ${usePolicy ? '또한 저희 매장 규정("' + state.policy.policy_text + '")에 근거하여 ' : ''}해당 요청은 수용이 불가함을 명확히 말씀드립니다. 향후 사실과 다른 허위 유포나 업무 방해 행위가 발생할 경우, 현재까지의 대화 내역 전체를 근거로 법적·플랫폼 공식 절차를 통해 대응할 수 있음을 정중히 고지합니다.`;
+      } else {
+        // normal
+        gentle = `안녕하세요, ${storePrefix}기대와 달라 속상하셨을 마음은 충분히 공감합니다. 다만 ${usePolicy ? '저희 매장 규정(' + state.policy.policy_text + ') 및 ' : ''}관련 기준상 이번 경우는 전액 환불이 어려운 점 정중히 양해 부탁드립니다. 다음에는 더 만족스러운 경험으로 보답하겠습니다.`;
+        firm = `안녕하세요, ${storePrefix}문의하신 내용 확인하였습니다. 불편하셨을 점은 유감이나, ${usePolicy ? '사전 안내된 매장 규정(' + state.policy.policy_text + ')에 따라 ' : '소비자분쟁해결기준 원칙에 따라 '}요청하신 환불은 처리가 어렵습니다. 모든 고객님께 공평하게 적용되는 기준인 점 참고 부탁드립니다.`;
+        legal = `안녕하세요, ${storePrefix}말씀하신 요구는 관련 법령 및 매장 원칙상 응대가 어렵습니다.${usePolicy ? ' (' + state.policy.policy_text + ')' : ''} 근거 없는 별점 협박이나 반복적인 무리한 요구에 대해서는 대화 기록을 보관하여 플랫폼 소명 및 법적 절차로 원칙 대응할 예정임을 안내드립니다.`;
+      }
+
+      return {
+        id: 'gen-' + Date.now(),
+        business_category: category,
+        dispute_tag: tag,
+        customer_message: message,
+        reply_length: len,
+        applied_policy: usePolicy ? state.policy.policy_text : null,
+        legal_shield: shield,
+        replies: { gentle, firm, legal },
+        created_at: new Date().toISOString()
+      };
+    }
+
+    function handleGenerate(silent = false) {
+      const msg = document.getElementById('input-message').value.trim();
+      if (msg.length < 2) {
+        showToast('고객 메시지를 2자 이상 입력해 주세요.', 'error');
+        document.getElementById('input-message').focus();
+        return;
+      }
+
+      const loadingEl = document.getElementById('results-loading');
+      const contentEl = document.getElementById('results-content');
+      document.getElementById('results-empty').classList.add('hidden');
+
+      if (!silent) {
+        contentEl.classList.add('hidden');
+        loadingEl.classList.remove('hidden');
+        setTimeout(() => {
+          loadingEl.classList.add('hidden');
+          contentEl.classList.remove('hidden');
+          const res = buildCSResult();
+          renderGeneratedOutput(res, true);
+          if (window.innerWidth < 1024) {
+            document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 320);
+      } else {
+        const res = buildCSResult();
+        renderGeneratedOutput(res, false);
+      }
+    }
+
+    function renderGeneratedOutput(res, saveToHistory = true) {
+      state.currentResult = res;
+      if (saveToHistory) {
+        state.history.unshift(res);
+        if (state.history.length > 30) state.history.pop();
+        saveState();
+        document.getElementById('sidebar-history-count').textContent = state.history.length;
+      }
+
+      document.getElementById('shield-basis').textContent = res.legal_shield.basis;
+      document.getElementById('shield-lines').innerHTML = res.legal_shield.lines
+        .map(line => `<li class="flex items-start gap-2"><span class="text-shield-brass font-bold">•</span><span>${escapeHtml(line)}</span></li>`).join('');
+      document.getElementById('shield-tip').textContent = `실전 팁: ${res.legal_shield.tip}`;
+
+      const container = document.getElementById('reply-cards-container');
+      container.innerHTML = ['gentle', 'firm', 'legal'].map(tier => {
+        const meta = TONE_META[tier];
+        const text = res.replies[tier];
+        return `
+          <div class="rounded-2xl bg-surface border border-border-default overflow-hidden shadow-card flex animate-in-card">
+            <div class="w-1.5 shrink-0 ${meta.bar}"></div>
+            <div class="flex-1 p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="inline-block text-[11.5px] font-bold px-2.5 py-0.5 rounded-full ${meta.badgeBg}">${meta.label}</span>
+                  <p class="text-[12px] text-ink-muted mt-1">${meta.desc}</p>
+                </div>
+                ${res.applied_policy ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-tint text-brand-primary">내 규정 반영됨</span>` : ''}
+              </div>
+              <p class="text-[14.5px] leading-[1.65] text-ink-primary whitespace-pre-line bg-canvas/55 rounded-xl p-3.5 border border-border-default/70">${escapeHtml(text)}</p>
+              <div class="flex items-center justify-end gap-2">
+                <button onclick="openImageCardModal('${tier}')" class="px-3 py-1.5 rounded-lg border border-border-default hover:bg-surface-subtle text-[12.5px] font-semibold text-ink-secondary transition-colors inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                  <span>이미지 카드로 공유</span>
+                </button>
+                <button onclick="copyText(${JSON.stringify(text).replace(/"/g, '&quot;')})" class="px-3.5 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-[12.5px] font-bold transition-colors inline-flex items-center gap-1.5">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  <span>복사하기</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== STORE POLICY ====================
+    function syncPolicyUI() {
+      const enabled = state.policy.is_enabled;
+      document.getElementById('policy-store-name').value = state.policy.store_name;
+      document.getElementById('policy-category').value = state.policy.business_category;
+      document.getElementById('policy-text').value = state.policy.policy_text;
+      document.getElementById('policy-char-count').textContent = state.policy.policy_text.length;
+
+      // Update toggles
+      [['policy-toggle-btn', 'policy-toggle-knob'], ['policy-page-toggle-btn', 'policy-page-toggle-knob']].forEach(([bId, kId]) => {
+        const b = document.getElementById(bId);
+        const k = document.getElementById(kId);
+        b.classList.toggle('bg-brand-primary', enabled);
+        b.classList.toggle('bg-border-strong', !enabled);
+        k.classList.toggle('translate-x-5', enabled);
+        k.classList.toggle('translate-x-0', !enabled);
+      });
+
+      document.getElementById('header-policy-status').textContent = enabled ? '반영 중' : '꺼짐';
+      document.getElementById('header-policy-status').className = enabled ? 'font-semibold text-brand-primary' : 'font-semibold text-ink-muted';
+      document.getElementById('header-policy-dot').className = enabled ? 'w-2 h-2 rounded-full bg-brand-primary' : 'w-2 h-2 rounded-full bg-ink-muted';
+      document.getElementById('generator-policy-preview').textContent = enabled
+        ? (state.policy.policy_text || '등록된 규정이 없습니다.')
+        : '현재 내 가게 규정이 꺼져 있습니다.';
+      document.getElementById('sidebar-history-count').textContent = state.history.length;
+    }
+
+    function togglePolicyEnabled() {
+      state.policy.is_enabled = !state.policy.is_enabled;
+      saveState();
+      syncPolicyUI();
+      if (state.currentResult) renderGeneratedOutput(buildCSResult(), false);
+      showToast(state.policy.is_enabled ? '내 가게 규정을 답변에 반영합니다.' : '내 가게 규정 반영을 껐습니다.');
+    }
+
+    function fillPolicyPreset(cat) {
+      document.getElementById('policy-category').value = cat;
+      const el = document.getElementById('policy-text');
+      el.value = POLICY_PRESETS[cat];
+      document.getElementById('policy-char-count').textContent = el.value.length;
+      showToast('추천 규정을 불러왔습니다. 저장하기를 눌러 확정하세요.');
+    }
+
+    function saveStorePolicy() {
+      state.policy.store_name = document.getElementById('policy-store-name').value.trim();
+      state.policy.business_category = document.getElementById('policy-category').value;
+      state.policy.policy_text = document.getElementById('policy-text').value.trim();
+      saveState();
+      syncPolicyUI();
+      if (state.currentResult) renderGeneratedOutput(buildCSResult(), false);
+      showToast('내 가게 규정이 안전하게 저장되었습니다.');
+    }
+
+    // ==================== HISTORY ====================
+    function renderHistory() {
+      const listEl = document.getElementById('history-list');
+      const q = (document.getElementById('history-search')?.value || '').trim().toLowerCase();
+      const filtered = state.history.filter(item =>
+        !q || item.customer_message.toLowerCase().includes(q) || item.replies.firm.toLowerCase().includes(q)
+      );
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="rounded-2xl bg-surface border border-border-default p-8 text-center text-[13.5px] text-ink-muted">저장된 답변 기록이 없습니다. 방패 답변을 생성하면 자동으로 기록됩니다.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => `
+        <div class="rounded-2xl bg-surface border border-border-default p-4 sm:p-5 shadow-card space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[11.5px] font-bold px-2 py-0.5 rounded bg-surface-subtle text-ink-secondary">${CATEGORY_LABELS[item.business_category] || '기타'}</span>
+              <span class="text-[11.5px] text-ink-muted tabular-nums">${new Date(item.created_at).toLocaleString('ko-KR', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="loadHistoryIntoGenerator('${item.id}')" class="text-[12px] font-semibold text-brand-primary hover:underline">다시 불러오기</button>
+              <button onclick="deleteHistoryItem('${item.id}')" class="text-[12px] font-medium text-ink-muted hover:text-tone-legal">삭제</button>
+            </div>
+          </div>
+          <p class="text-[13px] text-ink-secondary line-clamp-2">고객 문의: "${escapeHtml(item.customer_message)}"</p>
+          <div class="rounded-xl bg-canvas/60 border border-border-default p-3 flex items-start justify-between gap-3">
+            <p class="text-[13.5px] text-ink-primary leading-relaxed line-clamp-2">${escapeHtml(item.replies.firm)}</p>
+            <button onclick="copyText(${JSON.stringify(item.replies.firm).replace(/"/g, '&quot;')})" class="shrink-0 px-2.5 py-1 rounded-lg bg-brand-primary text-white text-[11.5px] font-bold">복사</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function loadHistoryIntoGenerator(id) {
+      const item = state.history.find(h => h.id === id);
+      if (!item) return;
+      document.getElementById('input-category').value = item.business_category;
+      document.getElementById('input-tag').value = item.dispute_tag;
+      document.getElementById('input-message').value = item.customer_message;
+      document.getElementById('input-char-count').textContent = item.customer_message.length;
+      switchView('generator');
+      renderGeneratedOutput(item, false);
+      showToast('이전 기록을 불러왔습니다.');
+    }
+
+    function deleteHistoryItem(id) {
+      state.history = state.history.filter(h => h.id !== id);
+      saveState();
+      syncPolicyUI();
+      renderHistory();
+      showToast('선택한 기록을 삭제했습니다.');
+    }
+
+    function confirmClearHistory() {
+      if (!state.history.length) return showToast('비울 기록이 없습니다.');
+      openConfirm('히스토리 전체 삭제', '저장된 모든 답변 기록을 삭제하시겠습니까?', () => {
+        state.history = [];
+        saveState();
+        syncPolicyUI();
+        renderHistory();
+        showToast('히스토리를 모두 비웠습니다.');
+      });
+    }
+
+    // ==================== COMMUNITY BOARD ====================
+    function filterCommunity(cat) {
+      state.communityFilter = cat;
+      renderCommunity();
+    }
+
+    function renderCommunity() {
+      document.querySelectorAll('.cfilter-btn').forEach(btn => {
+        const active = btn.dataset.cfilter === state.communityFilter;
+        btn.classList.toggle('bg-sidebar-bg', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-surface', !active);
+        btn.classList.toggle('border', !active);
+        btn.classList.toggle('border-border-default', !active);
+        btn.classList.toggle('text-ink-secondary', !active);
+      });
+
+      const list = state.community.filter(p => state.communityFilter === 'all' || p.business_category === state.communityFilter);
+      document.getElementById('community-list').innerHTML = list.map(post => {
+        const tone = TONE_META[post.tone_level] || TONE_META.firm;
+        const cheered = state.reactedPostIds.includes(post.id + '_cheer');
+        const helped = state.reactedPostIds.includes(post.id + '_help');
+        return `
+          <article class="rounded-2xl bg-surface border border-border-default p-5 shadow-card flex flex-col justify-between gap-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-[11.5px] font-bold px-2 py-0.5 rounded bg-surface-subtle text-ink-secondary">${CATEGORY_LABELS[post.business_category] || '기타'}</span>
+                  <span class="text-[12.5px] font-semibold text-ink-primary">${escapeHtml(post.author_nickname)}</span>
+                </div>
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${tone.badgeBg}">${tone.label.split(' ')[0]}</span>
+              </div>
+              <p class="text-[13.5px] font-bold text-ink-primary leading-snug">상황: ${escapeHtml(post.dispute_summary)}</p>
+              <div class="rounded-xl bg-canvas/70 border border-border-default p-3.5 text-[13.5px] leading-relaxed text-ink-primary">
+                "${escapeHtml(post.best_reply)}"
+              </div>
+              <div class="text-[12px] text-shield-brass font-medium flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 4v5c0 5-3.5 8.5-7 9.8C8.5 20.5 5 17 5 12V7l7-4z"/></svg>
+                <span>${escapeHtml(post.legal_point)}</span>
+              </div>
+            </div>
+            <div class="pt-3 border-t border-border-default flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button onclick="reactPost('${post.id}', 'cheer')" class="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold border transition-colors tabular-nums ${cheered ? 'bg-brand-tint border-brand-primary/30 text-brand-primary' : 'bg-surface border-border-default text-ink-secondary hover:bg-surface-subtle'}">
+                  속 시원해요 ${post.cheer_count}
+                </button>
+                <button onclick="reactPost('${post.id}', 'help')" class="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold border transition-colors tabular-nums ${helped ? 'bg-brand-tint border-brand-primary/30 text-brand-primary' : 'bg-surface border-border-default text-ink-secondary hover:bg-surface-subtle'}">
+                  참고할게요 ${post.helpful_count}
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="shareCommunityPost('${post.id}')" class="px-2.5 py-1.5 rounded-lg text-[12px] font-semibold text-ink-secondary hover:bg-surface-subtle">공유</button>
+                <button onclick="loadCommunityToGenerator('${post.id}')" class="px-3 py-1.5 rounded-lg bg-brand-primary text-white text-[12px] font-bold hover:bg-brand-primary-hover">내 입력창에 불러오기</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function reactPost(id, type) {
+      const key = `${id}_${type}`;
+      if (state.reactedPostIds.includes(key)) return showToast('이미 공감을 누르셨습니다.');
+      const post = state.community.find(p => p.id === id);
+      if (!post) return;
+      if (type === 'cheer') post.cheer_count += 1;
+      else post.helpful_count += 1;
+      state.reactedPostIds.push(key);
+      saveState();
+      renderCommunity();
+    }
+
+    function loadCommunityToGenerator(id) {
+      const post = state.community.find(p => p.id === id);
+      if (!post) return;
+      document.getElementById('input-category').value = post.business_category;
+      document.getElementById('input-message').value = post.dispute_summary;
+      document.getElementById('input-char-count').textContent = post.dispute_summary.length;
+      switchView('generator');
+      handleGenerate();
+    }
+
+    function shareCommunityPost(id) {
+      const url = `${window.location.href.split('?')[0]}?utm_source=viral_share&post=${id}`;
+      copyText(url, '단톡방 공유 링크가 복사되었습니다! 보너스 치트키도 함께 열렸습니다.');
+      unlockSecretState();
+    }
+
+    function openNewPostModal() { document.getElementById('new-post-modal').classList.remove('hidden'); }
+
+    function submitNewPost() {
+      const summary = document.getElementById('post-summary').value.trim();
+      const reply = document.getElementById('post-reply').value.trim();
+      const legal = document.getElementById('post-legal').value.trim() || '사전 고지된 매장 원칙 및 소비자분쟁해결기준 적용';
+      if (summary.length < 5 || reply.length < 10) {
+        return showToast('상황 요약과 답변 내용을 충분히 입력해 주세요.', 'error');
+      }
+      const adjs = ['단호한', '침착한', '당당한', '지혜로운', '깔끔한'];
+      const nouns = ['카페사장님', '셀러님', '원장님', '공방지기', '대표님'];
+      const nick = `${adjs[Math.floor(Math.random()*adjs.length)]} ${nouns[Math.floor(Math.random()*nouns.length)]}`;
+      state.community.unshift({
+        id: 'post-' + Date.now(),
+        author_nickname: nick,
+        business_category: document.getElementById('post-category').value,
+        dispute_summary: summary,
+        best_reply: reply,
+        tone_level: document.getElementById('post-tone').value,
+        legal_point: legal,
+        cheer_count: 1,
+        helpful_count: 0
+      });
+      saveState();
+      closeModal('new-post-modal');
+      document.getElementById('post-summary').value = '';
+      document.getElementById('post-reply').value = '';
+      document.getElementById('post-legal').value = '';
+      renderCommunity();
+      showToast('익명 사례가 성공적으로 등록되었습니다.');
+    }
+
+    // ==================== SECRET TEMPLATES (SHARE-TO-UNLOCK) ====================
+    function updateSecretBadges() {
+      const badge = document.getElementById('sidebar-secret-badge');
+      const cta = document.getElementById('unlock-cta-btn');
+      if (state.isSecretUnlocked) {
+        badge.textContent = '열람가능';
+        badge.className = 'text-[10px] px-1.5 py-0.5 rounded bg-brand-primary text-white font-semibold';
+        if (cta) {
+          cta.textContent = '전체 잠금해제 완료 (평생 열람)';
+          cta.disabled = true;
+          cta.classList.add('opacity-70', 'cursor-default');
+        }
+      }
+    }
+
+    function unlockSecretState() {
+      if (!state.isSecretUnlocked) {
+        state.isSecretUnlocked = true;
+        saveState();
+        updateSecretBadges();
+        renderSecretTemplates();
+      }
+    }
+
+    function unlockSecretByShare() {
+      const shareUrl = `${window.location.href.split('?')[0]}?utm_source=viral_share&ref=unlock_share`;
+      if (navigator.share) {
+        navigator.share({
+          title: '선긋기 CS — 1인 사장님 5초 진상 방어 답변기',
+          text: '진상 문자 보고 손 떨릴 때, 5초 만에 법적 근거와 거절 답변 3종 뽑아주는 무료 웹앱이에요.',
+          url: shareUrl
+        }).catch(() => {});
+      }
+      copyText(shareUrl, '공유 링크가 복사되었고, 악성 리뷰 치트키 10선이 평생 잠금 해제되었습니다!');
+      unlockSecretState();
+    }
+
+    function renderSecretTemplates() {
+      const grid = document.getElementById('secret-templates-grid');
+      grid.innerHTML = SECRET_TEMPLATES.map((tpl, idx) => {
+        const locked = !state.isSecretUnlocked && idx >= 2;
+        return `
+          <div class="relative rounded-2xl bg-surface border border-border-default p-5 shadow-card flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-surface-subtle text-ink-secondary">${tpl.tag}</span>
+                <span class="text-[11px] font-bold text-ink-muted tabular-nums">#${String(idx + 1).padStart(2, '0')}</span>
+              </div>
+              <h3 class="text-[14.5px] font-bold text-ink-primary mb-2">${tpl.title}</h3>
+              <p class="text-[13px] leading-relaxed text-ink-secondary ${locked ? 'blur-xs select-none' : ''}">${tpl.body}</p>
+            </div>
+            ${locked ? `
+              <div class="absolute inset-0 bg-surface/60 backdrop-blur-[2px] rounded-2xl flex items-center justify-center p-4">
+                <button onclick="unlockSecretByShare()" class="px-4 py-2 rounded-xl bg-sidebar-bg text-white text-[12.5px] font-bold shadow-sm hover:bg-brand-primary transition-colors">
+                  1회 공유하고 전체 열기
+                </button>
+              </div>
+            ` : `
+              <div class="flex justify-end">
+                <button onclick="copyText(${JSON.stringify(tpl.body).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-lg bg-brand-primary hover:bg-brand-primary-hover text-white text-[12px] font-bold">답글 복사</button>
+              </div>
+            `}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== IMAGE CARD CANVAS GENERATOR ====================
+    function openImageCardModal(tier) {
+      if (!state.currentResult) return;
+      const meta = TONE_META[tier];
+      const reply = state.currentResult.replies[tier];
+      const basis = state.currentResult.legal_shield.basis;
+      const summary = state.currentResult.customer_message.slice(0, 72) + (state.currentResult.customer_message.length > 72 ? '...' : '');
+      state.modalCardData = { tier, meta, reply, basis, summary };
+
+      document.getElementById('image-card-modal').classList.remove('hidden');
+      drawShareCanvas(state.modalCardData);
+    }
+
+    function drawShareCanvas({ meta, reply, basis, summary }) {
+      const canvas = document.getElementById('share-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1350;
+
+      // Background
+      ctx.fillStyle = '#F6F5F1';
+      ctx.fillRect(0, 0, W, H);
+
+      // Top Brand Header Bar
+      ctx.fillStyle = '#142422';
+      ctx.fillRect(0, 0, W, 170);
+
+      ctx.fillStyle = '#A7D7CE';
+      ctx.font = 'bold 28px Pretendard, sans-serif';
+      ctx.fillText('1인 사장님 5초 CS 방패', 72, 74);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 44px Pretendard, sans-serif';
+      ctx.fillText(meta.label, 72, 130);
+
+      // Situation Box
+      ctx.fillStyle = '#EFECE6';
+      roundRect(ctx, 72, 220, W - 144, 180, 24, true, false);
+      ctx.fillStyle = '#7D8581';
+      ctx.font = 'bold 26px Pretendard, sans-serif';
+      ctx.fillText('고객 억지 요구 상황', 108, 272);
+      ctx.fillStyle = '#181B1A';
+      ctx.font = '500 30px Pretendard, sans-serif';
+      wrapText(ctx, `"${summary}"`, 108, 326, W - 216, 44, 2);
+
+      // Main Reply Card
+      ctx.fillStyle = '#FFFFFF';
+      roundRect(ctx, 72, 436, W - 144, 590, 28, true, false);
+      ctx.strokeStyle = '#E5E2DC';
+      ctx.lineWidth = 3;
+      roundRect(ctx, 72, 436, W - 144, 590, 28, false, true);
+
+      ctx.fillStyle = '#0F5C52';
+      ctx.font = 'bold 28px Pretendard, sans-serif';
+      ctx.fillText('실전 방어 명답변', 112, 498);
+
+      ctx.fillStyle = '#181B1A';
+      ctx.font = '500 34px Pretendard, sans-serif';
+      wrapText(ctx, reply, 112, 565, W - 224, 54, 8);
+
+      // Legal Shield Footer Box
+      ctx.fillStyle = '#FBF7EC';
+      roundRect(ctx, 72, 1060, W - 144, 130, 22, true, false);
+      ctx.fillStyle = '#9A6B16';
+      ctx.font = 'bold 26px Pretendard, sans-serif';
+      ctx.fillText(`법적 근거: ${basis}`, 112, 1136);
+
+      // Bottom Watermark
+      ctx.fillStyle = '#4E5653';
+      ctx.font = 'bold 28px Pretendard, sans-serif';
+      ctx.fillText('🛡️ 선긋기 CS — 5초 진상 방어 답변 생성기', 72, 1275);
+    }
+
+    function roundRect(ctx, x, y, w, h, r, fill, stroke) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+      if (fill) ctx.fill();
+      if (stroke) ctx.stroke();
+    }
+
+    function wrapText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+      const chars = text.split('');
+      let line = '';
+      let lineCount = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && line.length > 0) {
+          lineCount++;
+          if (lineCount >= maxLines) {
+            ctx.fillText(line.slice(0, -1) + '...', x, y);
+            return;
+          }
+          ctx.fillText(line, x, y);
+          line = chars[i];
+          y += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) ctx.fillText(line, x, y);
+    }
+
+    function downloadCardPng() {
+      const canvas = document.getElementById('share-canvas');
+      const link = document.createElement('a');
+      link.download = `선긋기CS_방패답변_${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      unlockSecretState();
+      showToast('PNG 이미지가 저장되었습니다! 악성 리뷰 치트키도 잠금 해제되었습니다.');
+    }
+
+    function shareCardNativeOrCopy() {
+      const shareUrl = `${window.location.href.split('?')[0]}?utm_source=viral_share&ref=card_share`;
+      if (navigator.share) {
+        navigator.share({
+          title: '선긋기 CS — 5초 진상 방어 답변',
+          text: state.modalCardData?.reply || '',
+          url: shareUrl
+        }).catch(() => {});
+      }
+      copyText(shareUrl, '공유 링크가 복사되었습니다! 악성 리뷰 치트키가 열람 가능해졌습니다.');
+      unlockSecretState();
+    }
+
+    // ==================== MODALS & UTILITIES ====================
+    function openSyncModal() { document.getElementById('sync-modal').classList.remove('hidden'); }
+    function simulateSync(provider) {
+      state.syncedProvider = provider;
+      saveState();
+      document.getElementById('sync-status-label').textContent = `${provider} 동기화됨`;
+      closeModal('sync-modal');
+      showToast(`${provider} 계정과 기기 동기화가 연결되었습니다.`);
+    }
+
+    function openProModal() { document.getElementById('pro-modal').classList.remove('hidden'); }
+    function submitProWaitlist() {
+      const contact = document.getElementById('pro-contact').value.trim();
+      if (contact.length < 4) return showToast('이메일 또는 휴대폰 번호를 입력해 주세요.', 'error');
+      closeModal('pro-modal');
+      document.getElementById('pro-contact').value = '';
+      showToast('PRO 플랜 사전 알림 신청이 완료되었습니다!');
+    }
+
+    function openConfirm(title, desc, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      const btn = document.getElementById('confirm-ok-btn');
+      btn.onclick = () => {
+        closeModal('confirm-modal');
+        onConfirm();
+      };
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function copyText(text, customMsg = '클립보드에 복사되었습니다. 카톡이나 문자에 바로 붙여넣으세요!') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(customMsg)).catch(() => fallbackCopy(text, customMsg));
+      } else {
+        fallbackCopy(text, customMsg);
+      }
+    }
+
+    function fallbackCopy(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(msg);
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl shadow-floating text-[13px] font-semibold flex items-center gap-2 border animate-in-card ${
+        type === 'error' ? 'bg-tone-legal text-white border-tone-legal' : 'bg-sidebar-bg text-white border-white/15'
+      }`;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.2s';
+        setTimeout(() => el.remove(), 220);
+      }, 2800);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>

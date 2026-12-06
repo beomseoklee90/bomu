@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>선긋기 CS — 프로덕트 요구사항 명세서 (PRD Dashboard)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .gradient-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #334155 100%);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Header / Hero -->
+  <header class="gradient-hero text-white py-12 px-6 shadow-lg">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-wrap items-center gap-2 mb-4">
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+          Phase 1 · Product Requirements Document (SSOT)
+        </span>
+        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+          Confirmed v1.0 Scope
+        </span>
+      </div>
+      <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight mb-3">
+        🛡️ 선긋기 CS <span class="text-indigo-300 font-semibold text-2xl md:text-3xl">(가칭: LineDraw CS)</span>
+      </h1>
+      <p class="text-slate-200 text-lg md:text-xl max-w-4xl leading-relaxed font-medium">
+        "진상 고객이나 무리한 환불 요구 메시지를 붙여넣으면, <strong class="text-amber-300">감정 싸움 없이 법적·규정상 선을 딱 그으면서도 정중하게 거절하는 CS 답변 3종</strong>과 <strong class="text-emerald-300">핵심 법적 근거</strong>를 5초 만에 만들어 주는 1인 사장님 전용 반응형 웹앱"
+      </p>
+      <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-700/80 text-sm">
+        <div>
+          <span class="text-slate-400 block text-xs">핵심 타겟</span>
+          <span class="font-semibold text-white">전 업종 1인 사업자·소상공인</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-xs">타겟 연령 및 환경</span>
+          <span class="font-semibold text-white">20~50대 / 모바일·PC 완벽 호환</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-xs">진입 장벽</span>
+          <span class="font-semibold text-emerald-300">무로그인 5초 즉시 생성</span>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-xs">핵심 바이럴 엔진</span>
+          <span class="font-semibold text-amber-300">익명 퇴치 게시판 & 이미지 카드 공유</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-6 py-10 space-y-12">
+
+    <!-- Section 1: Target Persona Card -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">01</span>
+        <h2 class="text-2xl font-bold text-slate-900">핵심 타겟 페르소나 (Target Persona)</h2>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8 grid md:grid-cols-3 gap-6">
+        <div class="md:col-span-1 bg-slate-50 rounded-xl p-5 border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold mb-3">
+              대표 페르소나 프로필
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-1">홀로 응대까지 다 하는<br/>2050 대한민국 사장님</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              인스타 마켓, 스마트스토어, 동네 카페, 식당, 네일샵, 프리랜서 등 CS 전담팀 없이 직접 고객 메시지를 확인하고 처리하는 모든 사장님
+            </p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 space-y-2 text-xs text-slate-600">
+            <div class="flex justify-between"><span class="font-semibold text-slate-800">연령 스펙트럼</span><span>20대 ~ 50대 전 계층</span></div>
+            <div class="flex justify-between"><span class="font-semibold text-slate-800">주 소통 채널</span><span>카톡 · 문자 · DM · 배민 리뷰</span></div>
+            <div class="flex justify-between"><span class="font-semibold text-slate-800">필수 디바이스</span><span>외부(모바일) + 매장/집(PC)</span></div>
+          </div>
+        </div>
+
+        <div class="md:col-span-2 grid sm:grid-cols-2 gap-4">
+          <div class="p-5 rounded-xl border border-slate-200 bg-white">
+            <h4 class="font-bold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">📱</span> 사용 맥락 및 행동 패턴
+            </h4>
+            <ul class="text-sm text-slate-600 space-y-2 leading-relaxed list-disc list-inside">
+              <li>장사 중이나 이동 중 <strong>스마트폰으로 진상 카톡을 복사해 즉시 붙여넣고</strong> 바로 답장하길 원함</li>
+              <li>집이나 매장 포스·노트북에서는 <strong>PC 큰 화면으로 오픈마켓/리뷰 CS를 일괄 처리</strong>함</li>
+              <li>복잡한 회원가입이나 프롬프트 작성 없이 버튼 클릭 몇 번으로 끝나는 직관적 UI 선호</li>
+            </ul>
+          </div>
+          <div class="p-5 rounded-xl border border-rose-200 bg-rose-50/40">
+            <h4 class="font-bold text-rose-900 mb-2 flex items-center gap-2">
+              <span class="text-lg">⚠️</span> 기존 대안 수단의 한계
+            </h4>
+            <ul class="text-sm text-slate-700 space-y-2 leading-relaxed list-disc list-inside">
+              <li><strong>직접 고민해 작성</strong>: 손이 떨려 30분~1시간씩 썼다 지웠다 반복, 본업 마비</li>
+              <li><strong>일반 챗봇(ChatGPT 등)</strong>: 너무 로봇 같거나 <em>"무조건 죄송합니다"</em>만 남발해 실전 사용 불가</li>
+              <li><strong>법무사/노무사·커뮤니티</strong>: 건당 몇만 원짜리 환불 분쟁마다 전문가에게 즉시 물어볼 수 없음</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Problem -> Solution Arrow Diagram -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">02</span>
+        <h2 class="text-2xl font-bold text-slate-900">핵심 문제 → 해결책 구조도 (Problem to Solution)</h2>
+      </div>
+
+      <div class="grid lg:grid-cols-11 gap-4 items-stretch">
+        <!-- Pain Points & Root Causes -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-rose-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-rose-100 text-rose-800 text-xs font-bold mb-3">
+              PAIN POINT & ROOT CAUSE (문제와 근본 원인)
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 mb-4">왜 사장님들은 매일 진상 문자에 무너질까?</h3>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-100">
+                <p class="font-bold text-sm text-rose-900">1. 극심한 감정 소모 & 시간 손실</p>
+                <p class="text-xs text-slate-600 mt-1">억지 요구를 보면 화가 나고 별점 테러가 두려워 답장 하나에 영업시간 1시간을 허비함.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-rose-50 border border-rose-100">
+                <p class="font-bold text-sm text-rose-900">2. 법·규정 무지로 인한 억울한 환불 손해</p>
+                <p class="text-xs text-slate-600 mt-1">정당하게 거절해도 되는 상황인지 확신이 없어 내 돈을 물어주거나, 감정적 말실수로 분쟁을 키움.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-100 border border-slate-200">
+                <p class="font-bold text-sm text-slate-800">🔍 근본 원인 (Root Cause)</p>
+                <p class="text-xs text-slate-600 mt-1">한국 자영업 맥락에 맞는 <strong>'정중하지만 단호한 실전 화법'</strong>과 <strong>'소비자분쟁해결기준 등 법적 방패'</strong>를 동시에 즉시 결합해 주는 전용 도구가 없음.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Arrow Connector -->
+        <div class="lg:col-span-1 flex items-center justify-center py-2">
+          <div class="w-12 h-12 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-md font-bold text-xl rotate-90 lg:rotate-0">
+            ➔
+          </div>
+        </div>
+
+        <!-- Solution & Value Proposition -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-emerald-200 shadow-sm p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-md bg-emerald-100 text-emerald-800 text-xs font-bold mb-3">
+              SOLUTION & VALUE PROPOSITION (핵심 해결책)
+            </span>
+            <h3 class="text-lg font-bold text-slate-900 mb-4">감정은 빼고 규정은 세우는 5초 CS 방패</h3>
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                <p class="font-bold text-sm text-emerald-950">✅ 무로그인 강도별 3종 답변 + 길이 조절 (짧게/보통/길게)</p>
+                <p class="text-xs text-slate-600 mt-1">① 부드러운 완곡 거절 / ② 단호한 규정 안내 / ③ 최종 법적 선 긋기 3가지를 원하는 길이로 5초 생성 & 원클릭 복사.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-100">
+                <p class="font-bold text-sm text-emerald-950">⚖️ 법적·소비자분쟁해결기준 방패 3줄 요약</p>
+                <p class="text-xs text-slate-600 mt-1">해당 케이스의 환불 의무 여부와 대응 포인트를 즉시 브리핑하여 억울한 금전 손실 차단.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-indigo-50/70 border border-indigo-100">
+                <p class="font-bold text-sm text-indigo-950">🏪 내 가게 규정 자동 반영 + 익명 게시판 & 카드 공유</p>
+                <p class="text-xs text-slate-600 mt-1">우리 매장 환불 규정을 저장해 자동 인용하고, 히스토리 관리·익명 진상 퇴치 사례 공감·이미지 카드 공유까지 원스톱 제공.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Feature Prioritization Table (P0 / P1 / P2) -->
+    <section>
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">03</span>
+          <h2 class="text-2xl font-bold text-slate-900">기능 우선순위 명세 (Feature Prioritization)</h2>
+        </div>
+        <span class="text-xs text-slate-500 font-medium">* P0~P2 핵심 요구사항을 v1.0 설계 아키텍처에 체계적 반영</span>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-5 font-bold w-28">우선순위</th>
+                <th class="py-3.5 px-5 font-bold w-64">기능명</th>
+                <th class="py-3.5 px-5 font-bold">상세 스펙 및 구현 포인트</th>
+                <th class="py-3.5 px-5 font-bold w-48">핵심 가치</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 text-sm">
+              <tr>
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700">P0 · 필수</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">무로그인 5초 생성기 &<br/>답변 길이 선택 버튼</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  진상 메시지 붙여넣기 + 업종/상황 태그 선택 + <strong>답변 길이(<code>짧게</code> / <code>보통</code> / <code>길게</code>) 토글 버튼</strong> 제공. 모바일·PC 완벽 반응형 UI.
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">진입장벽 Zero, 상황별 길이 맞춤</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700">P0 · 필수</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">강도별 CS 거절 답변 3종 &<br/>원클릭 복사</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  ① 부드러운 완곡 거절 / ② 단호한 규정 원칙 고수 / ③ 최종 법적 선 긋기 3종 동시 출력. 로봇 말투 제거 및 원터치 복사 토스트 알림.
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">감정 소모 차단, 즉시 실전 복붙</td>
+              </tr>
+              <tr>
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-700">P0 · 필수</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">법적·규정 방패 요약 박스</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  전자상거래법·소비자분쟁해결기준 등 관련 기준 3줄 핵심 요약 및 대응 주의점 브리핑 (하단 법적 참고용 면책 안내 포함).
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">억울한 환불 손실 방어</td>
+              </tr>
+              <tr class="bg-amber-50/20">
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">P1 · 핵심보조</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">내 가게 환불 규정 저장소</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  회원가입 없이 우리 가게만의 환불·예약·노쇼 규정을 저장해 두고 ON/OFF 스위치로 답변 생성 시 자동 인용.
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">초개인화 맞춤 답변 & 락인(Lock-in)</td>
+              </tr>
+              <tr class="bg-amber-50/20">
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">P1 · 핵심보조</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">내 답변 히스토리 보관함</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  이전에 생성했던 진상 응대 내역 자동 저장, 다시 열람, 재복사 및 개별/전체 삭제 관리.
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">반복 진상 유형 1초 재대응</td>
+              </tr>
+              <tr class="bg-amber-50/20">
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800">P1 · 핵심보조</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">SNS·단톡방 이미지 카드 공유</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  사이다 정중 거절 답변을 깔끔한 카드 뉴스 형태 이미지(PNG)로 생성·다운로드하여 인스타 스토리나 사장님 단톡방에 즉시 공유.
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">자발적 오가닉 바이럴 확산</td>
+              </tr>
+              <tr class="bg-emerald-50/20">
+                <td class="py-4 px-5 align-top">
+                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">P2 · 커뮤니티/확장</span>
+                </td>
+                <td class="py-4 px-5 font-bold text-slate-900 align-top">익명 진상 퇴치 게시판 &<br/>공감 투표 (+베스트 시드)</td>
+                <td class="py-4 px-5 text-slate-600 align-top">
+                  초기 유령 게시판 방지를 위한 <strong>업종별 베스트 명답변 기본 수록</strong> + 사장님들이 익명으로 퇴치 사례를 등록하고 <strong>'속 시원해요 / 참고할게요' 공감</strong>을 누르는 오픈 피드.
+                </td>
+                <td class="py-4 px-5 text-slate-700 font-medium align-top">체류 시간 증대 & 카타르시스</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: User Journey Scenario (4 Steps) -->
+    <section>
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-bold flex items-center justify-center text-sm">04</span>
+        <h2 class="text-2xl font-bold text-slate-900">유저 저니 시나리오 (User Happy Path — 4단계)</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative">
+          <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">Step 01 · 접속</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-2">진상 문자 수신 후 즉시 진입</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            "다 먹었는데 맛없으니 환불 안 해주면 별점 1점 테러하겠다"는 카톡을 받은 카페 사장님이 스마트폰으로 접속. 로그인 창 없이 즉시 입력 화면 노출.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative">
+          <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">Step 02 · 입력 & 설정</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-2">복붙 + 길이·내 규정 선택</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            메시지를 붙여넣고 업종 <code>요식·카페</code>, 답변 길이 <code>보통</code> 선택 후, 미리 저장해 둔 <strong>'내 가게 환불 규정 반영'</strong> 스위치를 켜고 생성 클릭.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative">
+          <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">Step 03 · 문제 해결</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-2">법적 근거 확인 & 5초 답장</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            <strong>법적 방패 요약</strong>("단순 기호 차이 환불 의무 없음")으로 안심한 뒤, <strong>Lv.2 단호한 규정 고수형</strong> 답변을 원클릭 복사해 카톡 전송 완료.
+          </p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm relative">
+          <span class="text-xs font-extrabold text-indigo-600 uppercase tracking-wider">Step 04 · 보관 & 확산</span>
+          <h3 class="font-bold text-slate-900 text-base mt-1 mb-2">히스토리 저장 & 카드 공유</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            내역이 <strong>히스토리</strong>에 자동 보관되고, 통쾌한 명답변을 <strong>이미지 카드로 저장</strong>해 사장님 단톡방에 공유 및 <strong>익명 게시판</strong>에서 공감 투표 참여.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="max-w-6xl mx-auto px-6 py-8 text-center text-xs text-slate-400 border-t border-slate-200 mt-6">
+    Generated by VibeCodingFramework Phase 1 (Senior PdM Agent) · Next Step: Invoke <code class="text-slate-600 font-semibold">@02_GTM_Marketer.md</code>
+  </footer>
+
+</body>
+</html>
