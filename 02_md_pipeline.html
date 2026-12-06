@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 7단계 .md | 실전 바이브 코딩 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 공통 내비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <a href="01_local_agent.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
+        </a>
+
+        <nav class="nav-scroll flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="챕터 내비게이션">
+          <a href="01_local_agent.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            01 로컬 에이전트
+          </a>
+          <a href="02_md_pipeline.html" aria-current="page"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
+            02 7단계 .md
+          </a>
+          <a href="03_prompt_engineering.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            03 프롬프트 본질
+          </a>
+          <a href="04_prompt_types.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            04 프롬프트 유형
+          </a>
+          <a href="05_agent_combo.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            05 에이전트 조합
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+
+    <!-- 챕터 헤더 -->
+    <section class="space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold tracking-wide uppercase">
+        <span>Part 02</span>
+        <span class="text-indigo-300">|</span>
+        <span>실전 워크플로우</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        7단계 .md 실전 파이프라인
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        AI 한 명에게 "앱 만들어줘"라고 한 번에 시키지 않습니다. 스타트업 전문가 7명에게 순서대로 바통을 넘기듯, 각 단계의 결과물을 .md 파일로 남기며 완성도를 끌어올립니다.
+      </p>
+    </section>
+
+    <!-- 전체 워크플로우 시각화 (바통 터치 릴레이) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">스타트업 7인 릴레이 워크플로우</h2>
+          <p class="text-xs sm:text-sm text-slate-500">각 카드를 클릭하면 해당 단계의 상세 설명과 예시로 이동합니다.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-3 py-1 rounded-full self-start sm:self-auto">
+          <svg class="w-3.5 h-3.5 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          <span>순차적 바통 터치</span>
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+        <a href="#stage-1" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 01</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">PM</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">01_PRD</p>
+        </a>
+
+        <a href="#stage-2" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 02</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">Marketer</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">02_GTM</p>
+        </a>
+
+        <a href="#stage-3" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 03</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">Architect</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">03_Architecture</p>
+        </a>
+
+        <a href="#stage-4" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 04</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">Designer</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">04_Designer</p>
+        </a>
+
+        <a href="#stage-5" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 05</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">CEO</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">05_CEO</p>
+        </a>
+
+        <a href="#stage-6" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 06</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">Developer</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">06_FinalTask</p>
+        </a>
+
+        <a href="#stage-7" class="group border border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40 rounded-xl p-3 transition-all space-y-1.5 col-span-2 sm:col-span-1">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-indigo-600">STEP 07</span>
+            <svg class="w-3.5 h-3.5 text-slate-300 group-hover:text-indigo-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <p class="font-bold text-sm text-slate-900">QA</p>
+          <p class="text-[11px] font-mono text-slate-500 truncate">07_Audit</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- 7단계 상세 카드 -->
+    <div class="space-y-8">
+
+      <!-- Stage 1: PM -->
+      <article id="stage-1" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">01</span>
+              <h3 class="text-xl font-bold text-slate-900">PM (제품 기획자)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">01_PRD</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 누구의 어떤 불편함을 해결할 것인지 정의하고, 첫 버전에 꼭 들어갈 최소 핵심 기능(MVP)을 확정합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 식당을 열기 전, "직장인을 위한 5분 컷 점심 덮밥집"처럼 손님층과 대표 메뉴 3가지만 먼저 정하는 <strong>창업 기획서</strong> 단계입니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (output/01_prd.md)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>타겟 유저:</strong> 바쁜 30대 직장인</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>Pain Point:</strong> 가계부 앱이 복잡해 3일 만에 포기함</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>핵심 니즈:</strong> 3초 만에 지출 금액만 빠르게 기록</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>MVP 기능:</strong> 금액 입력 + 이번 달 남은 예산 표시</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="01_PdM.md 지침에 따라 내 아이디어를 분석해 줘. 타겟 유저, 핵심 불편함(Pain Point), 그리고 첫 출시(MVP)에 꼭 필요한 기능 3가지만 추려서 output/01_prd.md 파일로 작성해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>01_PdM.md 지침에 따라 내 아이디어를 분석해 줘. 타겟 유저, 핵심 불편함(Pain Point), 그리고 첫 출시(MVP)에 꼭 필요한 기능 3가지만 추려서 output/01_prd.md 파일로 작성해 줘.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stage 2: Marketer -->
+      <article id="stage-2" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">02</span>
+              <h3 class="text-xl font-bold text-slate-900">Marketer (그로스 마케터)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">02_GTM</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 개발이 끝난 뒤 홍보를 고민하지 않고, 초기 유저가 들어오고 공유하게 만드는 마케팅 장치를 앱 기능에 직접 설계합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 가게 인테리어를 시작하기 전에, 지나가는 사람이 사진 찍어 SNS에 올리고 싶어지는 <strong>포토존과 입구 간판 위치</strong>를 도면에 미리 그려 넣는 작업입니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (output/02_gtm.md)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>유입 채널:</strong> 직장인 커뮤니티 무료 진단 링크</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>바이럴 장치:</strong> '이번 달 소비 성향 카드' 이미지 저장·공유 버튼</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="output/01_prd.md를 읽고, 02_GTM_Marketer.md 지침에 따라 초기 유저 유입 전략과 앱 안에 심어야 할 바이럴 공유 기능을 설계해서 output/02_gtm.md에 저장해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>output/01_prd.md를 읽고, 02_GTM_Marketer.md 지침에 따라 초기 유저 유입 전략과 앱 안에 심어야 할 바이럴 공유 기능을 설계해서 output/02_gtm.md에 저장해 줘.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stage 3: Architect -->
+      <article id="stage-3" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">03</span>
+              <h3 class="text-xl font-bold text-slate-900">Architect (시스템 설계자)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">03_Architecture</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 어떤 기술 도구를 쓰고, 폴더를 어떻게 나누며, 데이터를 어떤 형태로 저장할지 공학적 뼈대를 확정합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 집을 지을 때 벽돌을 바로 쌓지 않고, 수도관과 전기선이 어디로 지나갈지 <strong>건축 구조 도면</strong>을 먼저 그리는 단계입니다. 도면이 있으면 작업이 중간에 꼬이지 않습니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (output/03_architecture.md)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>기술 스택:</strong> Next.js + Tailwind CSS</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>폴더 구조:</strong> 화면(pages)과 기능(components) 분리</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>데이터 규격:</strong> 지출 내역(금액, 날짜, 카테고리)</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="output/01_prd.md와 02_gtm.md를 바탕으로, 03_Architect.md 규칙에 맞춰 가장 가볍고 안정적인 기술 스택, 폴더 구조, 데이터 규격을 output/03_architecture.md에 설계해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>output/01_prd.md와 02_gtm.md를 바탕으로, 03_Architect.md 규칙에 맞춰 가장 가볍고 안정적인 기술 스택, 폴더 구조, 데이터 규격을 output/03_architecture.md에 설계해 줘.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stage 4: Designer -->
+      <article id="stage-4" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">04</span>
+              <h3 class="text-xl font-bold text-slate-900">Designer (UX/UI 디자이너)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">04_Designer</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 사용자 동선(UX) 골격을 잡은 뒤, 상용 서비스 수준의 브랜드 컬러와 시각적 프로토타입을 미리 제작합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 아파트를 실제로 분양하기 전에 고객이 직접 걸어 다니며 동선과 분위기를 확인해 보는 <strong>모델하우스(시제품)</strong>를 먼저 짓는 과정입니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (04_design_system.md &amp; mockup.html)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>디자인 시스템:</strong> 브랜드 메인 컬러, 폰트 크기, 여백 규칙</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>인터랙티브 목업:</strong> 브라우저에서 클릭해 볼 수 있는 HTML 시안</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="기획서와 아키텍처 문서를 참고해서 04_Designer.md 기준에 맞는 디자인 시스템 문서(04_design_system.md)와 브라우저로 바로 열어볼 수 있는 상용급 HTML 프로토타입(04_design_mockup.html)을 만들어 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>기획서와 아키텍처 문서를 참고해서 04_Designer.md 기준에 맞는 디자인 시스템 문서(04_design_system.md)와 브라우저로 바로 열어볼 수 있는 상용급 HTML 프로토타입(04_design_mockup.html)을 만들어 줘.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stage 5: CEO -->
+      <article id="stage-5" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">05</span>
+              <h3 class="text-xl font-bold text-slate-900">CEO (최종 의사결정권자)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">05_CEO</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 지금까지 쌓인 기획과 디자인에서 불필요한 거품 기능을 과감히 쳐내고, 개발 착수(Go/No-Go)를 최종 승인합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 공사 첫 삽을 뜨기 전, 예산과 일정이 낭비되지 않도록 "화려한 분수대는 빼고 기본 구조에 집중하자"고 결재 도장을 찍는 <strong>최종 사업 심의</strong>입니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (output/05_ceo_review.md)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>거품 제거:</strong> 첫 버전에서 뺄 부가 기능 목록 (예: 복잡한 소셜 로그인 보류)</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>최종 판정:</strong> 핵심 동선 일치 확인 후 개발 착수 승인(GO)</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="05_CEO.md 관점에서 지금까지 나온 output/01~04 문서들을 냉정하게 검토해 줘. 지금 당장 없어도 되는 거품 기능을 제거하고, 개발 착수 승인(Go/No-Go) 리포트를 output/05_ceo_review.md로 작성해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>05_CEO.md 관점에서 지금까지 나온 output/01~04 문서들을 냉정하게 검토해 줘. 지금 당장 없어도 되는 거품 기능을 제거하고, 개발 착수 승인(Go/No-Go) 리포트를 output/05_ceo_review.md로 작성해 줘.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stage 6: Developer -->
+      <article id="stage-6" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">06</span>
+              <h3 class="text-xl font-bold text-slate-900">Developer (개발 실행자)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">06_FinalTask</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 확정된 설계도(03)와 디자인(04), CEO 승인 범위(05)를 바탕으로 실제 작동하는 코드를 구현합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 설계 도면과 모델하우스가 완벽히 준비된 상태에서, 시공팀이 투입되어 실제로 전기가 들어오고 수도가 나오는 <strong>진짜 건물을 올리는 단계</strong>입니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (06_final_tasks.md &amp; src/ 코드)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>작업 체크리스트:</strong> 구현할 화면과 기능 단위 분할</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>실제 동작 앱:</strong> 데이터 입력·저장·조회 및 공유 기능 구현</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="06_FinalTask.md 절차에 따라 output/03_architecture.md, 04_design_mockup.html, 05_ceo_review.md를 기준으로 실제 작동하는 웹 애플리케이션 코드를 구현해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>06_FinalTask.md 절차에 따라 output/03_architecture.md, 04_design_mockup.html, 05_ceo_review.md를 기준으로 실제 작동하는 웹 애플리케이션 코드를 구현해 줘.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Stage 7: QA -->
+      <article id="stage-7" class="scroll-mt-24 bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-bold">07</span>
+              <h3 class="text-xl font-bold text-slate-900">QA (품질 검증 감사관)</h3>
+            </div>
+            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 font-mono text-xs font-semibold">07_Audit</span>
+          </div>
+          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm font-semibold text-indigo-950">
+            핵심 요약: 완성된 앱이 초기 기획서(01)와 설계 규격(03~04)대로 빠짐없이 작동하는지 교차 검증하고 오류를 수정합니다.
+          </div>
+        </div>
+        <div class="p-6 sm:p-8 space-y-5">
+          <div class="flex items-start gap-3 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+            <svg class="w-5 h-5 text-slate-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M9 11l3 3L22 4"></path><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              <strong>일상 속 비유:</strong> 새집 입주 전, 체크리스트를 들고 물은 잘 나오는지, 문은 잘 닫히는지, 도면과 다르게 지어진 곳은 없는지 꼼꼼히 확인하는 <strong>사전 점검</strong> 단계입니다.
+            </p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-500">예시 산출물 내용 (검증 리포트 및 버그 수정)</span>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-700">
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>누락 점검:</strong> 01_PRD의 MVP 기능 중 빠진 버튼이나 흐름 확인</li>
+              <li class="bg-slate-50 px-3 py-2 rounded-lg"><strong>동작 검증:</strong> 모바일 화면 깨짐, 잘못된 입력 시 오류 처리 확인</li>
+            </ul>
+          </div>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="07_Auditor.md 체크리스트를 기준으로, 현재 구현된 코드가 초기 기획(01_prd.md)과 디자인(04_design_system.md) 규격에 맞는지 교차 검증해 줘. 발견된 누락이나 오류는 즉시 수정하고 결과를 보고해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>07_Auditor.md 체크리스트를 기준으로, 현재 구현된 코드가 초기 기획(01_prd.md)과 디자인(04_design_system.md) 규격에 맞는지 교차 검증해 줘. 발견된 누락이나 오류는 즉시 수정하고 결과를 보고해 줘.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- 하단 이전/다음 챕터 버튼 -->
+    <nav class="flex items-center justify-between pt-6 border-t border-slate-200" aria-label="챕터 이동">
+      <a href="01_local_agent.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-left">
+          <span class="block text-[11px] font-normal text-slate-500">01 로컬 에이전트</span>
+          <span>← 이전 챕터</span>
+        </div>
+      </a>
+
+      <a href="03_prompt_engineering.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-right">
+          <span class="block text-[11px] font-normal text-slate-300">03 프롬프트 본질</span>
+          <span>다음 챕터 →</span>
+        </div>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    function copyPrompt(button) {
+      const text = button.getAttribute('data-prompt');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = button.querySelector('span');
+        const original = label.textContent;
+        label.textContent = '복사됨';
+        button.classList.add('bg-indigo-600', 'border-indigo-500', 'text-white');
+        button.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        setTimeout(() => {
+          label.textContent = original;
+          button.classList.remove('bg-indigo-600', 'border-indigo-500', 'text-white');
+          button.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

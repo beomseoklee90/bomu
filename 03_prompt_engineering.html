@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 프롬프트 본질 | 실전 바이브 코딩 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 공통 내비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <a href="01_local_agent.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
+        </a>
+
+        <nav class="nav-scroll flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="챕터 내비게이션">
+          <a href="01_local_agent.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            01 로컬 에이전트
+          </a>
+          <a href="02_md_pipeline.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            02 7단계 .md
+          </a>
+          <a href="03_prompt_engineering.html" aria-current="page"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
+            03 프롬프트 본질
+          </a>
+          <a href="04_prompt_types.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            04 프롬프트 유형
+          </a>
+          <a href="05_agent_combo.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            05 에이전트 조합
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+
+    <!-- 챕터 헤더 -->
+    <section class="space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold tracking-wide uppercase">
+        <span>Part 03</span>
+        <span class="text-indigo-300">|</span>
+        <span>설계 원리</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        프롬프트 엔지니어링의 본질
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        인터넷에 떠도는 주문 같은 템플릿을 외울 필요가 없습니다. AI에게 전문가의 시선을 씌우고, 맥락을 조립해 날카로운 답을 끌어내는 핵심 원리를 이해합니다.
+      </p>
+    </section>
+
+    <!-- 개념 1: 편향(Bias)과 페르소나(Persona) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <circle cx="12" cy="12" r="4"></circle>
+            <line x1="21.17" y1="8" x2="12" y2="8"></line>
+            <line x1="3.95" y1="6.06" x2="8.54" y2="14"></line>
+            <line x1="10.88" y1="21.94" x2="15.46" y2="14"></line>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">1. 편향(Bias)과 페르소나(Persona): 전문가의 안경</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: AI는 모든 지식을 섞어 평균적인 답을 내놓으려 하므로, 특정 전문가의 관점 필터를 씌워 원하는 통찰만 걸러내야 합니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              페르소나는 AI에게 <strong>특정 전문가의 안경(의도적 편향 필터)</strong>을 씌우는 작업입니다. 같은 건물 사진을 보더라도 '인테리어 디자이너' 안경을 씌우면 조명과 색감을 보고, '소방 안전관' 안경을 씌우면 비상구 동선만 날카롭게 골라냅니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-5 bg-slate-50/60 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">필터 없음 (평균의 함정)</span>
+            <p class="text-sm font-semibold text-slate-900">"내 쇼핑몰 메인 화면 리뷰해 줘"</p>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              "전반적으로 깔끔합니다. 색상을 통일하고 버튼을 크게 만들면 좋겠습니다." 처럼 누구에게나 적용되는 뻔하고 두루뭉술한 모범 답안만 나옵니다.
+            </p>
+          </div>
+          <div class="rounded-xl border-2 border-indigo-200 p-5 bg-indigo-50/30 space-y-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">페르소나 필터 적용</span>
+            <p class="text-sm font-semibold text-slate-900">"결제 전환율만 집요하게 파고드는 10년 차 이커머스 CRO 전문가로서..."</p>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              "장바구니 버튼이 첫 화면 아래에 숨어 있어 이탈률이 높습니다. 무료배송 기준 금액을 버튼 바로 위로 올리세요." 같은 실전 개선안이 나옵니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">페르소나 필터 적용 프롬프트 예시</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="당신은 초기 스타트업의 첫 유료 결제를 만들어내는 냉철한 그로스 마케터입니다. 좋은 말은 생략하고, 현재 랜딩 페이지에서 방문자가 회원가입을 망설이게 만드는 이탈 요인 3가지만 짚어주세요."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>당신은 초기 스타트업의 첫 유료 결제를 만들어내는 냉철한 그로스 마케터입니다. 좋은 말은 생략하고, 현재 랜딩 페이지에서 방문자가 회원가입을 망설이게 만드는 이탈 요인 3가지만 짚어주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 개념 2: 만능 6대 공식 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">2. 만능 6대 공식과 프롬프트 템플릿의 실체</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 시중에 판매되는 수많은 프롬프트 템플릿의 실체는 결국 6가지 핵심 블록을 보기 좋게 감싼 '초보자용 포장지'입니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 7h-9"></path>
+              <path d="M14 17H5"></path>
+              <circle cx="17" cy="17" r="3"></circle>
+              <circle cx="7" cy="7" r="3"></circle>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              식당에 가서 "밥 주세요"라고 말하면 사장님이 당황합니다. <strong>"사장님(역할), 김치볶음밥(과제) 1인분을 점심시간 20분 안에 바로 먹을 수 있게(맥락), 매운 고춧가루와 햄은 빼고(제약 조건), 포장 용기에 숟가락을 동봉해서(출력 양식), 자극적인 음식을 못 먹는 초등학생 아이용으로(타겟 유저) 만들어 주세요"</strong>라고 블록을 조립해 말하는 것과 같습니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 6대 공식 조립 카드 -->
+        <div>
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3">상황에 따라 조합하는 6가지 레고 블록</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div class="border border-slate-200 rounded-xl p-4 space-y-1">
+              <span class="text-xs font-bold text-indigo-600">01. 에이전트의 역할</span>
+              <p class="text-xs text-slate-600">어떤 전문가의 안경을 쓰고 판단할 것인가?</p>
+              <p class="text-xs font-mono text-slate-500 pt-1">예: B2B SaaS UX 디자이너</p>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 space-y-1">
+              <span class="text-xs font-bold text-indigo-600">02. 과제 (Task)</span>
+              <p class="text-xs text-slate-600">구체적으로 무엇을 작성·수정·분석해야 하는가?</p>
+              <p class="text-xs font-mono text-slate-500 pt-1">예: 회원가입 화면 HTML 초안 작성</p>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 space-y-1">
+              <span class="text-xs font-bold text-indigo-600">03. 맥락 (Context)</span>
+              <p class="text-xs text-slate-600">현재 상황, 배경 정보, 참고할 기존 파일은 무엇인가?</p>
+              <p class="text-xs font-mono text-slate-500 pt-1">예: 기존 01_prd.md의 핵심 기능 기준</p>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 space-y-1">
+              <span class="text-xs font-bold text-indigo-600">04. 제약 조건 (Constraints)</span>
+              <p class="text-xs text-slate-600">반드시 지키거나 절대 하지 말아야 할 선은 무엇인가?</p>
+              <p class="text-xs font-mono text-slate-500 pt-1">예: 입력 항목 2개 이하, 이모지 사용 금지</p>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 space-y-1">
+              <span class="text-xs font-bold text-indigo-600">05. 출력 양식 (Format)</span>
+              <p class="text-xs text-slate-600">결과물을 어떤 형태와 분량으로 받을 것인가?</p>
+              <p class="text-xs font-mono text-slate-500 pt-1">예: 표 1개 + 3줄 요약 불릿 리스트</p>
+            </div>
+            <div class="border border-slate-200 rounded-xl p-4 space-y-1">
+              <span class="text-xs font-bold text-indigo-600">06. 타겟 유저 (Audience)</span>
+              <p class="text-xs text-slate-600">이 결과물을 최종적으로 읽고 사용할 사람은 누구인가?</p>
+              <p class="text-xs font-mono text-slate-500 pt-1">예: IT 용어에 익숙하지 않은 40대 자영업자</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">6대 공식 조립 완성 프롬프트 예시</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="[역할] 당신은 10년 차 서비스 기획자입니다. [과제] 동네 카페 사장님들이 매일 쓰는 매출 정산 웹앱의 첫 화면 구성을 제안해 주세요. [맥락] 사장님들은 장사 마감 후 밤 11시에 스마트폰으로 1분 안에 입력을 끝내고 싶어 합니다. [제약 조건] 전문 용어를 쓰지 말고, 한 화면에 버튼은 3개 이하로 제한하세요. [출력 양식] 화면 영역별 구성 표와 핵심 문구 3가지로 정리해 주세요. [타겟 유저] 엑셀도 어려워하는 50대 카페 사장님입니다."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>[역할] 당신은 10년 차 서비스 기획자입니다. [과제] 동네 카페 사장님들이 매일 쓰는 매출 정산 웹앱의 첫 화면 구성을 제안해 주세요. [맥락] 사장님들은 장사 마감 후 밤 11시에 스마트폰으로 1분 안에 입력을 끝내고 싶어 합니다. [제약 조건] 전문 용어를 쓰지 말고, 한 화면에 버튼은 3개 이하로 제한하세요. [출력 양식] 화면 영역별 구성 표와 핵심 문구 3가지로 정리해 주세요. [타겟 유저] 엑셀도 어려워하는 50대 카페 사장님입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 개념 3: 맥락의 힘 & 역질문 치트키 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">3. 맥락의 힘과 역질문(Reverse Prompting) 치트키</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 내가 무엇을 모르는지조차 모를 때는, AI에게 먼저 객관식 질문을 던지게 한 뒤 최적의 프롬프트를 역으로 조립하게 만듭니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              양복점에 가서 내가 직접 원단 두께와 소매 길이를 재서 말하려면 막막합니다. 대신 <strong>숙련된 재단사에게 "어디에 입고 가실 건가요? 1. 결혼식 2. 비즈니스 미팅"처럼 먼저 질문을 던지게 하고</strong>, 나는 번호만 고른 뒤 최종 주문서를 써달라고 하는 방식입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 맥락 유무 비교 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-4 space-y-1.5 bg-slate-50/50">
+            <span class="text-xs font-bold text-slate-500">맥락 없는 뻔한 질문</span>
+            <p class="text-sm font-semibold text-slate-800">"운동 기록 앱 아이디어 좀 짜줘"</p>
+            <p class="text-xs text-slate-600">→ 식단 기록, 캘린더, 커뮤니티 등 이미 시장에 넘쳐나는 평범한 기능 목록만 나열됨.</p>
+          </div>
+          <div class="rounded-xl border border-indigo-200 p-4 space-y-1.5 bg-indigo-50/30">
+            <span class="text-xs font-bold text-indigo-700">역질문으로 맥락을 채운 뒤</span>
+            <p class="text-sm font-semibold text-slate-800">AI가 3가지 객관식 질문 → 내 상황 선택 → 맞춤 설계</p>
+            <p class="text-xs text-slate-700">→ "무릎 재활 중인 40대를 위해 하루 3분 스트레칭 완료 버튼만 있는 초간단 앱"처럼 날카로운 결과 도출.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">실전 치트키: 역질문 요청 프롬프트</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="나는 지금 [만들고 싶은 서비스 주제]를 기획하고 있어. 바로 결과물을 만들지 말고, 내 의도와 맥락을 정확히 파악하기 위해 너에게 필요한 질문 5가지를 먼저 객관식(1~4번 보기 포함)으로 물어봐 줘. 내가 번호로 답하면, 그 내용을 바탕으로 완벽한 실행용 프롬프트를 대신 작성해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>나는 지금 [만들고 싶은 서비스 주제]를 기획하고 있어. 바로 결과물을 만들지 말고, 내 의도와 맥락을 정확히 파악하기 위해 너에게 필요한 질문 5가지를 먼저 객관식(1~4번 보기 포함)으로 물어봐 줘. 내가 번호로 답하면, 그 내용을 바탕으로 완벽한 실행용 프롬프트를 대신 작성해 줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 이전/다음 챕터 버튼 -->
+    <nav class="flex items-center justify-between pt-6 border-t border-slate-200" aria-label="챕터 이동">
+      <a href="02_md_pipeline.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-left">
+          <span class="block text-[11px] font-normal text-slate-500">02 7단계 .md</span>
+          <span>← 이전 챕터</span>
+        </div>
+      </a>
+
+      <a href="04_prompt_types.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-right">
+          <span class="block text-[11px] font-normal text-slate-300">04 프롬프트 유형</span>
+          <span>다음 챕터 →</span>
+        </div>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    function copyPrompt(button) {
+      const text = button.getAttribute('data-prompt');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = button.querySelector('span');
+        const original = label.textContent;
+        label.textContent = '복사됨';
+        button.classList.add('bg-indigo-600', 'border-indigo-500', 'text-white');
+        button.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        setTimeout(() => {
+          label.textContent = original;
+          button.classList.remove('bg-indigo-600', 'border-indigo-500', 'text-white');
+          button.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

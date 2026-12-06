@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 프롬프트 유형 | 실전 바이브 코딩 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 공통 내비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <a href="01_local_agent.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
+        </a>
+
+        <nav class="nav-scroll flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="챕터 내비게이션">
+          <a href="01_local_agent.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            01 로컬 에이전트
+          </a>
+          <a href="02_md_pipeline.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            02 7단계 .md
+          </a>
+          <a href="03_prompt_engineering.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            03 프롬프트 본질
+          </a>
+          <a href="04_prompt_types.html" aria-current="page"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
+            04 프롬프트 유형
+          </a>
+          <a href="05_agent_combo.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            05 에이전트 조합
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+
+    <!-- 챕터 헤더 -->
+    <section class="space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold tracking-wide uppercase">
+        <span>Part 04</span>
+        <span class="text-indigo-300">|</span>
+        <span>지시 전략</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        프롬프트의 3가지 유형
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        AI에게 자유를 줄 때와 규율을 걸 때를 구분해야 합니다. 작업 목적에 따라 자율 위임형, 제약 통제형, 그리고 실전 핵심인 하이브리드형을 적재적소에 선택하는 기준을 익힙니다.
+      </p>
+    </section>
+
+    <!-- 한눈에 보는 3가지 유형 비교 카드 -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">유형 1</span>
+        <h2 class="text-lg font-bold text-slate-900">자율 위임형</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">목표만 던지고 AI의 상상력에 맡김</p>
+        <p class="text-xs font-semibold text-indigo-600 pt-1">용도: 초기 아이디어 발산</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">유형 2</span>
+        <h2 class="text-lg font-bold text-slate-900">제약 통제형</h2>
+        <p class="text-xs text-slate-600 leading-relaxed">세부 규칙과 금지 사항을 촘촘히 지정</p>
+        <p class="text-xs font-semibold text-indigo-600 pt-1">용도: 규격 통일 및 오류 방지</p>
+      </div>
+
+      <div class="bg-indigo-50/40 rounded-2xl border-2 border-indigo-300 p-5 space-y-2 shadow-sm">
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">유형 3 · 실전 핵심</span>
+        <h2 class="text-lg font-bold text-slate-900">하이브리드형</h2>
+        <p class="text-xs text-slate-700 leading-relaxed">방향은 자율에 맡기고 핵심 가드레일만 고정</p>
+        <p class="text-xs font-semibold text-indigo-700 pt-1">용도: 상용급 기획·디자인·개발 실행</p>
+      </div>
+    </section>
+
+    <!-- 유형 1: 자율 위임형 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-slate-900">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            <h2 class="text-xl font-bold tracking-tight">1. 자율 위임형: 아이디어를 넓히는 방식</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">발산용</span>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 역할과 큰 목표만 던져주고, AI가 스스로 다양한 시도를 해보도록 자유도를 최대로 열어주는 방식입니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              유능한 디자이너에게 <strong>"이번 주말까지 우리 브랜드에 어울릴 만한 로고 시안 5가지를 자유롭게 그려와 주세요"</strong>라고 맡기는 것과 같습니다. 예상치 못한 참신한 아이디어가 나오지만, 그대로 실제 개발에 쓰기엔 기준이 제각각일 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">자율 위임형 프롬프트 예시</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="당신은 창의적인 1인 프로덕트 빌더입니다. 자취생들이 냉장고 속 남은 식재료를 버리지 않게 도와주는 재미있는 웹앱 콘셉트 5가지를 자유롭게 제안해 주세요."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>당신은 창의적인 1인 프로덕트 빌더입니다. 자취생들이 냉장고 속 남은 식재료를 버리지 않게 도와주는 재미있는 웹앱 콘셉트 5가지를 자유롭게 제안해 주세요.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 유형 2: 제약 통제형 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-slate-900">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            <h2 class="text-xl font-bold tracking-tight">2. 제약 통제형: 규격과 정확도를 맞추는 방식</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">통일·방지용</span>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: AI가 엉뚱한 방향으로 새지 않도록 세부 규칙, 출력 형식, 금지 사항을 촘촘하게 못 박아두는 방식입니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              공장 조립 라인의 <strong>품질 매뉴얼</strong>과 같습니다. "나사는 반드시 시계 방향으로 3바퀴만 돌리고, 빨간색 부품 외에는 절대 사용하지 마세요"처럼 오차가 허용되지 않는 반복 작업이나 규격 통일에 필수적입니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">제약 통제형 프롬프트 예시</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="기존 01_local_agent.html의 상단 내비게이션 바 코드와 색상 클래스(bg-white/90, border-slate-200, text-indigo-700)를 한 글자도 바꾸지 말고 그대로 복사해서 새 HTML 파일에 적용해 줘. 이모지는 절대 넣지 말고, 버튼 높이와 여백 규격도 동일하게 유지해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>기존 01_local_agent.html의 상단 내비게이션 바 코드와 색상 클래스(bg-white/90, border-slate-200, text-indigo-700)를 한 글자도 바꾸지 말고 그대로 복사해서 새 HTML 파일에 적용해 줘. 이모지는 절대 넣지 말고, 버튼 높이와 여백 규격도 동일하게 유지해 줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 유형 3: 하이브리드형 (실전 핵심) -->
+    <section class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-indigo-100 bg-indigo-50/30 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-slate-900">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+            <h2 class="text-xl font-bold tracking-tight">3. 하이브리드형: 자율과 통제의 황금 비율 (1 + 2 결합)</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-semibold">실전 핵심</span>
+        </div>
+        <div class="bg-white border border-indigo-200 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 창의적 해결 방법과 구체적 표현은 AI의 자율에 맡기되, 절대 넘지 말아야 할 핵심 가드레일만 제약 조건으로 거는 실전 최강 방식입니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              유능한 셰프에게 <strong>"이번 시즌 메인 요리는 셰프님 감각대로 자유롭게 창작해 주세요(자율 위임). 단, 예산은 1인당 3만 원 이하이고 견과류 알레르기 재료는 절대 빼주세요(핵심 가드레일)"</strong>라고 지시하는 것과 같습니다. AI의 두뇌는 살리면서 위험만 차단합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 결합 구조 시각화 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 space-y-1.5">
+            <span class="text-xs font-bold text-emerald-700">AI 자율 영역 (유형 1)</span>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+              <li>비유와 설명 문구 다듬기</li>
+              <li>레이아웃 배치와 시각적 강약 조절</li>
+              <li>가장 효율적인 코드 구현 방식 선택</li>
+            </ul>
+          </div>
+          <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 space-y-1.5">
+            <span class="text-xs font-bold text-rose-700">핵심 가드레일 (유형 2)</span>
+            <ul class="text-xs text-slate-700 space-y-1 list-disc list-inside">
+              <li>전체 페이지 공통 내비게이션 구조 유지</li>
+              <li>로그인/결제 등 불필요한 기능 추가 금지</li>
+              <li>정해진 데이터 파일 형식(.md) 준수</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">실전 핵심: 하이브리드형 프롬프트 예시</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="냉장고 식재료 관리 웹앱의 첫 화면을 디자인하고 구현해 줘. 화면 배치와 재치 있는 안내 문구는 네가 판단해서 가장 직관적으로 구성해(자율). 단, 다음 3가지 가드레일은 반드시 지켜야 해: 1) 회원가입 없이 바로 입력 가능할 것 2) 한 화면에 주요 버튼은 3개 이하일 것 3) 기존 03_architecture.md의 데이터 형식을 그대로 따를 것(제약)."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>냉장고 식재료 관리 웹앱의 첫 화면을 디자인하고 구현해 줘. 화면 배치와 재치 있는 안내 문구는 네가 판단해서 가장 직관적으로 구성해(자율). 단, 다음 3가지 가드레일은 반드시 지켜야 해: 1) 회원가입 없이 바로 입력 가능할 것 2) 한 화면에 주요 버튼은 3개 이하일 것 3) 기존 03_architecture.md의 데이터 형식을 그대로 따를 것(제약).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 이전/다음 챕터 버튼 -->
+    <nav class="flex items-center justify-between pt-6 border-t border-slate-200" aria-label="챕터 이동">
+      <a href="03_prompt_engineering.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-left">
+          <span class="block text-[11px] font-normal text-slate-500">03 프롬프트 본질</span>
+          <span>← 이전 챕터</span>
+        </div>
+      </a>
+
+      <a href="05_agent_combo.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-right">
+          <span class="block text-[11px] font-normal text-slate-300">05 에이전트 조합</span>
+          <span>다음 챕터 →</span>
+        </div>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    function copyPrompt(button) {
+      const text = button.getAttribute('data-prompt');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = button.querySelector('span');
+        const original = label.textContent;
+        label.textContent = '복사됨';
+        button.classList.add('bg-indigo-600', 'border-indigo-500', 'text-white');
+        button.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        setTimeout(() => {
+          label.textContent = original;
+          button.classList.remove('bg-indigo-600', 'border-indigo-500', 'text-white');
+          button.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>

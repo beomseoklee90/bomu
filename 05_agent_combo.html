@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 에이전트 조합 | 실전 바이브 코딩 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 공통 내비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <a href="01_local_agent.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
+        </a>
+
+        <nav class="nav-scroll flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="챕터 내비게이션">
+          <a href="01_local_agent.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            01 로컬 에이전트
+          </a>
+          <a href="02_md_pipeline.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            02 7단계 .md
+          </a>
+          <a href="03_prompt_engineering.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            03 프롬프트 본질
+          </a>
+          <a href="04_prompt_types.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            04 프롬프트 유형
+          </a>
+          <a href="05_agent_combo.html" aria-current="page"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
+            05 에이전트 조합
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+
+    <!-- 챕터 헤더 -->
+    <section class="space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold tracking-wide uppercase">
+        <span>Part 05 &amp; 부록</span>
+        <span class="text-indigo-300">|</span>
+        <span>실전 운영</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        에이전트 실전 조합과 HTML 꿀팁
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+        도구마다 잘하는 역할이 다릅니다. 웹 AI 참모와 로컬 실행 에이전트를 조합해 지능을 합치고, 대화 속 인사이트를 즉시 HTML 자산으로 저장하는 실전 루틴을 완성합니다.
+      </p>
+    </section>
+
+    <!-- 개념 1: 도구 역할 분담 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">1. 도구 역할 분담: 전략 참모 vs 실행 팀</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 웹 AI는 방향과 전략을 짜는 '참모'로 쓰고, 로컬 에이전트는 내 PC 폴더에서 실제 결과물을 만드는 '실행 팀'으로 씁니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              영화 제작 현장에서 시나리오 작가(웹 전략 참모)와 밤새 아이디어를 다듬어 대본을 확정한 뒤, 촬영 감독과 스태프(로컬 에이전트)에게 대본을 넘겨 실제 촬영을 진행하는 것과 같습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-5 space-y-3 bg-slate-50/50">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">기획·설계·토론</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-800">웹 전략 참모형</span>
+            </div>
+            <h3 class="font-bold text-slate-900">Gemini, ChatGPT, Claude (웹)</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600">
+              <li>• 아이디어 브레인스토밍 및 역질문(Reverse Prompting)</li>
+              <li>• 시장 조사, 타겟 유저 정의, 마케팅 전략 수립</li>
+              <li>• 로컬 에이전트에게 넘길 핵심 제약 조건 정리</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border-2 border-indigo-200 p-5 space-y-3 bg-indigo-50/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">파일 생성·수정·검증</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">로컬 실행형</span>
+            </div>
+            <h3 class="font-bold text-slate-900">터미널 CLI형 &amp; 에디터 IDE형</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700">
+              <li>• <strong>터미널 CLI형:</strong> <span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-100">Claude Code</span>, <span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-100">Codex CLI</span>, <span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-100">Gemini CLI</span></li>
+              <li>• <strong>에디터 IDE형:</strong> <span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-100">Antigravity</span>, <span class="font-mono text-xs bg-white px-1.5 py-0.5 rounded border border-indigo-100">Cursor</span></li>
+              <li>• <span class="font-mono">.md</span> 문서를 읽고 실제 코드·HTML 파일 작성 및 오류 수정</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 개념 2: AI와 나의 지능 합치기 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"></polyline>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+            <polyline points="7 23 3 19 7 15"></polyline>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">2. AI와 나의 지능 합치기: 실전 협업 루틴</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: AI에게 전부 맡기는 방치(유형 1)가 아니라, 웹 AI와 맥락·제약 조건을 함께 설계(유형 3)한 뒤 로컬 에이전트에게 실행을 맡깁니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              내비게이션 없이 택시 기사님께 "아무 데나 좋은 곳으로 가주세요"라고 맡기면 엉뚱한 곳에 내립니다. 반면 내가 직접 지도를 보며(웹 AI와 설계) 경유지와 도착지 기준을 정해준 뒤 운전을 맡기면(로컬 에이전트 실행) 가장 빠르고 정확하게 도착합니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 3단계 협업 워크플로우 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <span class="text-xs font-bold text-indigo-600">STEP 1 · 웹 AI와 설계</span>
+            <h4 class="font-bold text-sm text-slate-900">맥락과 가드레일 확정</h4>
+            <p class="text-xs text-slate-600">웹 채팅창에서 역질문으로 아이디어를 뾰족하게 다듬고, 절대 지킬 제약 조건(유형 3)을 뽑아냅니다.</p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <span class="text-xs font-bold text-indigo-600">STEP 2 · .md 문서화</span>
+            <h4 class="font-bold text-sm text-slate-900">인수인계서 저장</h4>
+            <p class="text-xs text-slate-600">확정된 기획·규칙을 폴더 내 얇은 <span class="font-mono">.md</span> 파일로 저장해 기억 손실을 막습니다.</p>
+          </div>
+          <div class="border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <span class="text-xs font-bold text-indigo-600">STEP 3 · 로컬 에이전트 실행</span>
+            <h4 class="font-bold text-sm text-slate-900">파일 생성 및 검증</h4>
+            <p class="text-xs text-slate-600">Antigravity, Cursor, CLI 도구에게 해당 <span class="font-mono">.md</span> 파일을 읽고 구현·테스트하도록 지시합니다.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">웹 AI에서 로컬 에이전트용 지시서 뽑아내는 프롬프트</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="방금 우리가 합의한 서비스 기획과 디자인 제약 조건을 바탕으로, 내 PC의 로컬 코딩 에이전트에게 그대로 복사해서 붙여넣을 수 있는 하이브리드형 작업 지시서(자율 영역 + 핵심 가드레일)를 작성해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>방금 우리가 합의한 서비스 기획과 디자인 제약 조건을 바탕으로, 내 PC의 로컬 코딩 에이전트에게 그대로 복사해서 붙여넣을 수 있는 하이브리드형 작업 지시서(자율 영역 + 핵심 가드레일)를 작성해 줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 부록: 실전 꿀팁 (대화 내용 즉시 HTML 자산화) -->
+    <section class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-indigo-100 bg-indigo-50/30 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-slate-900">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <h2 class="text-xl font-bold tracking-tight">부록 실전 꿀팁: 대화 내용 즉시 HTML 자산화하기</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-semibold">강력 추천</span>
+        </div>
+        <div class="bg-white border border-indigo-200 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: AI와 대화하다가 남기고 싶은 인사이트나 기획안이 나오면, 채팅창에 흘려보내지 말고 즉시 깔끔한 HTML 파일로 만들어 폴더에 저장하세요.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              회의 중에 나온 좋은 아이디어를 화이트보드에 적고 지워버리는 대신, 그 자리에서 바로 <strong>한 장짜리 브로슈어(HTML 파일)</strong>로 인쇄해 책장에 꽂아두는 습관입니다. 브라우저만 있으면 언제든 다시 열어보고 팀원에게 파일 하나만 보내 공유할 수 있습니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-slate-900">1. 높은 가독성</p>
+            <p class="text-slate-600 text-xs">딱딱한 텍스트 문서보다 표, 카드, 강조 박스로 한눈에 복습할 수 있습니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-slate-900">2. 즉시 공유 가능</p>
+            <p class="text-slate-600 text-xs">별도 서버나 로그인 없이 파일(.html)만 전달하면 누구나 브라우저로 봅니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <p class="font-bold text-slate-900">3. 다음 작업에 재활용</p>
+            <p class="text-slate-600 text-xs">지금 보고 계신 이 학습 가이드 역시 동일한 방식으로 폴더에 자산화된 결과물입니다.</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">대화 내용 즉시 HTML 자산화 프롬프트</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="방금 우리가 나눈 핵심 인사이트와 정리된 기획안을 언제든 다시 꺼내 볼 수 있게, Tailwind CSS 기반의 깔끔한 단일 HTML 파일(summary_note.html)로 만들어 현재 폴더에 저장해 줘. 긴 줄글은 피하고 핵심 요약, 비유, 체크리스트 카드 형태로 구성해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>방금 우리가 나눈 핵심 인사이트와 정리된 기획안을 언제든 다시 꺼내 볼 수 있게, Tailwind CSS 기반의 깔끔한 단일 HTML 파일(summary_note.html)로 만들어 현재 폴더에 저장해 줘. 긴 줄글은 피하고 핵심 요약, 비유, 체크리스트 카드 형태로 구성해 줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 이전/다음 챕터 버튼 -->
+    <nav class="flex items-center justify-between pt-6 border-t border-slate-200" aria-label="챕터 이동">
+      <a href="04_prompt_types.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-left">
+          <span class="block text-[11px] font-normal text-slate-500">04 프롬프트 유형</span>
+          <span>← 이전 챕터</span>
+        </div>
+      </a>
+
+      <a href="01_local_agent.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-right">
+          <span class="block text-[11px] font-normal text-indigo-100">전체 복습하기</span>
+          <span>처음으로 돌아가기 (01) ↺</span>
+        </div>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    function copyPrompt(button) {
+      const text = button.getAttribute('data-prompt');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = button.querySelector('span');
+        const original = label.textContent;
+        label.textContent = '복사됨';
+        button.classList.add('bg-indigo-600', 'border-indigo-500', 'text-white');
+        button.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        setTimeout(() => {
+          label.textContent = original;
+          button.classList.remove('bg-indigo-600', 'border-indigo-500', 'text-white');
+          button.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
