@@ -79,7 +79,7 @@
         로컬 AI 에이전트와 기억의 한계
       </h1>
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-        웹 채팅창에서 코드를 복사해 붙여넣던 방식에서 벗어나, 내 컴퓨터 폴더에서 직접 파일을 만들고 수정하는 로컬 AI의 작동 원리와 기억력 관리법을 익힙니다.
+        ChatGPT·제미나이 같은 웹 채팅창에 질문해 받은 코드를 내 PC에 일일이 복사해 붙여넣던 방식에서 벗어나, AI가 내 컴퓨터 폴더에 직접 들어가 파일을 만들고 수정하는 원리와 기억력 관리법을 익힙니다.
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
         <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
@@ -141,11 +141,11 @@
             <ul class="space-y-2 text-sm text-slate-600">
               <li class="flex items-start gap-2">
                 <svg class="w-4 h-4 text-slate-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                <span>코드를 화면에 출력만 해줌</span>
+                <span>채팅창 화면에 글자(코드)만 보여줄 뿐 파일을 만들진 못함</span>
               </li>
               <li class="flex items-start gap-2">
                 <svg class="w-4 h-4 text-slate-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                <span>사용자가 일일이 복사·붙여넣기 해야 함</span>
+                <span>사용자가 직접 메모장이나 에디터에 복사·붙여넣기 해야 함</span>
               </li>
               <li class="flex items-start gap-2">
                 <svg class="w-4 h-4 text-slate-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -171,7 +171,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <svg class="w-4 h-4 text-indigo-600 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                <span>오류가 나면 실행 결과를 보고 스스로 수정</span>
+                <span>실행 중 오류가 나면 화면에 뜬 에러 메시지를 읽고 스스로 고침</span>
               </li>
             </ul>
           </div>
@@ -265,7 +265,7 @@
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">실전 상황 예시</span>
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-sm text-slate-700 space-y-2">
             <p><strong class="text-slate-900">1. 사용자 지시:</strong> "내 폴더에 있는 옛날 파일들을 정리하고 새 웹페이지를 띄워줘."</p>
-            <p><strong class="text-slate-900">2. 클라우드 두뇌:</strong> "먼저 폴더 목록을 확인해야겠다"고 판단해 터미널 조회 명령을 내려보냅니다.</p>
+            <p><strong class="text-slate-900">2. 클라우드 두뇌:</strong> "먼저 폴더 목록을 확인해야겠다"고 판단해 폴더 안을 들여다보는 터미널 명령을 내려보냅니다.</p>
             <p><strong class="text-slate-900">3. 내 PC 손발:</strong> Windows PowerShell이나 Mac Terminal이 실제로 폴더를 열어 목록을 읽고, 결과를 다시 클라우드 두뇌에 전달합니다.</p>
           </div>
         </div>
@@ -323,7 +323,7 @@
             </div>
             <div>
               <div class="flex justify-between text-xs text-slate-600 mb-1">
-                <span>대화 후반 (수정 요청 20회 + 긴 오류 로그 누적)</span>
+                <span>대화 후반 (수정 요청 20회 + 긴 오류 메시지 누적)</span>
                 <span class="font-semibold text-rose-600">95% 포화 — 초반 지시 삭제됨</span>
               </div>
               <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -332,7 +332,7 @@
             </div>
           </div>
           <p class="text-xs sm:text-sm text-slate-600 border-t border-slate-100 pt-3 leading-relaxed">
-            초기 기획 단계에서는 <span class="font-mono text-indigo-700 font-semibold">.md</span> 문서가 핵심 기억 역할을 하지만, 실제 코드 구현 단계로 넘어가면 이미 작성된 소스코드 파일들과 터미널 에러 메시지 역시 에이전트가 함께 읽어야 할 중요한 맥락(Context)에 포함됩니다.
+            초기 기획 단계에서는 <span class="font-mono text-indigo-700 font-semibold">.md</span> 문서가 핵심 기억 역할을 하지만, 실제 코드 구현 단계로 넘어가면 이미 작성된 코드 파일들과 실행 중 뜬 오류 메시지 역시 에이전트가 함께 읽어야 할 중요한 맥락(Context)에 포함됩니다.
           </p>
         </div>
 
@@ -340,7 +340,7 @@
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">실전 상황 및 대처 프롬프트 예시</span>
           <p class="text-sm text-slate-600">
-            처음에 "깔끔한 파란색 테마, 한국어 안내 문구"로 지시했더라도, 대화가 길어지면 어느 순간 엉뚱한 색상과 영어로 코드를 짜기 시작합니다. 이때는 한 번에 대화를 끌고 가지 말고 새 대화를 열며 핵심 기준을 다시 짚어줘야 합니다.
+            처음에 "깔끔한 파란색 테마, 한국어 안내 문구"로 지시했더라도, 대화가 길어지면 어느 순간 엉뚱한 색상과 영어로 코드를 짜기 시작합니다. 이때는 한 번에 대화를 끌고 가지 말고 화이트보드를 새로 닦듯 <strong>'새 대화창'</strong>을 열어 핵심 기준만 다시 짚어줘야 합니다.
           </p>
           <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
             <button onclick="copyPrompt(this)" data-prompt="방금 작업하던 흐름이 길어져서 새 창에서 이어가려고 해. 지금까지 만든 파일들을 먼저 읽고, 현재 진행 상태와 지켜야 할 디자인 규칙을 3줄로 요약해서 확인해 줘."

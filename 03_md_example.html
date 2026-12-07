@@ -398,7 +398,7 @@
             <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">추천 추론: 상</span>
           </div>
           <p class="text-sm text-slate-700">
-            <strong>핵심 방식 (Scope Cut-off):</strong> 01~04 문서를 통독해 실패 병목을 짚고 과잉 기능을 v2.0으로 덜어낸 뒤, 개발 에이전트가 바로 구현할 수직 슬라이스 작업지시서(<code>06_final_tasks.md</code>)와 승인서(<code>05_ceo_review.html</code>)를 발행합니다.
+            <strong>핵심 방식 (Scope Cut-off · 범위 쳐내기):</strong> 01~04 문서를 통독해 실패 병목을 짚고 과잉 기능을 다음 버전(v2.0)으로 덜어낸 뒤, 개발 에이전트가 기능 1개씩(수직 슬라이스) 바로 구현할 작업지시서(<code>06_final_tasks.md</code>)와 승인서(<code>05_ceo_review.html</code>)를 발행합니다.
           </p>
           <details class="group border border-slate-200 rounded-xl bg-slate-50/70">
             <summary class="cursor-pointer px-4 py-2.5 text-xs font-semibold text-slate-700 flex items-center justify-between select-none">
@@ -428,7 +428,7 @@
             <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">추천 추론: 중 ~ 중상</span>
           </div>
           <p class="text-sm text-slate-700">
-            <strong>핵심 방식 (수직 슬라이스 구현 + 4대 철칙):</strong> 확정된 설계서(03, 04, 06)를 바탕으로 실제 동작하는 코드를 구현하고, 매 기능마다 비개발자를 위한 개발 일지(<code>logs/*_dev.md</code>)를 남깁니다.
+            <strong>핵심 방식 (기능 단위 구현 + 4대 철칙):</strong> 확정된 설계서(03, 04, 06)를 바탕으로 실제 동작하는 코드를 기능 1개씩(입력→저장→화면) 완성하고, 매 기능마다 비개발자를 위한 개발 일지(<code>logs/*_dev.md</code>)를 남깁니다.
           </p>
           <details class="group border border-slate-200 rounded-xl bg-slate-50/70">
             <summary class="cursor-pointer px-4 py-2.5 text-xs font-semibold text-slate-700 flex items-center justify-between select-none">
@@ -462,7 +462,7 @@
             <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold">추천 추론: 상 ~ 최상</span>
           </div>
           <p class="text-sm text-slate-700">
-            <strong>핵심 방식 (교차 검증 및 즉시 패치):</strong> 구현 에이전트와 분리된 시선으로 6대 취약점(껍데기 버튼, 더미 코드, 보안, 엣지 케이스, UI 오염, 레이아웃 깨짐)을 적발해 직접 수정·재빌드하고 감사 리포트(<code>logs/*_audit_fix.md</code>)를 작성합니다.
+            <strong>핵심 방식 (교차 검증 및 즉시 수정):</strong> 구현 에이전트와 분리된 시선으로 6대 취약점(껍데기 버튼, 미완성 가짜 코드, 보안, 예외 상황 오류, UI 오염, 화면 깨짐)을 적발해 직접 수정·재검증하고 감사 리포트(<code>logs/*_audit_fix.md</code>)를 작성합니다.
           </p>
           <details class="group border border-slate-200 rounded-xl bg-slate-50/70">
             <summary class="cursor-pointer px-4 py-2.5 text-xs font-semibold text-slate-700 flex items-center justify-between select-none">
