@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>05 프롬프트 유형 | 실전 바이브 코딩 가이드</title>
+  <title>07 프롬프트 유형 | 실전 바이브 코딩 가이드</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
   <style>
@@ -26,24 +26,15 @@
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6">
       <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
-        <div class="flex items-center justify-between md:justify-start gap-2 shrink-0">
-          <a href="index.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight">
-            <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="16 18 22 12 16 6"></polyline>
-                <polyline points="8 6 2 12 8 18"></polyline>
-              </svg>
-            </span>
-            <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
-          </a>
-          <a href="index.html" aria-label="홈: 전체 지형도" title="홈: AI 전체 지형도와 우리의 위치"
-             class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-slate-200/80 transition-colors">
+        <a href="index.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
-              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
-          </a>
-        </div>
+          </span>
+          <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
+        </a>
 
         <nav class="nav-scroll flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="챕터 내비게이션">
           <a href="01_local_agent.html"
@@ -58,17 +49,29 @@
              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
             03 실전 예제
           </a>
-          <a href="04_prompt_engineering.html"
+          <a href="04_my_system.html"
              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
-            04 프롬프트 본질
+            04 나만의 시스템
           </a>
-          <a href="05_prompt_types.html" aria-current="page"
+          <a href="05_pro_system.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            05 실제 실무 시스템
+          </a>
+          <a href="06_prompt_engineering.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            06 프롬프트 본질
+          </a>
+          <a href="07_prompt_types.html" aria-current="page"
              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
-            05 프롬프트 유형
+            07 프롬프트 유형
           </a>
-          <a href="06_agent_combo.html"
+          <a href="08_agent_combo.html"
              class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
-            06 에이전트 조합
+            08 에이전트 조합
+          </a>
+          <a href="09_agent_skills.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            09 스킬 활용
           </a>
         </nav>
       </div>
@@ -80,7 +83,7 @@
     <!-- 챕터 헤더 -->
     <section class="space-y-4">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold tracking-wide uppercase">
-        <span>Part 05</span>
+        <span>Part 07</span>
         <span class="text-indigo-300">|</span>
         <span>지시 전략</span>
       </div>
@@ -88,8 +91,11 @@
         프롬프트의 3가지 유형
       </h1>
       <p class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
-        AI에게 자유를 줄 때와 규율을 걸 때를 구분해야 합니다. 작업 목적에 따라 자율 위임형, 제약 통제형, 그리고 실전 핵심인 하이브리드형을 적재적소에 선택하는 기준을 익힙니다.
+        AI에게 자유를 줄 때와 규율을 걸 때를 구분해야 합니다. 작업 목적과 <strong>실수했을 때의 위험도(Risk)</strong>에 따라 자율 위임형, 제약 통제형, 하이브리드형을 적재적소에 선택하는 실용적인 분류 기준을 익힙니다.
       </p>
+      <div class="bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-700 leading-relaxed">
+        <strong>위험도 기반 선택 기준:</strong> 결제·데이터 삭제·보안 설정·정확한 코드 복제처럼 실수가 치명적인 작업일수록 <strong>제약 통제형</strong>을 강하게 걸고, 초기 아이디어 탐색일수록 <strong>자율 위임형</strong>으로 자유도를 넓힙니다.
+      </div>
     </section>
 
     <!-- 한눈에 보는 3가지 유형 비교 카드 -->
@@ -98,21 +104,21 @@
         <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">유형 1</span>
         <h2 class="text-lg font-bold text-slate-900">자율 위임형</h2>
         <p class="text-xs text-slate-600 leading-relaxed">목표만 던지고 AI의 상상력에 맡김</p>
-        <p class="text-xs font-semibold text-indigo-600 pt-1">용도: 초기 아이디어 발산</p>
+        <p class="text-xs font-semibold text-indigo-600 pt-1">용도: 초기 아이디어 발산 (낮은 위험)</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-2 shadow-sm">
         <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">유형 2</span>
         <h2 class="text-lg font-bold text-slate-900">제약 통제형</h2>
         <p class="text-xs text-slate-600 leading-relaxed">세부 규칙과 금지 사항을 촘촘히 지정</p>
-        <p class="text-xs font-semibold text-indigo-600 pt-1">용도: 규격 통일 및 오류 방지</p>
+        <p class="text-xs font-semibold text-indigo-600 pt-1">용도: 규격 통일·보안·데이터 수정 (높은 위험)</p>
       </div>
 
       <div class="bg-indigo-50/40 rounded-2xl border-2 border-indigo-300 p-5 space-y-2 shadow-sm">
-        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">유형 3 · 실전 핵심</span>
+        <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">유형 3 · 실전 균형</span>
         <h2 class="text-lg font-bold text-slate-900">하이브리드형</h2>
         <p class="text-xs text-slate-700 leading-relaxed">방향은 자율에 맡기고 핵심 가드레일만 고정</p>
-        <p class="text-xs font-semibold text-indigo-700 pt-1">용도: 상용급 기획·디자인·개발 실행</p>
+        <p class="text-xs font-semibold text-indigo-700 pt-1">용도: 일상적인 기획·디자인·기능 구현</p>
       </div>
     </section>
 
@@ -200,12 +206,12 @@
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">제약 통제형 프롬프트 예시</span>
           <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
-            <button onclick="copyPrompt(this)" data-prompt="기존 01_local_agent.html의 상단 내비게이션 바 코드와 색상 클래스(bg-white/90, border-slate-200, text-indigo-700)를 한 글자도 바꾸지 말고 그대로 복사해서 새 HTML 파일에 적용해 줘. 이모지는 절대 넣지 말고, 버튼 높이와 여백 규격도 동일하게 유지해 줘."
+            <button onclick="copyPrompt(this)" data-prompt="기존 [기준 파일명, 예: index.html]의 상단 내비게이션 바 코드와 색상 클래스(bg-white/90, border-slate-200, text-indigo-700)를 바꾸지 말고 그대로 유지해서 새 파일([새 파일명, 예: about.html])에 적용해 줘. 이모지는 넣지 말고 버튼 높이와 여백 규격도 동일하게 유지한 뒤, 변경된 부분과 기존 파일이 훼손되지 않았는지 확인해 줘."
                     class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               <span>복사하기</span>
             </button>
-            <p>기존 01_local_agent.html의 상단 내비게이션 바 코드와 색상 클래스(bg-white/90, border-slate-200, text-indigo-700)를 한 글자도 바꾸지 말고 그대로 복사해서 새 HTML 파일에 적용해 줘. 이모지는 절대 넣지 말고, 버튼 높이와 여백 규격도 동일하게 유지해 줘.</p>
+            <p>기존 [기준 파일명, 예: index.html]의 상단 내비게이션 바 코드와 색상 클래스(bg-white/90, border-slate-200, text-indigo-700)를 바꾸지 말고 그대로 유지해서 새 파일([새 파일명, 예: about.html])에 적용해 줘. 이모지는 넣지 말고 버튼 높이와 여백 규격도 동일하게 유지한 뒤, 변경된 부분과 기존 파일이 훼손되지 않았는지 확인해 줘.</p>
           </div>
         </div>
       </div>
@@ -220,12 +226,12 @@
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
               <polyline points="9 12 11 14 15 10"></polyline>
             </svg>
-            <h2 class="text-xl font-bold tracking-tight">3. 하이브리드형: 자율과 통제의 황금 비율 (1 + 2 결합)</h2>
+            <h2 class="text-xl font-bold tracking-tight">3. 하이브리드형: 자율과 통제의 균형 (1 + 2 결합)</h2>
           </div>
-          <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-semibold">실전 핵심</span>
+          <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-semibold">실전 균형</span>
         </div>
         <div class="bg-white border border-indigo-200 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
-          핵심 요약: 창의적 해결 방법과 구체적 표현은 AI의 자율에 맡기되, 절대 넘지 말아야 할 핵심 가드레일만 제약 조건으로 거는 실전 최강 방식입니다.
+          핵심 요약: 창의적 해결 방법과 구체적 표현은 AI의 자율에 맡기되, 절대 넘지 말아야 할 핵심 가드레일만 제약 조건으로 거는 실무에서 가장 자주 활용되는 균형 잡힌 방식입니다.
         </div>
       </div>
 
@@ -268,12 +274,47 @@
         <div class="space-y-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-500">실전 핵심: 하이브리드형 프롬프트 예시</span>
           <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
-            <button onclick="copyPrompt(this)" data-prompt="냉장고 식재료 관리 웹앱의 첫 화면을 디자인하고 구현해 줘. 화면 배치와 재치 있는 안내 문구는 네가 판단해서 가장 직관적으로 구성해(자율). 단, 다음 3가지 가드레일은 반드시 지켜야 해: 1) 회원가입 없이 바로 입력 가능할 것 2) 한 화면에 주요 버튼은 3개 이하일 것 3) 기존 03_architecture.md의 데이터 형식을 그대로 따를 것(제약)."
+            <button onclick="copyPrompt(this)" data-prompt="냉장고 식재료 관리 웹앱의 첫 화면을 [대상 파일명, 예: index.html]에 디자인하고 구현해 줘. 화면 배치와 친근한 안내 문구는 네가 판단해서 가장 직관적으로 구성해(자율). 단, 다음 3가지 가드레일은 반드시 지켜야 해: 1) 회원가입 없이 바로 입력 가능할 것 2) 한 화면에 주요 버튼은 3개 이하일 것 3) 기존 output/03_architecture.md의 데이터 형식을 그대로 따를 것(제약). 구현 후 입력→목록 표시 동작이 정상 작동하는지 확인하고 결과를 알려줘."
                     class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
               <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
               <span>복사하기</span>
             </button>
-            <p>냉장고 식재료 관리 웹앱의 첫 화면을 디자인하고 구현해 줘. 화면 배치와 재치 있는 안내 문구는 네가 판단해서 가장 직관적으로 구성해(자율). 단, 다음 3가지 가드레일은 반드시 지켜야 해: 1) 회원가입 없이 바로 입력 가능할 것 2) 한 화면에 주요 버튼은 3개 이하일 것 3) 기존 03_architecture.md의 데이터 형식을 그대로 따를 것(제약).</p>
+            <p>냉장고 식재료 관리 웹앱의 첫 화면을 [대상 파일명, 예: index.html]에 디자인하고 구현해 줘. 화면 배치와 친근한 안내 문구는 네가 판단해서 가장 직관적으로 구성해(자율). 단, 다음 3가지 가드레일은 반드시 지켜야 해: 1) 회원가입 없이 바로 입력 가능할 것 2) 한 화면에 주요 버튼은 3개 이하일 것 3) 기존 output/03_architecture.md의 데이터 형식을 그대로 따를 것(제약). 구현 후 입력→목록 표시 동작이 정상 작동하는지 확인하고 결과를 알려줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3중 안전망 비교 박스 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">4. 프롬프트 가드레일만으로 부족할 때: 실전 3중 안전망</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 프롬프트의 말("절대 삭제하지 마")은 AI가 실수로 어길 수 있으므로, 중요한 작업에는 ① 프롬프트 가드레일 ② 기술적 실행 권한 통제 ③ 사후 검증(테스트) 3중 안전망을 함께 씁니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="rounded-xl border border-slate-200 p-4 bg-slate-50/50 space-y-1.5">
+            <span class="text-xs font-bold text-indigo-600">1차 방어선 · 말로 거는 가드레일</span>
+            <h3 class="font-bold text-sm text-slate-900">프롬프트 제약 조건</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">"기존 로그인 코드는 건드리지 마"처럼 지시문으로 방향을 제어합니다. 가장 빠르지만 AI가 확률적으로 놓칠 수 있습니다.</p>
+          </div>
+          <div class="rounded-xl border border-amber-200 p-4 bg-amber-50/40 space-y-1.5">
+            <span class="text-xs font-bold text-amber-800">2차 방어선 · 기술적 실행 권한</span>
+            <h3 class="font-bold text-sm text-slate-900">사용자 승인 &amp; 샌드박스</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">파일 삭제·외부 배포·패키지 설치 같은 위험 명령은 에이전트가 실행하기 전 승인 창으로 막고, 작업 폴더 밖 접근을 제한합니다.</p>
+          </div>
+          <div class="rounded-xl border border-emerald-200 p-4 bg-emerald-50/40 space-y-1.5">
+            <span class="text-xs font-bold text-emerald-700">3차 방어선 · 사후 검증</span>
+            <h3 class="font-bold text-sm text-slate-900">빌드 · 자동 테스트 · Git 비교</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">작업이 끝난 뒤 Git 변경 내역(diff)과 빌드·테스트 통과 여부를 확인해 의도치 않은 수정이 섞이지 않았는지 기계적으로 걸러냅니다.</p>
           </div>
         </div>
       </div>
@@ -281,18 +322,18 @@
 
     <!-- 하단 이전/다음 챕터 버튼 -->
     <nav class="flex items-center justify-between pt-6 border-t border-slate-200" aria-label="챕터 이동">
-      <a href="04_prompt_engineering.html"
+      <a href="06_prompt_engineering.html"
          class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-sm font-semibold shadow-sm transition-colors">
         <div class="text-left">
-          <span class="block text-[11px] font-normal text-slate-500">04 프롬프트 본질</span>
+          <span class="block text-[11px] font-normal text-slate-500">06 프롬프트 본질</span>
           <span>← 이전 챕터</span>
         </div>
       </a>
 
-      <a href="06_agent_combo.html"
+      <a href="08_agent_combo.html"
          class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
         <div class="text-right">
-          <span class="block text-[11px] font-normal text-slate-300">06 에이전트 조합</span>
+          <span class="block text-[11px] font-normal text-slate-300">08 에이전트 조합</span>
           <span>다음 챕터 →</span>
         </div>
       </a>

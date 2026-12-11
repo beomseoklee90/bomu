@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 나만의 시스템 | 실전 바이브 코딩 가이드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      word-break: keep-all;
+    }
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+    .nav-scroll {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 상단 공통 내비게이션 바 -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 gap-3">
+        <a href="index.html" class="flex items-center gap-2.5 text-slate-900 font-bold tracking-tight shrink-0">
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <span class="text-sm sm:text-base">Vibe Coding Playbook</span>
+        </a>
+
+        <nav class="nav-scroll flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="챕터 내비게이션">
+          <a href="01_local_agent.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            01 로컬 에이전트
+          </a>
+          <a href="02_md_pipeline.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            02 7단계 .md
+          </a>
+          <a href="03_md_example.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            03 실전 예제
+          </a>
+          <a href="04_my_system.html" aria-current="page"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 whitespace-nowrap">
+            04 나만의 시스템
+          </a>
+          <a href="05_pro_system.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            05 실제 실무 시스템
+          </a>
+          <a href="06_prompt_engineering.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            06 프롬프트 본질
+          </a>
+          <a href="07_prompt_types.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            07 프롬프트 유형
+          </a>
+          <a href="08_agent_combo.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            08 에이전트 조합
+          </a>
+          <a href="09_agent_skills.html"
+             class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap">
+            09 스킬 활용
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-12">
+
+    <!-- 챕터 헤더 + 3칸 용어 가이드 -->
+    <section class="space-y-4">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-xs font-semibold tracking-wide uppercase">
+        <span>Part 04</span>
+        <span class="text-indigo-300">|</span>
+        <span>나만의 아키텍처</span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+        나만의 .md 데이터베이스 시스템 설계하기
+      </h1>
+      <p class="text-base sm:text-lg text-slate-600 max-w-3xl leading-relaxed">
+        02~03장에서 살펴본 7단계 <code>.md</code>와 단계별 시각 <code>.html</code>(01~05단계 5종)은 처음 아이디어를 구체적인 사업으로 넓게 확장해 보기 위해 제시된 출발선입니다. 하지만 매일 서비스를 고치고 키워갈 때마다 7단계를 처음부터 반복하면 너무 오래 걸립니다. 이번 장에서는 <strong>혼자서 서비스 기획부터 운영까지 자동화 시스템을 굴리는 1인 사업가의 시선</strong>으로, 공통 기능과 사업 원칙을 여러 <code>.md</code> 파일에 나누어 <strong>지식 데이터베이스처럼 꺼내 쓰는 나만의 추천 아키텍처</strong>를 구축합니다.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+          <span class="text-xs font-bold text-indigo-600">.md 지식 데이터베이스화</span>
+          <p class="text-xs text-slate-600 leading-relaxed">공통 기능·디자인 규칙·사업 원칙을 주제별 <code>.md</code> 파일에 모아 AI가 꺼내 읽게 하는 구조입니다. (회원·주문 데이터를 저장하는 실제 앱 DB인 Supabase 등과 달리, AI용 지식 베이스를 비유한 표현입니다.)</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+          <span class="text-xs font-bold text-indigo-600">커리큘럼 추천 구조</span>
+          <p class="text-xs text-slate-600 leading-relaxed">긴 문서를 역할별로 쪼개어 읽히는 컨텍스트 엔지니어링 원리에 맞춰, 우리 커리큘럼 흐름에 가장 잘 어울리도록 정리한 1인 사업가용 추천 구성입니다.</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-3.5 space-y-1">
+          <span class="text-xs font-bold text-indigo-600">필요할 때만 .html 갱신</span>
+          <p class="text-xs text-slate-600 leading-relaxed">평소에는 가벼운 <code>.md</code> 파일만으로 빠르게 개발하다가, 시각 대시보드가 필요할 때만 프롬프트로 01~05번 <code>.html</code> 5종을 한꺼번에 최신화하는 방식입니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 1: 7단계 확장에서 '나만의 .md 데이터베이스'로 진화하기 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex items-center gap-2.5 text-slate-900">
+          <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+          </svg>
+          <h2 class="text-xl font-bold tracking-tight">1. 왜 7단계 파이프라인에서 '데이터베이스형 .md'로 넘어가야 할까?</h2>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 초기 7단계 .md와 시각 .html(01~05번 5종)은 아이디어 확장용 틀이며, 실전 운영에서는 공통 기능과 원칙을 여러 .md 파일에 지식 베이스처럼 나눠 두고 필요할 때만 01~05번 .html을 프롬프트로 업데이트합니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- 일상 속 직관적 비유 -->
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3h18v18H3zM3 9h18M9 21V9"></path>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유 — 신메뉴 개발 품평회 vs 오픈 후 주방의 만능 소스통</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              식당을 처음 창업할 때는 상권 분석부터 시식회까지 7단계 회의를 거치며 컬러 브로슈어(01~05번 <code>.html</code> 5종)를 만듭니다. 하지만 장사가 시작된 뒤에 손님이 주문할 때마다 매번 7단계 회의를 열면 식당이 멈춰버립니다. 대신 주방 선반에 <strong>[만능 육수 통], [특제 양념 통], [접시 세팅 규칙표]를 따로 담아두고(여러 <code>.md</code>로 나눈 지식 창고)</strong> 주문 즉시 필요한 통만 꺼내 빠르게 요리해야 합니다. 그러다 계절이 바뀌어 홀에 놓인 <strong>컬러 메뉴판(01~05번 <code>.html</code>)을 고치고 싶어지면, 그때만 "지금 주방 레시피 기준으로 메뉴판 5장 새로 인쇄해 줘"라고 한 번 지시하면 됩니다.</strong>
+            </p>
+          </div>
+        </div>
+
+        <!-- 초기 확장 모드 vs 실전 DB 운영 모드 비교 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-5 space-y-2.5 bg-slate-50/60">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">02~03장 방식</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">초기 아이디어 확장용</span>
+            </div>
+            <h3 class="font-bold text-slate-900">7단계 릴레이 파이프라인</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <li>• 막연한 한 줄 아이디어를 기획·마케팅·설계·디자인까지 빈틈없이 넓혀줄 때 최적입니다.</li>
+              <li>• 하지만 작은 기능을 하나 덧붙이거나 실험할 때마다 1번부터 7번까지 순서대로 거치면 속도가 급격히 느려집니다.</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border-2 border-indigo-200 p-5 space-y-2.5 bg-indigo-50/30">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">04장 실전 방식</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">상시 고속 운영용</span>
+            </div>
+            <h3 class="font-bold text-slate-900">모듈형 .md 지식 데이터베이스 아키텍처</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+              <li>• 공통 기능, 디자인 원칙, 비즈니스 기준을 얇은 <code>.md</code> 파일 여러 개에 지식 창고처럼 상시 보관합니다.</li>
+              <li>• 평소엔 필요한 <code>.md</code> 1~2개만 불러 즉시 개발하고, <strong>01~05번 <code>.html</code> 시각 문서는 보고 싶을 때만 맞춤 프롬프트로 한 방에 갱신</strong>합니다.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 01~05 HTML 온디맨드 최신화 프롬프트 -->
+        <div class="space-y-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500">평소엔 빠르게 작업하다가, 01~05번 .html 대시보드를 업데이트하고 싶을 때만 실행하는 프롬프트</span>
+          <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+            <button onclick="copyPrompt(this)" data-prompt="현재 프로젝트의 system_db/ 핵심 .md 문서들과 주요 소스코드 구조를 먼저 파악해 줘. 만약 .md 문서와 실제 코드 사이에 서로 다른 부분이 발견되면 임의로 판단하지 말고 먼저 목록으로 알려줘. 실제 소스코드는 절대 수정하지 말고, 확인된 최신 상태를 바탕으로 output/ 폴더의 01~05번 .html 시각 대시보드만 최신화한 뒤 변경된 항목을 요약 보고해 줘."
+                    class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>복사하기</span>
+            </button>
+            <p>현재 프로젝트의 system_db/ 핵심 .md 문서들과 주요 소스코드 구조를 먼저 파악해 줘. 만약 .md 문서와 실제 코드 사이에 서로 다른 부분이 발견되면 임의로 판단하지 말고 먼저 목록으로 알려줘. 실제 소스코드는 절대 수정하지 말고, 확인된 최신 상태를 바탕으로 output/ 폴더의 01~05번 .html 시각 대시보드만 최신화한 뒤 변경된 항목을 요약 보고해 줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 2: 1인 사업가 페르소나의 .md 분할 철학 -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-slate-100 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-slate-900">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <h2 class="text-xl font-bold tracking-tight">2. [1인 사업가의 시선] .md 파일을 나누는 기준</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-xs font-semibold">페르소나: 실전 1인 창업가</span>
+        </div>
+        <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: 순수 개발만 전문으로 할 거라면 다음 장(05 실제 실무 시스템)의 기업 표준을 따르면 되지만, 비즈니스 전체를 혼자 굴리는 1인 사업가에게는 정해진 방식이 없으며 내 수익과 의사결정 흐름에 맞춰 나누는 것이 곧 정답입니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- 일상 속 직관적 비유 -->
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+              <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유 — 대기업의 고정 부서 조직도 vs 1인 파일럿의 맞춤형 조종석</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              수백 명이 일하는 대기업은 인사팀·재무팀·개발팀 서류 양식이 업계 표준대로 엄격히 고정되어 있어야 협업이 됩니다. 반면 <strong>혼자서 사업을 운영하는 1인 사업가에게 <code>.md</code> 폴더는 나를 대신해 일하는 24시간 AI 임원진의 뇌</strong>입니다. 정해진 교과서 양식을 외울 필요 없이, 내가 가장 자주 내리는 결정(결제 전환 문구, 단골 기능 부품, 내 브랜드 색감, 절대 하지 말아야 할 손해 보는 짓)을 내 손에 가장 잘 잡히는 서랍에 나누어 두기만 하면 됩니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 목적에 따른 두 갈래 안내 -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 p-5 bg-white space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">개발 자체에 집중하거나 팀 협업을 할 때</span>
+            <h3 class="font-bold text-slate-900 text-base">→ 05번 [실제 실무 시스템]을 따르세요</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              여러 개발자·디자이너와 함께 일하거나 정교한 소프트웨어 엔지니어링 자체에 집중할 계획이라면, 다음 장(<code>05 실제 실무 시스템</code>)에서 소개하는 현업 IT 회사의 표준화된 직무별 <code>.md</code> 구조를 그대로 쓰면 됩니다.
+            </p>
+          </div>
+
+          <div class="rounded-xl border-2 border-indigo-200 p-5 bg-indigo-50/30 space-y-2">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">혼자 기획·마케팅·수익화까지 다 굴릴 때</span>
+            <h3 class="font-bold text-slate-900 text-base">→ 정해진 방식 없이 '내 사업 중심'으로 나누세요</h3>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+              1인 사업가에게는 정답 포맷이 따로 없습니다. 쇼핑몰이면 <code>상세페이지_공식.md</code>를 따로 빼도 되고, 자동화 툴이면 <code>결제_환불원칙.md</code>를 따로 빼도 됩니다. <strong>내가 자주 꺼내 쓰는 지식을 한 파일에 하나씩 쪼개어 재사용</strong>하는 것이 핵심입니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 1인 사업가가 얻는 3대 레버리지 -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <span class="text-xs font-bold text-indigo-600">레버리지 01 · 반복 설명 절감</span>
+            <p class="font-bold text-sm text-slate-900">매번 똑같은 지시 생략</p>
+            <p class="text-xs text-slate-600">"이모지 빼줘, 결제는 이 기준으로 해줘" 같은 말을 매번 칠 필요 없이 해당 <code>.md</code>만 읽히면 빠르게 시작됩니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <span class="text-xs font-bold text-indigo-600">레버리지 02 · 다음 프로젝트 재사용</span>
+            <p class="font-bold text-sm text-slate-900">초기 세팅 시간 대폭 단축</p>
+            <p class="text-xs text-slate-600">잘 다듬어 둔 디자인·공통 기능 문서를 새 폴더에 옮겨 초안 구축 속도를 크게 높일 수 있습니다.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <span class="text-xs font-bold text-indigo-600">레버리지 03 · 컨텍스트 혼선 최소화</span>
+            <p class="font-bold text-sm text-slate-900">필요한 서랍만 열기</p>
+            <p class="text-xs text-slate-600">디자인을 고칠 땐 디자인 파일만 선택해 읽히므로 AI가 핵심 규칙을 놓칠 가능성을 크게 줄여줍니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 섹션 3: 우리 커리큘럼 기반 Best Practices 5대 .md 아키텍처 & 저장 예시 -->
+    <section class="bg-white rounded-2xl border-2 border-indigo-200 shadow-sm overflow-hidden">
+      <div class="p-6 sm:p-8 border-b border-indigo-100 bg-indigo-50/30 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 text-slate-900">
+            <svg class="w-5 h-5 text-indigo-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <h2 class="text-xl font-bold tracking-tight">3. 커리큘럼 기반 Best Practices: 1인 사업가용 5대 .md 분할 구조</h2>
+          </div>
+          <span class="px-2.5 py-1 rounded-md bg-indigo-600 text-white text-xs font-semibold">Best Practices 추천 구조</span>
+        </div>
+        <div class="bg-white border border-indigo-200 rounded-xl px-4 py-3 text-sm sm:text-base font-semibold text-indigo-950">
+          핵심 요약: "정해진 방식이 없다면 처음엔 어떻게 나누는 게 좋을까요?"에 대한 답으로, 긴 문서를 역할별로 쪼개어 읽히는 컨텍스트 엔지니어링 원리에 맞춰 본 커리큘럼이 설계한 1인 사업가용 추천 5대 .md 구성을 제시합니다.
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-6">
+        <!-- 일상 속 직관적 비유 -->
+        <div class="flex items-start gap-3.5 bg-slate-50 rounded-xl p-4 border border-slate-200/70">
+          <div class="w-9 h-9 rounded-lg bg-white border border-slate-200 flex items-center justify-center shrink-0 text-slate-700">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+            </svg>
+          </div>
+          <div class="space-y-1">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">일상 속 직관적 비유 — 라벨이 붙은 5칸짜리 투명 서류함</p>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              내 프로젝트 폴더 안에 <code>system_db/</code>라는 서류함을 하나 만들고 아래 5개의 <code>.md</code> 파일을 넣어두세요. 그리고 프로젝트 최상단에는 <code>AGENTS.md</code>(도구에 따라 <code>CLAUDE.md</code>·<code>GEMINI.md</code>)를 두어 "어떤 작업일 때 <code>system_db/</code>의 어느 파일을 읽어라"라고 목차만 적어두면 AI가 스스로 필요한 서랍을 찾아 열어봅니다.
+            </p>
+          </div>
+        </div>
+
+        <!-- 폴더 트리 시각화 -->
+        <div class="bg-slate-900 text-slate-100 rounded-xl p-5 font-mono text-xs sm:text-sm leading-relaxed space-y-1">
+          <p class="text-slate-400 font-sans text-xs font-bold uppercase tracking-wider pb-1">내 프로젝트 폴더 추천 아키텍처 (커리큘럼 추천 구조)</p>
+          <p class="text-indigo-300 font-bold">my-business-app/</p>
+          <p class="pl-4">├── <span class="text-sky-300 font-bold">AGENTS.md</span> <span class="text-slate-400 font-sans text-xs">← 작업 유형별 system_db/ 참조 목차 안내 (도구별 CLAUDE.md·GEMINI.md 병행)</span></p>
+          <p class="pl-4">├── <span class="text-amber-300 font-bold">system_db/</span> <span class="text-slate-400 font-sans text-xs">← 상시 꺼내 쓰는 나만의 핵심 .md 지식 베이스 폴더</span></p>
+          <p class="pl-8">│   ├── <span class="text-emerald-300">01_business_rules.md</span> <span class="text-slate-400 font-sans text-xs">(CEO 수익 모델·운영 원칙·금지 기준)</span></p>
+          <p class="pl-8">│   ├── <span class="text-emerald-300">02_pdm_product.md</span> <span class="text-slate-400 font-sans text-xs">(PM 타겟 고객·핵심 문제·기능 우선순위)</span></p>
+          <p class="pl-8">│   ├── <span class="text-emerald-300">03_growth_copy.md</span> <span class="text-slate-400 font-sans text-xs">(마케팅 후킹 카피 공식·공유/전환 장치)</span></p>
+          <p class="pl-8">│   ├── <span class="text-emerald-300">04_design_ui.md</span> <span class="text-slate-400 font-sans text-xs">(디자인 컬러·폰트·여백·화면 톤앤매너)</span></p>
+          <p class="pl-8">│   └── <span class="text-emerald-300">05_common_features.md</span> <span class="text-slate-400 font-sans text-xs">(로그인·저장·복사·결제 등 재사용 공통 기능 &amp; 데이터 구조)</span></p>
+          <p class="pl-4">├── <span class="text-slate-300">src/</span> <span class="text-slate-400 font-sans text-xs">← 실제 작동하는 서비스 코드</span></p>
+          <p class="pl-4">└── <span class="text-slate-300">output/</span> <span class="text-slate-400 font-sans text-xs">← 필요할 때만 프롬프트로 갱신하는 01~05번 시각 .html 대시보드</span></p>
+        </div>
+
+        <!-- 루트 AGENTS.md 실제 작성 예시 스니펫 + 생성 프롬프트 -->
+        <div class="rounded-xl border border-indigo-200 bg-indigo-50/20 p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-xs sm:text-sm font-bold text-indigo-700">AGENTS.md</span>
+              <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-semibold">프로젝트 루트 안내 데스크 실물 예시</span>
+            </div>
+            <span class="text-xs text-slate-500">Claude Code는 CLAUDE.md · Gemini CLI는 GEMINI.md로 동일 적용</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            에이전트가 폴더를 열자마자 스스로 필요한 서랍만 찾아 읽게 하려면, 최상단 폴더에 아래처럼 <strong>작업 전 원칙 · <code>system_db/</code> 라우팅 목차 · 완료 후 보고 규칙</strong>을 짧게 적어두면 됩니다.
+          </p>
+          <div class="bg-white border border-indigo-100 rounded-lg p-4 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-line"># AGENTS.md — 프로젝트 공통 작업 헌법
+
+## 1. 작업 시작 전 원칙
+- 코드를 수정하기 전, 아래 목차에서 오늘 작업과 관련된 system_db/*.md 파일과 대상 소스코드만 먼저 읽는다.
+- 문서(.md)와 실제 코드가 충돌하면 임의로 덮어쓰지 말고 사용자에게 먼저 확인받는다.
+- 기존 파일 삭제, 결제/인증/DB 스키마 변경은 반드시 사용자 승인 후 진행한다.
+
+## 2. 작업별 system_db/ 참조 라우팅 목차
+- 가격·구독·운영 정책 변경 → system_db/01_business_rules.md
+- 기능 기획·우선순위 판단 → system_db/02_pdm_product.md
+- 랜딩 문구·공유·마케팅 카피 → system_db/03_growth_copy.md
+- 화면 색상·여백·UI 컴포넌트 → system_db/04_design_ui.md
+- 공통 모듈·데이터 스키마 구현 → system_db/05_common_features.md
+
+## 3. 작업 완료 후 보고 규칙
+- 수정한 파일 목록, 빌드·동작 확인 결과, 실행하지 못한 미검증 항목을 3~5줄로 보고한다.
+- 새로 합의된 공통 규칙이 생겼다면 system_db/에 반영할 문장을 먼저 제안한다.</div>
+
+          <div class="space-y-1.5">
+            <span class="text-xs font-bold text-indigo-700">루트 AGENTS.md 자동 생성 프롬프트</span>
+            <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+              <button onclick="copyPrompt(this)" data-prompt="현재 프로젝트의 system_db/ 폴더 구성을 읽고, 프로젝트 최상단 폴더에 AGENTS.md 파일을 만들어 줘(이미 있다면 덮어쓰지 말고 먼저 보여줘). 파일 안에는 ① 작업 시작 전 원칙(문서-코드 불일치 시 확인, 고위험 수정 승인) ② 작업 유형별 system_db/01~05 참조 라우팅 목차 ③ 작업 완료 후 보고 규칙(변경 파일·검증/미검증 항목) 3가지를 한 페이지 분량으로 간결하게 작성해 줘."
+                      class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>복사하기</span>
+              </button>
+              <p>현재 프로젝트의 system_db/ 폴더 구성을 읽고, 프로젝트 최상단 폴더에 AGENTS.md 파일을 만들어 줘(이미 있다면 덮어쓰지 말고 먼저 보여줘). 파일 안에는 ① 작업 시작 전 원칙(문서-코드 불일치 시 확인, 고위험 수정 승인) ② 작업 유형별 system_db/01~05 참조 라우팅 목차 ③ 작업 완료 후 보고 규칙(변경 파일·검증/미검증 항목) 3가지를 한 페이지 분량으로 간결하게 작성해 줘.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 초기 7단계(output/01~05) → 상시 운영(system_db/01~05) 1:1 전환 매핑 -->
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900">초기 7단계(output/)에서 상시 운영(system_db/)으로 넘어가는 1:1 매핑 다리</h3>
+            <span class="text-xs text-slate-500">v1.0 출시 확정 시점에 핵심 규칙만 1페이지씩 압축 이관</span>
+          </div>
+          <div class="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                  <th class="py-2 px-3 font-bold">초기 7단계 산출물 (output/)</th>
+                  <th class="py-2 px-3 font-bold">상시 지식 베이스 (system_db/)</th>
+                  <th class="py-2 px-3 font-bold">압축 이관할 핵심 내용</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 text-slate-700">
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-600">output/05_ceo_review.md</td>
+                  <td class="py-2 px-3 font-mono font-semibold text-indigo-700">system_db/01_business_rules.md</td>
+                  <td class="py-2 px-3">수익 모델, 1인 운영 원칙, 초기 제외(Out-of-Scope) 기준</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-600">output/01_prd.md</td>
+                  <td class="py-2 px-3 font-mono font-semibold text-indigo-700">system_db/02_pdm_product.md</td>
+                  <td class="py-2 px-3">핵심 타겟 고객, 해결할 고통, 현재 운영 기능 목록</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-600">output/02_gtm.md</td>
+                  <td class="py-2 px-3 font-mono font-semibold text-indigo-700">system_db/03_growth_copy.md</td>
+                  <td class="py-2 px-3">검증된 후킹 카피 공식, 제품 내 공유 장치, 브랜드 말투</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-600">output/04_design_system.md</td>
+                  <td class="py-2 px-3 font-mono font-semibold text-indigo-700">system_db/04_design_ui.md</td>
+                  <td class="py-2 px-3">컬러·폰트·여백 규격, 카드·버튼 규칙, 금지 UI 요소</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-3 font-mono text-slate-600">output/03_architecture.md + src/</td>
+                  <td class="py-2 px-3 font-mono font-semibold text-indigo-700">system_db/05_common_features.md</td>
+                  <td class="py-2 px-3">재사용 공통 모듈(복사·저장·인증 등) 및 현재 데이터 스키마</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5대 .md 파일별 상세 저장 예시 ("대충 이런 형태로 저장하면 됩니다") -->
+        <div class="space-y-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">각 .md 파일에는 대충 이런 형태로 저장해 두면 됩니다 (실제 작성 예시)</p>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- 파일 1: CEO / 비즈니스 헌법 -->
+            <div class="rounded-xl border border-slate-200 p-5 bg-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs sm:text-sm font-bold text-indigo-700">01_business_rules.md</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">CEO · 사업 헌법</span>
+              </div>
+              <p class="text-xs text-slate-600">수익이 나는 구조와 1인 운영자가 절대 손대지 말아야 할 비효율 영역을 못 박아둡니다.</p>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-line"># 비즈니스 &amp; 수익 원칙
+- 수익 모델: 무료 체험 3회 제공 후 유료 구독 전환 (사전 고지·해지 절차 준수)
+- 1인 운영 원칙: 반복 기능은 자동화를 우선하되, 결제 오류·환불·개인정보 문의 등 예외 상황은 운영자가 직접 대응할 수 있는 최소 문의 창구를 둔다
+- 의사결정 기준: 모든 화면 개편은 사용자 경험과 무료 체험 시작률을 함께 고려해 결정한다
+- 초기 제외 범위: 게시판, 댓글 등 스팸 관리가 필요한 커뮤니티 기능 보류</div>
+            </div>
+
+            <!-- 파일 2: PdM / 프로덕트 & 고객 -->
+            <div class="rounded-xl border border-slate-200 p-5 bg-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs sm:text-sm font-bold text-indigo-700">02_pdm_product.md</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">PdM · 고객·기획</span>
+              </div>
+              <p class="text-xs text-slate-600">내 고객이 누구이고 어떤 문제를 몇 초 안에 해결해 주는지 서비스의 본질을 적어둡니다.</p>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-line"># 타겟 고객 &amp; 핵심 기획 (PdM)
+- 핵심 고객: 매일 고객 문의 답변에 감정과 시간을 뺏기는 1인 온라인 셀러
+- 핵심 해결 경험: 접속 즉시 로그인 없이 상황 버튼만 누르면 3초 안에 정중한 응대 문구 3종 제시
+- 현재 운영 기능(P0): 상황별 문구 생성, 톤 조절(정중/단호), 내 단골 문구 즐겨찾기 보관함
+- 다음 추가 예정(P1): 자주 묻는 질문 링크 자동 첨부</div>
+            </div>
+
+            <!-- 파일 3: 마케팅 & 카피라이팅 -->
+            <div class="rounded-xl border border-slate-200 p-5 bg-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs sm:text-sm font-bold text-indigo-700">03_growth_copy.md</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">GTM · 마케팅·문구</span>
+              </div>
+              <p class="text-xs text-slate-600">새 랜딩 페이지나 팝업을 만들 때마다 일관된 설득력을 내도록 카피 공식과 공유 장치를 담아둡니다.</p>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-line"># 마케팅 전환 &amp; 말투 규칙
+- 헤드라인 공식: 기능 나열 대신 고객이 겪는 구체적 상황과 기대 효과를 사실에 기반해 명확히 제시 (예: 반복되는 고객 문의 답변, 상황별 초안으로 빠르게 정리하세요)
+- 바이럴 장치: 결과 화면 하단에 '동료 사장님께 이 템플릿 링크 공유하기' 버튼 항상 포함
+- 서비스 말투: 어려운 영어 약어를 쓰지 않고, 든든한 비서가 안내하듯 간결하고 정중한 해요체 사용</div>
+            </div>
+
+            <!-- 파일 4: 디자인 & UI 원칙 -->
+            <div class="rounded-xl border border-slate-200 p-5 bg-white space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-xs sm:text-sm font-bold text-indigo-700">04_design_ui.md</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-[11px] font-semibold">Design · 화면 규격</span>
+              </div>
+              <p class="text-xs text-slate-600">어떤 화면을 추가해도 항상 같은 디자이너가 만든 것처럼 통일감을 유지하는 시각 규칙입니다.</p>
+              <div class="bg-slate-50 border border-slate-200 rounded-lg p-3.5 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-line"># 디자인 시스템 &amp; UI 규칙
+- 브랜드 컬러: 배경 Slate-50, 본문 Slate-900, 핵심 강조 버튼은 Indigo-600 단일 포인트 컬러만 사용
+- 레이아웃 규격: 최대 폭 max-w-5xl, 카드는 rounded-2xl 및 얇은 테두리(border-slate-200) 적용
+- 모바일 배려: 한 화면에 가장 중요한 버튼은 1~2개만 강조하고 한글 단어 잘림 방지(keep-all) 필수
+- 금지 요소: 이모지 사용 금지(선형 SVG 아이콘만 사용), 알록달록한 원색 경고 배지 남발 금지</div>
+            </div>
+          </div>
+
+          <!-- 파일 5: 공통 기능 & 기술 데이터 (전체 폭 강조 카드) -->
+          <div class="rounded-xl border-2 border-indigo-200 p-5 bg-indigo-50/20 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs sm:text-sm font-bold text-indigo-700">05_common_features.md</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-600 text-white text-[11px] font-semibold">핵심 엔진 · 공통 기능 &amp; 데이터 DB</span>
+              </div>
+              <span class="text-xs text-slate-500">여러 페이지·다음 사업에서도 계속 재사용하는 부품 창고</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-700">
+              자주 쓰는 공통 기능(원클릭 복사, 로그인 연결, 결제창 호출, 알림 토스트, 데이터 저장 항목)을 이곳에 한 번 정리해 두면 새 기능을 붙일 때 기존 코드와 충돌하지 않습니다.
+            </p>
+            <div class="bg-white border border-indigo-100 rounded-lg p-3.5 font-mono text-xs text-slate-700 leading-relaxed whitespace-pre-line"># 공통 재사용 기능 &amp; 데이터 구조
+- 기본 기술 환경: Tailwind CSS + 단일 책임 컴포넌트 구조 유지
+- 공통 기능 1 (클립보드 복사): 모든 결과 카드 우측 상단 공통 복사 버튼 사용 → 클릭 시 1.5초간 '복사됨' 피드백 표시
+- 공통 기능 2 (입력 방어): 빈칸 제출 시 브라우저 기본 alert() 창 대신 입력창 하단에 부드러운 안내 문구 노출
+- 공통 기능 3 (즐겨찾기 저장소): 로컬 스토리지 키 'saved_items_v1' 사용 (데이터 항목: id, category, title, content, savedAt)</div>
+          </div>
+        </div>
+
+        <!-- 문서와 실제 코드가 다를 때의 기준 원본(SSOT) 원칙 -->
+        <div class="rounded-xl border border-amber-200 bg-amber-50/40 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed space-y-1">
+          <p><strong class="text-amber-950">[운영 핵심 원칙] 문서(.md)와 실제 코드가 서로 다를 때는?</strong></p>
+          <p><strong>정책·방향(가격·권한·디자인 원칙)의 기준</strong>은 사용자가 승인한 <code>system_db/*.md</code>이지만, <strong>현재 실제로 돌아가는 구현 사실의 기준</strong>은 소스코드와 테스트입니다. 둘 사이에 차이를 발견하면 AI가 임의로 코드를 되돌리거나 문서를 덮어쓰지 말고, 반드시 사용자에게 어느 쪽에 맞출지 먼저 확인받게 하세요.</p>
+        </div>
+
+        <!-- 실전 프롬프트 2종: ① 나만의 5대 .md DB 자동 생성하기 / ② 필요한 .md만 골라 빠르게 기능 붙이기 -->
+        <div class="space-y-4 pt-2">
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">실전 프롬프트 ① 내 아이디어나 기존 문서를 위 5대 .md 지식 베이스 폴더로 한 번에 구축하기</span>
+            <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+              <button onclick="copyPrompt(this)" data-prompt="현재 프로젝트 폴더에 system_db/ 폴더를 만들고(기존 파일이 있다면 덮어쓰지 말고 먼저 알려줘), 지금까지 확정된 기획 내용을 바탕으로 ① 01_business_rules.md(수익·운영 원칙) ② 02_pdm_product.md(타겟·핵심 기능) ③ 03_growth_copy.md(후킹 카피·공유 장치) ④ 04_design_ui.md(컬러·레이아웃·금지 UI) ⑤ 05_common_features.md(공통 기능·데이터 구조) 5개 파일을 간결한 불릿 리스트로 작성해 줘. 확정된 정책과 아직 가설·미정인 항목을 구분해 적고, 작업별 참조 안내 목차도 함께 제안해 줘."
+                      class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>복사하기</span>
+              </button>
+              <p>현재 프로젝트 폴더에 system_db/ 폴더를 만들고(기존 파일이 있다면 덮어쓰지 말고 먼저 알려줘), 지금까지 확정된 기획 내용을 바탕으로 ① 01_business_rules.md(수익·운영 원칙) ② 02_pdm_product.md(타겟·핵심 기능) ③ 03_growth_copy.md(후킹 카피·공유 장치) ④ 04_design_ui.md(컬러·레이아웃·금지 UI) ⑤ 05_common_features.md(공통 기능·데이터 구조) 5개 파일을 간결한 불릿 리스트로 작성해 줘. 확정된 정책과 아직 가설·미정인 항목을 구분해 적고, 작업별 참조 안내 목차도 함께 제안해 줘.</p>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">실전 프롬프트 ② 평소 새 기능을 빠르게 추가할 때 (필요한 .md 서랍만 콕 집어 실행하기)</span>
+            <div class="relative bg-slate-900 text-slate-100 rounded-xl p-4 pr-24 font-mono text-xs sm:text-sm leading-relaxed">
+              <button onclick="copyPrompt(this)" data-prompt="먼저 system_db/04_design_ui.md와 system_db/05_common_features.md, 그리고 수정 대상과 관련된 기존 소스코드만 읽어줘. 기존 기능과 디자인 규격을 훼손하지 않으면서 [새로 추가하거나 고치고 싶은 화면/기능]을 구현해 줘. 작업 후 빌드·동작 확인 결과와 테스트하지 못한 항목을 보고하고, 05_common_features.md에 반영할 새 공통 규칙이 생겼다면 먼저 제안한 뒤 내 확인을 거쳐 업데이트해 줘."
+                      class="absolute top-3 right-3 px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-sans font-medium border border-slate-700 transition-colors flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                <span>복사하기</span>
+              </button>
+              <p>먼저 system_db/04_design_ui.md와 system_db/05_common_features.md, 그리고 수정 대상과 관련된 기존 소스코드만 읽어줘. 기존 기능과 디자인 규격을 훼손하지 않으면서 [새로 추가하거나 고치고 싶은 화면/기능]을 구현해 줘. 작업 후 빌드·동작 확인 결과와 테스트하지 못한 항목을 보고하고, 05_common_features.md에 반영할 새 공통 규칙이 생겼다면 먼저 제안한 뒤 내 확인을 거쳐 업데이트해 줘.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 하단 이전/다음 챕터 버튼 -->
+    <nav class="flex items-center justify-between pt-6 border-t border-slate-200" aria-label="챕터 이동">
+      <a href="03_md_example.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-left">
+          <span class="block text-[11px] font-normal text-slate-500">03 실전 예제</span>
+          <span>← 이전 챕터</span>
+        </div>
+      </a>
+
+      <a href="05_pro_system.html"
+         class="inline-flex items-center gap-3 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shadow-sm transition-colors">
+        <div class="text-right">
+          <span class="block text-[11px] font-normal text-slate-300">05 실제 실무 시스템</span>
+          <span>다음 챕터 →</span>
+        </div>
+      </a>
+    </nav>
+
+  </main>
+
+  <script>
+    function copyPrompt(button) {
+      const text = button.getAttribute('data-prompt');
+      if (!text) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const label = button.querySelector('span');
+        const original = label.textContent;
+        label.textContent = '복사됨';
+        button.classList.add('bg-indigo-600', 'border-indigo-500', 'text-white');
+        button.classList.remove('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        setTimeout(() => {
+          label.textContent = original;
+          button.classList.remove('bg-indigo-600', 'border-indigo-500', 'text-white');
+          button.classList.add('bg-slate-800', 'border-slate-700', 'text-slate-200');
+        }, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
