@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>6. 소스코드 품질 및 취약점 확인 | 실전 프로덕트 빌더 프롬프트 치트시트</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --accent: #1a73e8;
+      --accent-hover: #1557b0;
+      --accent-soft: #e8f0fe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --blank-bg: #fef08a;
+      --blank-text: #713f12;
+      --blank-border: #facc15;
+      --header-h: 64px;
+      --sidebar-w: 280px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+      background-color: var(--bg-page); color: var(--text-primary); line-height: 1.7; font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-header {
+      position: fixed; top: 0; left: 0; right: 0; height: var(--header-h);
+      background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color);
+      display: flex; align-items: center; justify-content: space-between; padding: 0 24px; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary); }
+    .brand-badge { background-color: var(--accent); color: #ffffff; font-weight: 800; font-size: 13px; padding: 4px 10px; border-radius: 6px; }
+    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .top-nav { display: flex; align-items: center; gap: 6px; overflow-x: auto; }
+    .top-nav a {
+      text-decoration: none; color: var(--text-secondary); font-size: 13.5px; font-weight: 600;
+      padding: 7px 12px; border-radius: 8px; white-space: nowrap; transition: background-color 0.15s, color 0.15s;
+    }
+    .top-nav a:hover { background-color: var(--bg-subtle); color: var(--accent); }
+    .top-nav a.active { background-color: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .mobile-menu-btn {
+      display: none; background: var(--bg-subtle); border: 1px solid var(--border-color);
+      border-radius: 8px; padding: 7px 12px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+
+    .layout { display: flex; padding-top: var(--header-h); min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); background-color: var(--bg-surface); border-right: 1px solid var(--border-color);
+      position: fixed; top: var(--header-h); bottom: 0; left: 0; overflow-y: auto; padding: 24px 16px 40px; z-index: 90;
+    }
+    .sidebar-section-label {
+      font-size: 11.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--text-muted); padding: 0 12px; margin-bottom: 10px;
+    }
+    .sidebar-nav { list-style: none; display: flex; flex-direction: column; gap: 4px; margin-bottom: 28px; }
+    .sidebar-nav a {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 8px;
+      text-decoration: none; color: var(--text-secondary); font-size: 14px; font-weight: 600;
+    }
+    .sidebar-nav a:hover { background-color: var(--bg-subtle); color: var(--text-primary); }
+    .sidebar-nav a.active { background-color: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .step-num {
+      display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px;
+      border-radius: 6px; background-color: var(--bg-subtle); color: var(--text-secondary); font-size: 12px; font-weight: 800; flex-shrink: 0;
+    }
+    .sidebar-nav a.active .step-num { background-color: var(--accent); color: #ffffff; }
+
+    .toc-list {
+      list-style: none; display: flex; flex-direction: column; gap: 4px;
+      border-left: 2px solid var(--border-color); margin-left: 12px; padding-left: 12px;
+    }
+    .toc-list a { display: block; padding: 6px 8px; font-size: 13px; color: var(--text-muted); text-decoration: none; border-radius: 6px; line-height: 1.4; }
+    .toc-list a:hover { color: var(--accent); background-color: var(--bg-subtle); }
+
+    .main-content { margin-left: var(--sidebar-w); flex: 1; max-width: 1040px; padding: 44px 48px 96px; }
+
+    .domain-hero {
+      background-color: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 36px 40px; box-shadow: var(--shadow-sm); margin-bottom: 40px;
+    }
+    .eyebrow {
+      display: inline-block; background-color: var(--accent-soft); color: var(--accent);
+      font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .domain-hero h1 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.3; margin-bottom: 24px; }
+
+    .dual-explain { display: flex; flex-direction: column; gap: 14px; margin-bottom: 24px; }
+    .summary-box {
+      background-color: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 16px 20px; border-radius: 0 10px 10px 0;
+    }
+    .summary-label { display: inline-block; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.04em; margin-bottom: 4px; }
+    .summary-box p { font-size: 15.5px; font-weight: 700; color: var(--text-primary); line-height: 1.6; }
+
+    .detail-box {
+      background-color: var(--bg-subtle); border: 1px solid var(--border-color);
+      padding: 20px 24px; border-radius: 10px;
+    }
+    .detail-label { display: inline-block; font-size: 12px; font-weight: 800; color: var(--text-secondary); letter-spacing: 0.04em; margin-bottom: 8px; }
+    .detail-box p { font-size: 15px; color: var(--text-secondary); line-height: 1.8; word-break: keep-all; }
+
+    .prompt-card {
+      background-color: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 16px; padding: 34px 38px; box-shadow: var(--shadow-sm);
+      margin-bottom: 36px; scroll-margin-top: 88px;
+    }
+    .prompt-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .prompt-num-tag {
+      background-color: #0f172a; color: #ffffff; font-size: 12.5px; font-weight: 800;
+      padding: 5px 11px; border-radius: 6px; letter-spacing: 0.03em;
+    }
+    .prompt-card h2 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; color: var(--text-primary); }
+
+    .prompt-box {
+      border: 1px solid var(--border-strong); border-radius: 12px; overflow: hidden;
+      background-color: #fcfdff; margin-top: 20px;
+    }
+    .prompt-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      background-color: #f1f5f9; border-bottom: 1px solid var(--border-color);
+      padding: 12px 18px; gap: 12px; flex-wrap: wrap;
+    }
+    .prompt-meta { font-size: 13px; font-weight: 700; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .blank-guide-dot {
+      display: inline-block; width: 12px; height: 12px; background-color: var(--blank-bg);
+      border: 1px solid var(--blank-border); border-radius: 3px;
+    }
+    .copy-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      background-color: var(--accent); color: #ffffff; border: none;
+      border-radius: 8px; padding: 9px 16px; font-size: 13.5px; font-weight: 800;
+      cursor: pointer; transition: background-color 0.15s, transform 0.08s; font-family: inherit;
+    }
+    .copy-btn:hover { background-color: var(--accent-hover); }
+    .copy-btn:active { transform: scale(0.98); }
+    .copy-btn.copied { background-color: var(--success); }
+
+    .prompt-text {
+      padding: 24px;
+      font-family: 'Pretendard Variable', Pretendard, 'Malgun Gothic', monospace;
+      font-size: 14.5px; line-height: 1.8; color: var(--text-primary);
+      white-space: pre-wrap; word-break: break-word; overflow-x: auto;
+    }
+    mark.blank {
+      background-color: var(--blank-bg); color: var(--blank-text);
+      border: 1px solid var(--blank-border); font-weight: 800; padding: 2px 6px; border-radius: 5px;
+      cursor: text; transition: background-color 0.15s, border-color 0.15s;
+    }
+    mark.blank.edited {
+      background-color: #dcfce7; border-color: #86efac; color: #14532d;
+    }
+    mark.blank:focus, mark.blank.edited:focus {
+      outline: 2px solid var(--accent); background-color: #ffffff; color: var(--text-primary);
+    }
+
+    .example-toggle {
+      margin-top: 16px; border: 1px solid var(--border-color);
+      border-radius: 10px; background-color: var(--bg-subtle); overflow: hidden;
+    }
+    .example-toggle summary {
+      padding: 14px 18px; font-size: 14.5px; font-weight: 800; color: var(--text-primary);
+      cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; user-select: none;
+    }
+    .example-toggle summary::-webkit-details-marker { display: none; }
+    .example-toggle summary::after { content: '펼쳐서 보기 ▾'; font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .example-toggle[open] summary::after { content: '접기 ▴'; }
+    .example-toggle[open] summary { border-bottom: 1px solid var(--border-color); background-color: #eef2f7; }
+
+    .example-content { padding: 20px 22px; background-color: #ffffff; }
+    .example-persona {
+      display: inline-block; background-color: var(--success-bg); color: var(--success);
+      font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 6px; margin-bottom: 12px;
+    }
+    .example-pre {
+      background-color: #f8fafc; border: 1px solid var(--border-color); border-radius: 8px;
+      padding: 16px 18px; font-family: inherit; font-size: 14px; line-height: 1.75;
+      color: var(--text-secondary); white-space: pre-wrap; word-break: break-word;
+    }
+
+    .page-footer-nav {
+      margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border-color);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .nav-card {
+      display: inline-flex; flex-direction: column;
+      background-color: var(--bg-surface); border: 1px solid var(--border-color);
+      border-radius: 12px; padding: 18px 24px; text-decoration: none;
+      color: var(--text-primary); box-shadow: var(--shadow-sm); transition: border-color 0.15s;
+    }
+    .nav-card.right { align-items: flex-end; margin-left: auto; }
+    .nav-card:hover { border-color: var(--accent); }
+    .nav-card small { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .nav-card strong { font-size: 16px; color: var(--accent); }
+
+    @media (max-width: 1024px) {
+      .top-nav { display: none; }
+      .mobile-menu-btn { display: inline-block; }
+      .sidebar { transform: translateX(-100%); transition: transform 0.2s ease; box-shadow: var(--shadow-md); }
+      .sidebar.open { transform: translateX(0); }
+      .main-content { margin-left: 0; padding: 28px 20px 80px; }
+      .prompt-card, .domain-hero { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="top-header">
+    <a href="index.html" class="brand">
+      <span class="brand-badge">PROMPT ARCH</span>
+      <span class="brand-title">실전 프로덕트 빌더 프롬프트 치트시트</span>
+    </a>
+    <nav class="top-nav" aria-label="상단 메뉴">
+      <a href="index.html">전체 가이드</a>
+      <a href="01_planning.html">1. 기획</a>
+      <a href="02_pdm.html">2. PdM</a>
+      <a href="03_marketing.html">3. 마케팅</a>
+      <a href="04_development.html">4. 개발</a>
+      <a href="05_testing.html">5. 테스트</a>
+      <a href="06_quality_security.html" class="active">6. 품질·보안</a>
+    </nav>
+    <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()">메뉴 ☰</button>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="좌측 메뉴">
+      <div class="sidebar-section-label">6단계 프로덕트 파이프라인</div>
+      <ul class="sidebar-nav">
+        <li><a href="index.html"><span class="step-num">홈</span>전체 흐름 및 상황별 가이드</a></li>
+        <li><a href="01_planning.html"><span class="step-num">01</span>기획 (아이디어·MVP·플로우)</a></li>
+        <li><a href="02_pdm.html"><span class="step-num">02</span>PdM (우선순위·PRD·정책)</a></li>
+        <li><a href="03_marketing.html"><span class="step-num">03</span>마케팅 (페르소나·카피·홍보)</a></li>
+        <li><a href="04_development.html"><span class="step-num">04</span>개발 (스택·구현·안전 수정)</a></li>
+        <li><a href="05_testing.html"><span class="step-num">05</span>테스트 (QA·경계값·출시 점검)</a></li>
+        <li><a href="06_quality_security.html" class="active"><span class="step-num">06</span>품질 및 보안 취약점 진단</a></li>
+      </ul>
+
+      <div class="sidebar-section-label">이 페이지의 프롬프트</div>
+      <ul class="toc-list">
+        <li><a href="#domain-intro">분야 도입 안내</a></li>
+        <li><a href="#prompt-01">06-1. 비밀키 유출·권한 허점 보안 정밀 진단</a></li>
+        <li><a href="#prompt-02">06-2. 동작 변화 없는 스파게티 코드 정리</a></li>
+        <li><a href="#prompt-03">06-3. 통신 끊김·오류 대비 멈춤 방지 점검</a></li>
+        <li><a href="#prompt-04">06-4. 느려짐·요금 폭주 막는 속도 병목 해결</a></li>
+      </ul>
+    </aside>
+
+    <main class="main-content">
+      <!-- 분야 도입부 -->
+      <section class="domain-hero" id="domain-intro">
+        <span class="eyebrow">STAGE 06 · CODE QUALITY &amp; SECURITY AUDIT</span>
+        <h1>[6. 소스코드 품질 및 취약점 확인] 요금 폭탄·해킹·수정 불능을 막는 코드 건강검진</h1>
+
+        <div class="dual-explain" style="margin-bottom:0;">
+          <div class="summary-box">
+            <span class="summary-label">[핵심 요약]</span>
+            <p>겉으로는 잘 돌아가는 코드 속에 숨어 있는 유료 API 비밀키 노출, 남의 글 삭제 허점, 1,000줄짜리 뒤엉킨 파일, 인터넷 끊김 시 먹통 현상, 속도 저하를 기존 기능 파손 없이 안전하게 잡아내는 최종 단계입니다.</p>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">[상세 설명]</span>
+            <p>AI 코딩 도구가 빠르게 만들어 준 코드는 당장 눈앞의 화면을 띄우는 데는 뛰어나지만, 보안이나 유지보수 측면에서는 위험한 구멍을 남겨두는 경우가 많습니다. 실제로 화면 코드 안에 유료 AI 비밀키가 그대로 노출된 줄 모르고 배포했다가 하룻밤 새 큰 요금이 청구되거나, 화면에서 삭제 버튼만 숨겨두어 남의 데이터를 누구나 지울 수 있게 뚫리거나, 파일 하나가 너무 길어져 다음 기능부터는 AI조차 수정을 못 하고 자꾸 고장을 내는 일이 자주 벌어집니다. 따라서 출시 전후 반드시 아래 4개의 건강검진 프롬프트로 보안 구멍을 막고, 화면과 동작은 100% 똑같이 유지한 채 뒤엉킨 코드를 깔끔히 정돈하며, 통신 장애 대응과 속도 병목까지 다잡아 두어야 오래도록 안심하고 서비스를 키울 수 있습니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 프롬프트 06-1 -->
+      <article class="prompt-card" id="prompt-01">
+        <div class="prompt-card-header">
+          <span class="prompt-num-tag">PROMPT 06-1</span>
+          <h2>유료 API 비밀키 노출·권한 우회·악성 입력 등 보안 취약점 정밀 진단 및 패치</h2>
+        </div>
+
+        <div class="dual-explain">
+          <div class="summary-box">
+            <span class="summary-label">[핵심 요약]</span>
+            <p>내 코드 안에 외부로 유출되면 큰일 나는 비밀 열쇠(API 키)가 드러나 있지 않은지, 권한 없는 사람이 남의 데이터를 보거나 지울 수 없는지 공격자 시선으로 점검하고 즉시 막아주는 프롬프트입니다.</p>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">[상세 설명]</span>
+            <p>초보 빌더가 가장 쉽게 겪는 보안 사고는 브라우저 화면 코드에 유료 서비스 비밀키를 적어두어 외부 수집 봇에게 털리거나, 화면에서만 '내 글에만 삭제 버튼 보이기'로 처리하고 실제 저장소(DB) 잠금 규칙을 비워두어 아무나 남의 데이터를 조작할 수 있게 두는 것입니다. 보안 전문 용어를 몰라도 전혀 걱정할 필요 없이, 누가 무엇까지만 볼 수 있어야 하는지 우리 서비스의 상식적인 규칙과 점검할 코드만 넣어주면 됩니다. AI가 위험도를 알기 쉽게 분류해 주고 기존 기능은 그대로 살린 보안 패치 코드까지 한 번에 만들어 줍니다.</p>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-toolbar">
+            <span class="prompt-meta"><span class="blank-guide-dot"></span>노란색 [빈칸]을 클릭해 내 상황에 맞게 바로 수정한 뒤 복사하세요</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">원클릭 프롬프트 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-text">당신은 실제 해킹과 요금 폭탄 사고를 사전에 차단하는 보안 감사 전문 엔지니어입니다. 아래 서비스 규칙과 코드를 공격자 시각에서 정밀 진단하여 실제 악용 가능한 보안 허점을 모두 찾아내고, 기존 정상 기능을 깨뜨리지 않는 안전한 보안 패치 코드를 작성해 주세요.
+
+### 배경 및 현재 상황
+- 우리 서비스에서 꼭 지켜져야 할 보안·권한 상식: <mark class="blank">[예: 작성자 본인만 글을 수정·삭제해야 함, 신청자만 비공개 링크를 봐야 함, 유료 AI API 키가 절대 노출되면 안 됨 등 입력]</mark>
+- 점검할 코드 또는 프로젝트 지정: <mark class="blank">[점검할 파일 코드 붙여넣기 (AI 에디터 사용 시 '현재 열린 프로젝트 전체 파일 및 환경변수 사용 구조 점검' 입력, 실제 비밀키 값은 절대 직접 적지 말 것)]</mark>
+
+### 수행 과제
+코드와 데이터 흐름을 전수 분석해 아래 5대 실무 보안 급소를 빠짐없이 점검하고 위험 등급(치명적 / 높음 / 주의)을 매기세요.
+1. **비밀키(API Key·관리자 키) 브라우저 노출 여부**: 사용자 브라우저로 전달되는 파일이나 공개 환경변수(`NEXT_PUBLIC_`, `VITE_` 등)에 유료 API 키나 마스터 권한 키가 들어 있는지 확인하세요.
+2. **권한 우회 및 타인 데이터 접근·변조 위험**: 화면에서 버튼만 숨겨두고 실제 서버나 데이터베이스 접근 규칙(소유권 확인·행 단위 접근 잠금 등)이 비어 있어 남의 데이터를 열람·수정·삭제할 수 있는지 점검하세요.
+3. **악성 입력값 삽입 위험**: 사용자가 입력한 글이나 링크를 통해 악성 스크립트가 실행되거나 데이터베이스 요청이 조작될 위험이 있는지 확인하세요.
+4. **무제한 반복 호출(요금 폭탄·도배) 무방비 여부**: 외부 유료 API나 저장 요청을 봇이 초당 수백 번씩 호출할 때 막아줄 제한 장치가 있는지 점검하세요.
+5. 발견된 모든 허점에 대해 왜 위험한지 비전공자도 단번에 이해할 수 있게 설명하고, 정상 기능은 그대로 유지하면서 구멍을 완벽히 막는 전체 수정 코드(필요시 DB 권한 설정문 포함)를 작성하세요.
+
+### 출력 형식
+어려운 보안 약어에는 반드시 쉬운 일상어 풀이를 괄호로 덧붙이고, 한눈에 파악되는 표와 완성 코드로 정리하세요.
+- **1. 보안 취약점 정밀 진단표**: 위험 등급 | 발견된 보안 구멍(쉬운 설명) | 코드 내 위치 | 방치 시 터지는 실제 피해
+- **2. 취약점별 공격 시나리오 및 방어 원리**: 어떻게 뚫리는지와 어떻게 막았는지 비전공자 눈높이 해설
+- **3. 보안 패치가 적용된 파일별 전체 소스코드**: 생략 없이 즉시 덮어써서 적용 가능한 전체 코드 및 추가 설정 안내
+
+### 절대 금지 제약 조건
+- 내 코드와 무관한 추상적인 보안 교과서 이론만 길게 나열하지 말고, 현재 구조에서 실제로 뚫리는 구체적 위험과 즉시 적용 가능한 해결 코드에 집중하세요.
+- 보안 패치 외에 요청하지 않은 화면 디자인이나 정상 작동 비즈니스 로직을 임의로 변경하지 마세요.
+- `// 기존 코드 동일` 같은 코드 생략이나 지정된 출력 항목 외의 서론·마무리 인사말을 덧붙이지 말고, 핵심 보안 조치는 하나도 빠짐없이 충실하게 작성하세요.</pre>
+        </div>
+
+        <details class="example-toggle">
+          <summary>💡 빈칸 작성 실전 예시 (외부 AI 호출 및 온라인 저장소를 쓴 웹앱 보안 점검)</summary>
+          <div class="example-content">
+            <span class="example-persona">작성자 사례: OpenAI와 Supabase를 연결해 만든 웹앱을 공개하기 전 보안 구멍을 확인하는 빌더</span>
+            <pre class="example-pre">- 우리 서비스에서 꼭 지켜져야 할 보안·권한 상식: [내가 연결해 둔 OpenAI 유료 API 키가 외부에 절대 노출되어 요금 폭탄을 맞지 않아야 하고, 모임을 개설할 때 설정한 비밀번호를 아는 방장만 모임을 삭제할 수 있어야 하며, 참여자 전용 오픈채팅 주소가 신청 전에는 노출되지 않아야 함]
+- 점검할 코드 또는 프로젝트 지정: [현재 열린 프로젝트 전체 파일 및 환경변수 사용 구조 점검]</pre>
+          </div>
+        </details>
+      </article>
+
+      <!-- 프롬프트 06-2 -->
+      <article class="prompt-card" id="prompt-02">
+        <div class="prompt-card-header">
+          <span class="prompt-num-tag">PROMPT 06-2</span>
+          <h2>화면과 동작은 100% 똑같이 유지한 채 길고 뒤엉킨 스파게티 코드 깔끔히 정리하기</h2>
+        </div>
+
+        <div class="dual-explain">
+          <div class="summary-box">
+            <span class="summary-label">[핵심 요약]</span>
+            <p>기능을 계속 붙이다 보니 파일 하나가 수백~수천 줄로 길어져 손대기 무서워졌을 때, 사용자 눈에 보이는 화면과 기존 동작은 단 하나도 바꾸지 않고 내부 정리정돈만 안전하게 수행하는 리팩토링 프롬프트입니다.</p>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">[상세 설명]</span>
+            <p>한 파일 안에 화면 그리기, 계산 공식, 데이터 저장 코드가 이삿짐처럼 한데 뒤엉켜 길어지면 작은 글자 하나만 바꾸려 해도 AI가 앞뒤를 헷갈려 고장을 내기 시작합니다. 그렇다고 아무 제약 없이 "코드 좀 깔끔하게 정리해 줘"라고 시키면 AI가 정리하는 김에 멀쩡하던 버튼 모양이나 저장 데이터 이름까지 제멋대로 바꿔버려 기존 기능이 깨지는 사고를 칩니다. 따라서 코드 정리를 맡길 때는 '겉으로 보이는 화면과 기존 기능 동작, 저장 데이터 이름은 100% 똑같이 유지한다'는 철칙을 걸고 역할별로 방을 나누듯 정돈하라고 지시해야 다음 버전 기능 추가가 다시 가벼워집니다.</p>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-toolbar">
+            <span class="prompt-meta"><span class="blank-guide-dot"></span>노란색 [빈칸]을 클릭해 내 상황에 맞게 바로 수정한 뒤 복사하세요</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">원클릭 프롬프트 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-text">당신은 복잡하게 엉킨 코드를 기능 손실 0%로 안전하게 정돈하는 코드 구조 개선(리팩토링) 전문 수석 엔지니어입니다. 사용자에게 보이는 화면과 기존 동작은 단 하나도 바꾸지 않고, 아래 비대해진 코드를 읽기 쉽고 향후 기능을 추가하기 좋은 깔끔한 구조로 정리해 주세요.
+
+### 배경 및 현재 상황
+- 현재 코드에서 느껴지는 불편함 및 원하는 정리 범위: <mark class="blank">[예: 파일 하나가 너무 길어 수정할 때마다 고장 남, 역할별로 파일을 깔끔하게 나누고 싶음 / 또는 한 파일 안에서만 정돈 희망 등 입력]</mark>
+- 정리할 대상 코드(또는 파일 지정): <mark class="blank">[정리할 파일 전체 코드 붙여넣기 (AI 에디터 사용 시 너무 길어진 대상 파일 이름 입력)]</mark>
+
+### 수행 과제
+1. 코드를 고치기 전에 현재 파일 안에 뒤섞여 있는 역할들(화면 표시, 계산·규칙 처리, 데이터 저장·통신, 공통 설정 등)을 진단하고, 어떤 구조로 나누면 가장 직관적이고 관리하기 쉬운지 비전공자도 한눈에 이해할 수 있게 설계도를 먼저 제시하세요.
+2. 반복되는 중복 코드를 깔끔한 공통 부품으로 묶고 각 파일과 함수가 한 가지 명확한 역할만 맡도록 분리하되, 파일들을 너무 과하게 수십 개로 잘게 쪼개어 오히려 찾기 힘들게 만들지는 마세요.
+3. 파일을 여러 개로 나눈 경우 파일끼리 주고받는 연결(`import / export`)이 단 한 곳도 끊어지지 않게 맞물리는 모든 파일의 전체 코드를 작성하세요.
+4. 정리 전과 후에 모든 기능이 100% 똑같이 돌아가는지 빌더가 즉시 대조해 볼 핵심 확인 체크리스트를 함께 제시하세요.
+
+### 출력 형식
+어려운 구조 용어는 쉬운 일상어(또는 괄호 설명)로 풀어쓰고, 아래 순서와 표로 명확히 출력하세요.
+- **1. 뒤엉킨 원인 진단 및 정리 후 파일 역할표**: 분리·정돈된 파일 경로 | 이제 이 파일이 전담하는 역할(쉬운 설명)
+- **2. 정리 완료된 파일별 전체 소스코드**: 각 파일 경로를 명시한 첫 줄부터 끝 줄까지 생략 없는 100% 전체 코드
+- **3. 정리 전후 100% 동일 작동 검증 체크리스트**: 덮어쓴 직후 이상 유무를 확인할 핵심 동작 점검 항목
+
+### 절대 금지 제약 조건
+- **외부 동작 변경 절대 금지**: 화면 디자인·색상·여백, 버튼 문구, 입력 검증 규칙, 기존 저장소(DB·브라우저 저장소) 키와 데이터 항목 이름을 단 하나도 바꾸지 마세요.
+- `// 기존 코드 동일`, `// ...생략...` 표현을 절대 쓰지 말고 분리·수정된 모든 파일의 완전한 전체 코드를 출력하세요.
+- 지정된 출력 항목 외의 서론·클린 코드 교과서 강의·마무리 인사말을 덧붙이지 말고, 파일 간 연결 무결성과 검증 가이드는 빠짐없이 구체적으로 작성하세요.</pre>
+        </div>
+
+        <details class="example-toggle">
+          <summary>💡 빈칸 작성 실전 예시 (800줄 넘게 길어진 메인 파일 안전 분리)</summary>
+          <div class="example-content">
+            <span class="example-persona">작성자 사례: 모든 기능을 한 파일에 계속 추가하다가 800줄이 넘어 정리가 시급한 빌더</span>
+            <pre class="example-pre">- 현재 코드에서 느껴지는 불편함 및 원하는 정리 범위: [메인 파일 하나에 화면 디자인, 저장 로직, 안내 문구 조합 코드가 전부 섞여 800줄이 넘어가다 보니 작은 수정만 시켜도 자꾸 에러가 남. 화면과 기능은 지금 그대로 유지하면서 역할별로 찾기 쉽게 파일들을 나누고 싶음]
+- 정리할 대상 코드(또는 파일 지정): [현재 열린 프로젝트의 src/App.tsx 파일]</pre>
+          </div>
+        </details>
+      </article>
+
+      <!-- 프롬프트 06-3 -->
+      <article class="prompt-card" id="prompt-03">
+        <div class="prompt-card-header">
+          <span class="prompt-num-tag">PROMPT 06-3</span>
+          <h2>인터넷 끊김·서버 지연·깨진 데이터에도 멈추지 않고 입력값을 지켜주는 에러 방어 점검</h2>
+        </div>
+
+        <div class="dual-explain">
+          <div class="summary-box">
+            <span class="summary-label">[핵심 요약]</span>
+            <p>지하철에서 인터넷이 잠깐 끊기거나 외부 AI 서버 응답이 늦어질 때 로딩 표시만 영원히 돌며 정성껏 쓴 입력 글까지 다 날아가는 최악의 멈춤 현상을 찾아 튼튼한 방어막을 입혀주는 프롬프트입니다.</p>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">[상세 설명]</span>
+            <p>AI가 처음 짜준 코드는 대개 인터넷이 언제나 완벽하고 외부 서버가 0.1초 만에 성공 응답을 준다는 이상적인 상황만 가정하고 있습니다. 그래서 실제 사용자가 통신이 불안정한 곳에서 저장 버튼을 누르거나 시크릿 모드로 접속하면, 화면이 그대로 얼어붙거나 힘들게 작성한 내용이 흔적도 없이 증발해 큰 원망을 사게 됩니다. 외부 통신이나 데이터 저장·불러오기가 들어간 코드에 이 프롬프트를 적용하면 시간 초과 끊어주기, 로딩 잠금 확실히 풀어주기, 실패해도 작성 중이던 글 그대로 보존하기, 친절한 한국어 다시 시도 안내까지 한 번에 보강할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-toolbar">
+            <span class="prompt-meta"><span class="blank-guide-dot"></span>노란색 [빈칸]을 클릭해 내 상황에 맞게 바로 수정한 뒤 복사하세요</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">원클릭 프롬프트 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-text">당신은 통신 장애나 돌발 오류 상황에서도 서비스가 절대 멈추거나 사용자의 입력 데이터를 날리지 않도록 보호하는 장애 방어 전문 엔지니어입니다. 아래 코드에서 예외·오류 처리가 빠진 위험 구간을 전수 진단하고 안전한 복구 흐름을 적용해 주세요.
+
+### 배경 및 현재 상황
+- 이 코드가 다루는 저장·통신 작업 및 보호하고 싶은 것: <mark class="blank">[예: 온라인 저장이나 AI 호출이 실패해도 사용자가 적던 글이 절대 날아가면 안 되고 다시 시도할 수 있어야 함 등 입력]</mark>
+- 점검할 대상 코드(또는 파일 지정): <mark class="blank">[점검할 파일 코드 붙여넣기 (AI 에디터 사용 시 데이터 저장·통신을 담당하는 파일 또는 '현재 열린 프로젝트 참고' 입력)]</mark>
+
+### 수행 과제
+제공된 코드에서 아래 4가지 현실 장애가 일어났을 때 현재 어떤 먹통 현상이 터지는지 샅샅이 찾아내어 보강하세요.
+1. **무한 로딩 및 응답 대기 고착**: 인터넷이 끊기거나 외부 서버가 응답하지 않을 때 일정 시간 뒤 요청을 끊어주는 장치(타임아웃)와, 실패 시에도 로딩 잠금 상태를 반드시 해제하는 처리가 되어 있는지 확인하세요.
+2. **서버 오류 무시 및 빈 에러 삼킴**: 외부 요청이 실패(4xx/5xx 오류 등)했는데도 성공한 것처럼 넘어간다거나, 오류를 잡고도 화면에는 아무 안내도 띄우지 않는 구간을 찾아내세요.
+3. **깨진 저장 데이터·시크릿 모드 충돌**: 브라우저 저장소에 손상된 데이터가 들어있거나 사생활 보호 모드에서 저장소 접근이 막혔을 때 화면 전체가 하얗게 죽지 않고 안전한 기본값으로 켜지는지 점검하세요.
+4. **실패 시 사용자 입력값 보존 및 재시도**: 저장이나 전송에 실패했을 때 사용자가 열심히 입력한 내용을 절대 초기화하지 않고 그대로 유지한 채, 이해하기 쉬운 한국어 안내 문구와 '다시 시도' 수단을 제공하도록 코드를 보강하세요.
+
+### 출력 형식
+어려운 기술 용어는 쉬운 일상어(또는 괄호 설명)로 풀어쓰고, 진단표와 완성 코드로 정리하세요.
+- **1. 오류 방어 누락 구간 정밀 진단표**: 위험 위치 | 어떤 돌발 상황에서 터지는지 | 현재 코드의 먹통·유실 증상 | 적용한 보호 장치
+- **2. 방어 로직이 적용된 파일별 전체 소스코드**: 생략 없이 즉시 덮어써서 실행 가능한 100% 전체 코드
+- **3. 내 컴퓨터에서 일부러 인터넷 끊고 방어력 시험해 보는 법**: 브라우저 기능으로 1분 만에 장애 상황을 재현해 확인하는 쉬운 방법
+
+### 절대 금지 제약 조건
+- 오류가 났을 때 개발자 콘솔에만 글씨를 찍고 정작 사용자 화면에는 아무 안내도 안 보여주는 반쪽 처리를 하지 마세요.
+- 기존 정상 작동 성공 흐름의 규칙, 화면 디자인, 데이터 항목 이름을 임의로 바꾸지 마세요.
+- `// 기존 코드 동일` 같은 코드 생략이나 지정된 출력 항목 외의 서론·교과서적 이론 설명을 덧붙이지 말고, 모든 오류 방어 처리를 구체적이고 빠짐없이 구현하세요.</pre>
+        </div>
+
+        <details class="example-toggle">
+          <summary>💡 빈칸 작성 실전 예시 (AI 문구 다듬기 지연 시 무한 로딩 및 작성 글 증발 방지)</summary>
+          <div class="example-content">
+            <span class="example-persona">작성자 사례: 간헐적으로 로딩이 안 끝나고 적던 메모가 사라지는 현상을 원천 차단하려는 빌더</span>
+            <pre class="example-pre">- 이 코드가 다루는 저장·통신 작업 및 보호하고 싶은 것: [사용자가 적은 수정 요청 메모를 바탕으로 정중한 안내 문구를 생성하고 브라우저에 저장하는 기능. 통신이 늦어져도 무한 로딩에 걸리지 않게 끊어주고, 실패하더라도 사용자가 적었던 메모는 그대로 남아 기본 안내 문구라도 복사할 수 있어야 함]
+- 점검할 대상 코드(또는 파일 지정): [현재 열린 프로젝트 참고]</pre>
+          </div>
+        </details>
+      </article>
+
+      <!-- 프롬프트 06-4 -->
+      <article class="prompt-card" id="prompt-04">
+        <div class="prompt-card-header">
+          <span class="prompt-num-tag">PROMPT 06-4</span>
+          <h2>데이터가 쌓여도 느려지지 않고 호출 요금이 폭주하지 않게 속도 병목 잡기</h2>
+        </div>
+
+        <div class="dual-explain">
+          <div class="summary-box">
+            <span class="summary-label">[핵심 요약]</span>
+            <p>테스트 데이터 3개일 때는 빨랐지만 실제 데이터가 수백 개 쌓이거나 게임을 오래 켜두었을 때 타이핑이 버벅이고 서버 호출이 수백 번씩 폭주하는 숨은 속도 저하 원인을 찾아 해결하는 프롬프트입니다.</p>
+          </div>
+          <div class="detail-box">
+            <span class="detail-label">[상세 설명]</span>
+            <p>처음 만들 때 항목 두세 개만 넣고 눌러보면 아무리 비효율적인 코드라도 순식간에 움직이기 때문에 속도 문제를 전혀 눈치채지 못합니다. 하지만 실제 사용자가 데이터를 100개만 쌓아도 검색창에 글자 한 자를 칠 때마다 화면 전체를 매번 처음부터 다시 그리느라 스마트폰이 버벅이거나, 코드 실수로 1초에 수십 번씩 온라인 저장소를 불러와 무료 사용량을 하루 만에 다 써버리는 사고가 자주 일어납니다. 출시 직전이나 화면이 묵직하게 느껴질 때 이 프롬프트로 체감 속도와 비용에 큰 영향을 주는 진짜 병목 지점만 정확히 집어내어 가볍고 쾌적하게 최적화하세요.</p>
+          </div>
+        </div>
+
+        <div class="prompt-box">
+          <div class="prompt-toolbar">
+            <span class="prompt-meta"><span class="blank-guide-dot"></span>노란색 [빈칸]을 클릭해 내 상황에 맞게 바로 수정한 뒤 복사하세요</span>
+            <button type="button" class="copy-btn" onclick="copyPrompt(this)">
+              <span class="copy-icon">📋</span>
+              <span class="copy-label">원클릭 프롬프트 복사</span>
+            </button>
+          </div>
+          <pre class="prompt-text">당신은 서비스와 게임의 버벅임·배터리 발열·불필요한 서버 호출 폭주를 잡아내는 성능 최적화 전문 엔지니어입니다. 코드를 읽기 어렵게 만드는 과잉 기교는 배제하고, 실제 사용자 체감 속도와 운영 비용에 직결되는 핵심 병목만 정확히 진단해 개선해 주세요.
+
+### 배경 및 현재 상황
+- 예상되는 데이터 양 또는 지금 느껴지는 답답한 증상: <mark class="blank">[예: 카드가 수백 개 쌓여도 모바일에서 매끄러워야 함 / 글자 입력이나 게임 조작 시 살짝 끊김 / 온라인 DB 호출이 너무 자주 일어남 등 입력]</mark>
+- 점검할 대상 코드(또는 파일 지정): <mark class="blank">[점검할 코드 붙여넣기 (AI 에디터 사용 시 목록·검색·게임 화면 파일 이름 또는 '현재 열린 프로젝트 참고' 입력)]</mark>
+
+### 수행 과제
+제공된 코드를 정밀 분석하여 아래 4가지 실질적 속도·비용 병목이 있는지 진단하고 체감 개선 효과가 큰 순서대로 해결하세요.
+1. **중복·무한 서버 및 저장소 호출**: 화면이 갱신될 때마다 똑같은 데이터를 반복해서 요청하거나, 항목 개수만큼 수십 번씩 쪼개서 호출하여 속도를 늦추고 무료 사용량을 갉아먹는 구간을 찾아내세요.
+2. **타이핑·스크롤·연속 조작 시 과부하**: 글자 한 자를 치거나 화면을 움직일 때마다 무거운 검색·정렬·저장 작업이 매번 즉시 실행되어 입력이 밀리는 현상을 점검하세요.
+3. **불필요한 전체 화면 다시 그리기**: 작은 숫자 하나만 바뀌었는데도 관련 없는 수백 개의 목록이나 게임 화면 요소 전체가 매번 새로 계산·렌더링되는 병목을 찾으세요.
+4. **정리되지 않고 쌓이는 타이머·이벤트(메모리 누수)**: 화면을 이동하거나 게임을 재시작할 때 이전 타이머나 감지 장치가 꺼지지 않고 계속 겹쳐 돌아가며 점점 느려지는 현상을 점검하세요.
+
+### 출력 형식
+어려운 성능 전문 용어는 쉬운 일상어와 비유(또는 괄호 설명)로 풀어쓰고, 아래 표와 완성 코드로 정리하세요.
+- **1. 속도·비용 병목 진단 리포트 표**: 체감 중요도 | 발견 위치 | 왜 느려지거나 호출이 새는지(쉬운 원리) | 적용한 개선 방법과 기대 효과
+- **2. 최적화 완료된 파일별 전체 소스코드**: 기존 기능이 100% 똑같이 작동하는 생략 없는 전체 코드
+- **3. 빨라진 결과 직접 확인하는 법**: 데이터 여러 개를 넣거나 브라우저 네트워크 창에서 호출 횟수가 줄어든 것을 눈으로 확인하는 쉬운 방법
+
+### 절대 금지 제약 조건
+- 체감 차이가 전혀 없는 사소한 부분까지 복잡한 최적화 코드로 도배해 코드를 읽기 어렵게 만들지 마세요.
+- 기존 기능 동작, 화면 디자인, 저장 데이터 이름을 임의로 변경하지 마세요.
+- `// 기존 코드 동일` 같은 코드 생략이나 지정된 출력 항목 외의 서론·교과서적 이론 설명을 덧붙이지 말고, 실질적 병목 분석과 최적화 전체 코드를 빠짐없이 작성하세요.</pre>
+        </div>
+
+        <details class="example-toggle">
+          <summary>💡 빈칸 작성 실전 예시 (데이터가 많이 쌓였을 때 검색 버벅임 및 저장 과부하 예방)</summary>
+          <div class="example-content">
+            <span class="example-persona">작성자 사례: 외주 내역이 수백 건 쌓였을 때도 스마트폰에서 쾌적하게 돌아가도록 점검하는 빌더</span>
+            <pre class="example-pre">- 예상되는 데이터 양 또는 지금 느껴지는 답답한 증상: [외주 프로젝트 카드가 200~300개 이상 쌓였을 때 상단 검색창에 고객 이름을 입력하면 글자가 한 박자 늦게 쳐지는 느낌이 들고 스마트폰에서도 끊김 없이 부드럽게 작동했으면 함]
+- 점검할 대상 코드(또는 파일 지정): [현재 열린 프로젝트 참고]</pre>
+          </div>
+        </details>
+      </article>
+
+      <div class="page-footer-nav">
+        <a href="05_testing.html" class="nav-card">
+          <small>이전 단계</small>
+          <strong>← 05. 테스트 (QA·출시 점검) 프롬프트</strong>
+        </a>
+        <a href="index.html" class="nav-card right">
+          <small>처음 허브로 돌아가기</small>
+          <strong>전체 흐름 및 상황별 가이드 홈 →</strong>
+        </a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function copyPrompt(btn) {
+      var box = btn.closest('.prompt-box');
+      var pre = box.querySelector('.prompt-text');
+      var text = pre.textContent.replace(/\u00a0/g, ' ').replace(/[ \t]+\n/g, '\n').replace(/^\n+|\n+$/g, '');
+
+      function showSuccess() {
+        var label = btn.querySelector('.copy-label');
+        var icon = btn.querySelector('.copy-icon');
+        btn.classList.add('copied');
+        icon.textContent = '✓';
+        label.textContent = '복사 완료!';
+        clearTimeout(btn._timer);
+        btn._timer = setTimeout(function () {
+          btn.classList.remove('copied');
+          icon.textContent = '📋';
+          label.textContent = '원클릭 프롬프트 복사';
+        }, 2000);
+      }
+
+      function fallbackCopy(str) {
+        var ta = document.createElement('textarea');
+        ta.value = str;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        try {
+          document.execCommand('copy');
+          showSuccess();
+        } catch (e) {
+          alert('복사에 실패했습니다. 프롬프트 텍스트를 직접 드래그해 복사해 주세요.');
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(showSuccess).catch(function () {
+          fallbackCopy(text);
+        });
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var blanks = document.querySelectorAll('mark.blank');
+      blanks.forEach(function (el) {
+        var defaultText = el.textContent;
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+        el.dataset.defaultText = defaultText;
+
+        function selectAllContents(node) {
+          var range = document.createRange();
+          range.selectNodeContents(node);
+          var sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+        }
+
+        function syncEditedState() {
+          var current = el.textContent.replace(/\u00a0/g, ' ');
+          if (current.trim() !== '' && current !== defaultText) {
+            el.classList.add('edited');
+          } else {
+            el.classList.remove('edited');
+          }
+        }
+
+        el.addEventListener('focus', function () {
+          if (el.textContent.replace(/\u00a0/g, ' ') === defaultText) {
+            el._selectOnMouseUp = true;
+            setTimeout(function () { selectAllContents(el); }, 0);
+          }
+        });
+
+        el.addEventListener('mouseup', function (e) {
+          if (el._selectOnMouseUp) {
+            el._selectOnMouseUp = false;
+            if (el.textContent.replace(/\u00a0/g, ' ') === defaultText) {
+              e.preventDefault();
+              selectAllContents(el);
+            }
+          }
+        });
+
+        el.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            if (e.shiftKey) {
+              var sel = window.getSelection();
+              if (sel && sel.rangeCount > 0) {
+                var range = sel.getRangeAt(0);
+                range.deleteContents();
+                var nl = document.createTextNode('\n');
+                range.insertNode(nl);
+                range.setStartAfter(nl);
+                range.collapse(true);
+                sel.removeAllRanges();
+                sel.addRange(range);
+                syncEditedState();
+              }
+            } else {
+              el.blur();
+            }
+          }
+        });
+
+        el.addEventListener('paste', function (e) {
+          e.preventDefault();
+          var pasted = (e.clipboardData || window.clipboardData).getData('text/plain');
+          var sel = window.getSelection();
+          if (sel && sel.rangeCount > 0) {
+            var range = sel.getRangeAt(0);
+            range.deleteContents();
+            var textNode = document.createTextNode(pasted);
+            range.insertNode(textNode);
+            range.setStartAfter(textNode);
+            range.collapse(true);
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+          syncEditedState();
+        });
+
+        el.addEventListener('input', syncEditedState);
+
+        el.addEventListener('blur', function () {
+          el._selectOnMouseUp = false;
+          if (el.textContent.replace(/\u00a0/g, ' ').trim() === '') {
+            el.textContent = defaultText;
+          }
+          syncEditedState();
+        });
+      });
+    });
+  </script>
+</body>
+</html>
