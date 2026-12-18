@@ -1,759 +1,436 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>오늘만 — 직장인 자동 이월 스터디 플래너</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12월 19일 바이브 코딩 모임 프롬프트</title>
   <style>
     :root {
-      /* 색상 조합 3가지 + 중립 톤 */
-      --bg-page: #F6F7F9;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F0F2F5;
-      --primary: #3182F6;
-      --primary-hover: #1B64DA;
-      --primary-soft: #E8F3FF;
-      --secondary: #10B981;
-      --secondary-soft: #ECFDF5;
-      --warning: #F59E0B;
-      --warning-soft: #FFFBEB;
-      --text-main: #191F28;
-      --text-sub: #4E5968;
-      --text-muted: #8B95A1;
-      --border: #E5E8EB;
-
-      /* 글자 크기 차이 */
-      --fs-hero: 28px;
-      --fs-title: 18px;
-      --fs-body: 15px;
-      --fs-caption: 13px;
-
-      /* 여백과 둥글기 */
-      --pad-card: 20px;
-      --gap-card: 14px;
-      --radius-card: 20px;
-      --radius-btn: 14px;
-      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
     }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
-      background-color: var(--bg-page);
+      background-color: var(--bg);
       color: var(--text-main);
-      line-height: 1.5;
-      padding-bottom: 88px;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .app-shell {
-      max-width: 520px;
+    .container {
+      max-width: 780px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 56px 24px 88px;
     }
 
-    /* 상단 헤더 */
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      padding: 4px 2px;
+    header {
+      margin-bottom: 48px;
     }
 
-    .brand {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dday-badge {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: var(--fs-caption);
+    h1 {
+      font-size: 2rem;
       font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.12s ease;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+      margin-bottom: 24px;
+      color: var(--text-main);
     }
-    .dday-badge:active { transform: scale(0.96); }
 
-    /* 공통 카드 */
-    .card {
-      background: var(--bg-card);
-      border-radius: var(--radius-card);
-      padding: var(--pad-card);
-      margin-bottom: var(--gap-card);
+    .steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px 24px;
+      background-color: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
+      border-radius: 14px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .step-badge {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .step-item code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background-color: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
     }
 
     .card-header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
     }
 
     .card-title {
-      font-size: var(--fs-title);
+      font-size: 1.12rem;
       font-weight: 700;
-      margin: 0;
-    }
-
-    .hero-number {
-      font-size: var(--fs-hero);
-      font-weight: 800;
-      letter-spacing: -0.6px;
       color: var(--text-main);
+      letter-spacing: -0.01em;
     }
 
-    .sub-text {
-      font-size: var(--fs-caption);
-      color: var(--text-muted);
-      margin: 4px 0 0;
-    }
-
-    /* 버튼 규칙 */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 48px;
-      padding: 0 16px;
-      border-radius: var(--radius-btn);
-      font-size: var(--fs-body);
-      font-weight: 700;
-      cursor: pointer;
-      border: none;
-      transition: background-color 0.15s ease, transform 0.1s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-      width: 100%;
-    }
-    .btn-primary:hover { background: var(--primary-hover); }
-
-    .btn-soft {
-      background: var(--bg-subtle);
-      color: var(--text-sub);
-    }
-    .btn-soft:hover { background: #E5E8EB; }
-
-    .btn-outline {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--text-sub);
-    }
-    .btn-outline:hover { background: var(--bg-subtle); }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: 0 12px;
-      font-size: var(--fs-caption);
-      border-radius: 10px;
-    }
-
-    /* 슬라이더 & 입력 */
-    .time-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin: 12px 0;
-    }
-    input[type="range"] {
-      flex: 1;
-      accent-color: var(--primary);
-      height: 6px;
-      cursor: pointer;
-    }
-
-    .quick-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    /* 여유도 바 */
-    .margin-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 10px;
-      font-size: var(--fs-caption);
+    .copy-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
       font-weight: 600;
-    }
-    .margin-good { background: var(--secondary-soft); color: #047857; }
-    .margin-warn { background: var(--warning-soft); color: #B45309; }
-
-    /* 할 일 아이템 */
-    .task-item {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding: 14px;
-      border-radius: 16px;
-      background: var(--bg-subtle);
-      margin-bottom: 10px;
-      border: 1px solid transparent;
-      transition: border-color 0.15s ease;
-    }
-    .task-item.done {
-      opacity: 0.6;
-      background: #F9FAFB;
-    }
-    .task-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .task-name {
-      font-size: var(--fs-body);
-      font-weight: 700;
-      margin: 0;
-    }
-    .task-meta {
-      font-size: var(--fs-caption);
-      color: var(--text-sub);
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .tag {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-    }
-    .tag-high {
-      background: var(--primary-soft);
-      border-color: transparent;
-      color: var(--primary);
-    }
-    .memo-box {
-      font-size: 12px;
-      color: var(--text-sub);
-      background: #FFFFFF;
-      padding: 6px 10px;
+      padding: 8px 16px;
       border-radius: 8px;
-      border-left: 3px solid var(--primary);
-    }
-    .task-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    /* 폼 */
-    .form-grid {
-      display: grid;
-      gap: 10px;
-    }
-    .input {
-      width: 100%;
-      min-height: 44px;
-      padding: 0 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: var(--fs-body);
-      background: #FFFFFF;
-      color: var(--text-main);
-    }
-    .input:focus {
-      outline: 2px solid var(--primary-soft);
-      border-color: var(--primary);
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    /* 하단 탭바 */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: center;
-      padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
-      z-index: 50;
-    }
-    .bottom-nav-inner {
-      width: 100%;
-      max-width: 520px;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-    }
-    .nav-btn {
-      background: transparent;
-      border: none;
-      padding: 8px 4px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
-    .nav-btn.active {
-      color: var(--primary);
-      background: var(--primary-soft);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      min-width: 88px;
+      text-align: center;
     }
 
-    /* 모달 */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.4);
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-      z-index: 100;
-      padding: 16px;
+    .copy-btn:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 480px;
-      background: #FFFFFF;
-      border-radius: 24px;
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn.copied {
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .prompt-body {
       padding: 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    }
-    @media (min-width: 600px) {
-      .modal-backdrop { align-items: center; }
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      background-color: var(--bg);
     }
 
-    .screen { display: none; }
-    .screen.active { display: block; }
+    @media (max-width: 600px) {
+      .container {
+        padding: 36px 16px 64px;
+      }
 
-    .stat-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      h1 {
+        font-size: 1.55rem;
+        margin-bottom: 20px;
+      }
+
+      .steps {
+        padding: 18px 16px;
+      }
+
+      .step-item {
+        font-size: 0.93rem;
+        gap: 10px;
+      }
+
+      .card-header {
+        padding: 14px 16px;
+      }
+
+      .card-title {
+        font-size: 1.02rem;
+      }
+
+      .copy-btn {
+        padding: 7px 14px;
+        font-size: 0.86rem;
+        min-width: 80px;
+      }
+
+      .prompt-body {
+        padding: 18px 16px;
+        font-size: 0.91rem;
+      }
     }
-    .stat-box {
-      background: var(--bg-subtle);
-      padding: 16px;
-      border-radius: 16px;
-    }
-    .stat-val {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--text-main);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-      z-index: 200;
-    }
-    .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
-  <div id="toast" class="toast"></div>
-
-  <div class="app-shell">
-    <!-- 맨 위: 제목 / 시험일 여유도 -->
-    <header class="top-bar">
-      <div class="brand">오늘만</div>
-      <button class="dday-badge" onclick="openExamModal()" id="ddayBtn">시험 D-14 · 여유</button>
+  <div class="container">
+    <header>
+      <h1>12월 19일 바이브 코딩 모임 프롬프트</h1>
+      <ol class="steps">
+        <li class="step-item">
+          <span class="step-badge">1단계</span>
+          <span>1번 프롬프트의 <code>[입력]</code> 3줄을 채워 AI에 보내 기능 목록을 정리합니다.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">2단계</span>
+          <span>1번에서 나온 결과를 2번 프롬프트의 <code>[입력]</code>에 붙여넣어 AI에 보냅니다.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">3단계</span>
+          <span>2번에서 나온 HTML 코드를 복사해 저장하고 브라우저로 열어 결과물을 확인합니다.</span>
+        </li>
+      </ol>
     </header>
 
-    <!-- 화면 1: 오늘 (메인 시간표) -->
-    <section id="screen-today" class="screen active">
-      <div class="card">
+    <main>
+      <section class="prompt-card">
         <div class="card-header">
-          <div>
-            <div class="sub-text">오늘 퇴근 후 가용 시간</div>
-            <div class="hero-number" id="availLabel">90분</div>
-          </div>
-          <span class="margin-pill margin-good" id="marginPill">시험 전 완주 가능</span>
+          <h2 class="card-title">프롬프트 0</h2>
+          <button type="button" class="copy-btn" data-target="prompt-0">복사하기</button>
         </div>
+        <pre id="prompt-0" class="prompt-body">당신은 실제 돈을 내고 쓸 만한 서비스를 발굴하는 10년 차 프로덕트 기획자입니다.
+아무런 아이디어가 없는 비전공자 사용자에게, **바로 만들어 볼 수 있는 의미 있는 웹 애플리케이션 아이디어 3가지**를 제안해 주세요.
 
-        <div class="time-slider-row">
-          <span class="sub-text">30분</span>
-          <input type="range" id="availSlider" min="30" max="240" step="15" value="90" oninput="updateAvailTime(this.value)" />
-          <span class="sub-text">4시간</span>
-        </div>
+### [선별 기준]
+1. **흔한 주제 제외:** 단순 투두리스트, 일반 가계부, 평범한 메모장, 날씨 앱처럼 이미 넘쳐나는 흔한 아이디어는 빼세요.
+2. **팔릴 가치 중심:** 실제 사람들이 일상이나 업무에서 시간·돈·스트레스를 아끼기 위해 쓸 만한, 구체적이고 현실적인 불편함 해결에 집중하세요.
+3. **다양한 분야:** 3가지가 서로 겹치지 않게 다른 분야(예: 일·업무, 돈·소비, 생활·습관·취미 등)에서 하나씩 고르세요.
+4. **구현 난이도 제외:** 개발 난이도는 AI가 해결하므로 따지지 말고, 오직 쓸모와 매력만 기준으로 고르세요.
 
-        <div class="quick-actions">
-          <button class="btn btn-soft btn-sm" onclick="activateRestMode()">오늘 너무 힘들다 (줄이기)</button>
-          <button class="btn btn-outline btn-sm" onclick="crammingOptimize()">벼락치기 정렬</button>
-        </div>
-      </div>
+### [출력 순서] (위에서 아래로 깔끔하게 작성)
+각 아이디어는 다음 단계 프롬프트에 그대로 복사해 넣을 수 있도록 아래 3줄 형식으로만 정리하세요.
 
-      <div class="card">
+#### 아이디어 1. [짧은 서비스 이름]
+- 만들고 싶은 서비스/게임: [한 줄 설명]
+- 가장 먼저 쓸 사람: [구체적인 대상]
+- 지금 겪는 가장 큰 불편함: [기존 방식의 답답한 점]
+
+#### 아이디어 2. [짧은 서비스 이름]
+- 만들고 싶은 서비스/게임: [한 줄 설명]
+- 가장 먼저 쓸 사람: [구체적인 대상]
+- 지금 겪는 가장 큰 불편함: [기존 방식의 답답한 점]
+
+#### 아이디어 3. [짧은 서비스 이름]
+- 만들고 싶은 서비스/게임: [한 줄 설명]
+- 가장 먼저 쓸 사람: [구체적인 대상]
+- 지금 겪는 가장 큰 불편함: [기존 방식의 답답한 점]
+
+### [출력 규칙]
+- 인사말, 서론, 마무리 질문 없이 바로 `아이디어 1`부터 시작하세요.
+- 어려운 전문 용어 대신 누구나 한눈에 이해할 수 있는 쉬운 말만 쓰세요.</pre>
+      </section>
+
+      <section class="prompt-card">
         <div class="card-header">
-          <h2 class="card-title">오늘 끝낼 공부 (<span id="todayCount">0</span>)</h2>
-          <span class="sub-text" id="todayTotalMin">0분 배정</span>
+          <h2 class="card-title">프롬프트 1</h2>
+          <button type="button" class="copy-btn" data-target="prompt-1">복사하기</button>
         </div>
-        <div id="todayList"></div>
-        <button class="btn btn-primary" style="margin-top: 8px;" onclick="rolloverUnfinished()">
-          못 끝낸 항목 내일로 원클릭 이월
-        </button>
-      </div>
-    </section>
+        <pre id="prompt-1" class="prompt-body">당신은 10년 차 수석 프로덕트 기획자입니다.
+비전공자 사용자의 짧은 아이디어를 받아, 실제 시장에서 팔리고 쓰이는 **웹앱(모바일 버전 지원)** 구조로 구체화해 **초보자도 한눈에 이해할 수 있는 쉬운 말**로 정리해 주세요.
 
-    <!-- 화면 2: 대기함 (초과 분량 분리) -->
-    <section id="screen-backlog" class="screen">
-      <div class="card">
+### [입력] (사용자 작성 영역)
+- 만들고 싶은 서비스/게임: [한 줄로 입력]
+- 가장 먼저 쓸 사람: [누가 쓸지 입력]
+- 지금 겪는 가장 큰 불편함: [기존 방식의 답답한 점 입력]
+
+### [내부 분석 기준 - 전문가 모드로 판단할 것]
+1. **적극 수용:** 개인용 웹앱이든 스타트업 웹앱이든, 누가 봐도 절대 안 팔릴 만한 경우가 아니라면 사용자가 낸 아이디어를 모두 살려서 발전시키세요.
+2. **구현 난이도 제외:** 코딩이나 개발 난이도는 AI가 해결하므로 따지지 말고, 오직 **고객이 실제로 쓰고 돈을 낼 가치가 있는지**만 기준으로 판단하세요.
+3. **쉬운 번역:** 전문적인 기획 개념은 결과물에 쓸 때 어려운 용어 대신 **일상어와 구체적인 상황 묘사**로 풀어서 쓰세요.
+
+### [출력 순서] (위에서 아래로 깔끔하게 작성)
+1. **한 줄 핵심 정의**
+   - [대상]이 [불편한 상황]일 때, [우리 웹앱]을 써서 [얻는 확실한 변화]를 한 문장으로 정의하세요.
+
+2. **기존 방식 vs 우리 웹앱 (표)**
+   - 열: `지금 쓰는 방식` | `시간·노력이 새는 지점` | `우리 웹앱으로 바뀌는 점` (핵심 3가지)
+
+3. **첫 접속부터 가치를 느끼는 순서 (1~5단계)**
+   - 사용자가 들어와서 어떤 버튼을 누르고, 어느 순간에 "아, 이래서 쓰는구나!" 느끼는지 순서대로 적으세요.
+
+4. **만들 기능 목록**
+   - **사용자 요청 및 핵심 기능:** 입력한 아이디어와 불편함 해결에 필요한 기능들을 제한 없이 모두 정리하고, 각 기능이 왜 필요한지 한 줄로 붙이세요.
+   - **매력을 더하는 추가 아이디어 (최대 2개):** 더 잘 팔리게 만들 수 있는 아이디어를 이유와 함께 따로 구분해 제안하세요.
+
+5. **출시 전 확인할 현실 위험 2가지**
+   - 이 웹앱이 안 팔리거나 외면받을 수 있는 가장 큰 이유와, 오늘 바로 확인해 볼 수 있는 현실적인 행동 1가지를 짝지어 쓰세요.
+
+### [출력 규칙]
+- 인사말, 서론, 마무리 응원 없이 1번부터 바로 시작하세요.
+- 영어 약어나 난해한 전문 용어 대신 누구나 아는 쉬운 말만 쓰세요.</pre>
+      </section>
+
+      <section class="prompt-card">
         <div class="card-header">
-          <h2 class="card-title">대기함 (<span id="backlogCount">0</span>)</h2>
-          <span class="sub-text">오늘 시간 초과분</span>
+          <h2 class="card-title">프롬프트 2</h2>
+          <button type="button" class="copy-btn" data-target="prompt-2">복사하기</button>
         </div>
-        <p class="sub-text" style="margin-bottom: 14px;">
-          욕심내서 넣은 공부는 여기 보관돼요. 오늘 화면이 실패 목록처럼 보이지 않게 분리해 두었습니다.
-        </p>
-        <div id="backlogList"></div>
-      </div>
-    </section>
+        <pre id="prompt-2" class="prompt-body">당신은 시리즈 B 이상 성장 단계의 글로벌 테크 스타트업에서 프로덕트 디자인 시스템을 총괄한 Principal Product Designer이자 Staff Frontend Engineer입니다.
+단순히 동작만 하는 MVP나 붕어빵 같은 SaaS 템플릿(상단 탭 + 회색 배경 + 흰 카드 + 파란 버튼 공식)을 거부하고, **입력된 비즈니스 맥락과 사용자 멘탈 모델에 따라 정보 구조(IA)와 비주얼 언어를 처음부터 유동적으로 재설계**해 단일 HTML 웹앱으로 구현하세요.
 
-    <!-- 화면 3: 항목 추가 & 시간 학습 -->
-    <section id="screen-add" class="screen">
-      <div class="card">
-        <h2 class="card-title" style="margin-bottom: 12px;">공부 항목 추가</h2>
-        <div class="form-grid">
-          <input id="newTitle" class="input" placeholder="예: 정보처리기사 기출 1회 풀기" />
-          <div class="row-2">
-            <input id="newMinutes" class="input" type="number" min="10" step="5" value="45" placeholder="예상 시간(분)" />
-            <select id="newPriority" class="input">
-              <option value="high">점수 효율 높음 (핵심)</option>
-              <option value="normal" selected>보통</option>
-              <option value="low">여유 있을 때</option>
-            </select>
-          </div>
-          <button class="btn btn-primary" onclick="addTask()">시간표에 자동 배치하기</button>
-        </div>
-        <p class="sub-text" style="margin-top: 10px;">
-          * 완료할 때마다 실제 걸린 시간을 학습해 다음 예상 길이를 자동으로 보정합니다.
-        </p>
-      </div>
-    </section>
+### [입력] (사용자 작성 영역)
+- 서비스 한 줄 정의: [1번 프롬프트의 1번 결과 붙여넣기]
+- 꼭 있어야 할 기능: [1번 프롬프트의 4번 기능 목록 붙여넣기]
+- 주로 쓸 기기: [휴대폰 / 컴퓨터 / 둘 다]
 
-    <!-- 화면 4: 완주 환산 리포트 -->
-    <section id="screen-report" class="screen">
-      <div class="card">
-        <h2 class="card-title">밀림 죄책감 제로 리포트</h2>
-        <p class="sub-text">계획의 100%를 못 채워도, 실제로 쌓인 성과는 사라지지 않아요.</p>
-        <div class="stat-grid">
-          <div class="stat-box">
-            <div class="sub-text">총 누적 공부</div>
-            <div class="stat-val" id="statHours">14.5시간</div>
-          </div>
-          <div class="stat-box">
-            <div class="sub-text">끝낸 항목</div>
-            <div class="stat-val" id="statDoneCount">12개</div>
-          </div>
-        </div>
-        <div class="memo-box" style="margin-top: 14px;" id="reportSummary">
-          지금 속도면 시험 전날까지 핵심 항목을 모두 볼 수 있어요.
-        </div>
-      </div>
-    </section>
-  </div>
+### [설계 아키텍처 & 전문 디자인 원칙]
+1. **Context-Driven Adaptive UX (맥락 기반 유동적 UX):**
+   - 모든 입력에 똑같은 레이아웃(카드 나열, 고정 4탭)을 복제하지 마세요.
+   - 도메인의 성격(생산성, 콘텐츠, 핀테크, 에듀테크, 소셜, 개발 툴 등)을 먼저 분석해 **가장 적합한 내비게이션 패러다임**(예: Command Palette, Split-Pane Workspace, Spatial Canvas, Bottom Sheet Navigation, Contextual Floating Dock, Master-Detail View)과 **컬러·타이포·모션 아이덴티티**를 매번 새롭게 결정하세요.
+2. **Progressive Disclosure & Hick's Law (인지 부하 분산):**
+   - **한 화면에 많은 기능을 한꺼번에 쏟아붓지 마세요.** 힉의 법칙(Hick's Law)과 점진적 공개(Progressive Disclosure)를 적용해 현재 단계에서 가장 중요한 Core Action 1개만 전면에 배치하고, 부가 기능과 고급 설정은 Contextual Drawer, Inline Expansion, Modal, Hover Reveal 등으로 자연스럽게 숨기세요.
+3. **Series B+ Craftsmanship (상용 프로덕트 수준의 완성도):**
+   - 단순한 단색 배경과 평면 박스를 넘어, 다채로우면서도 절제된 시각적 깊이감(Layered Elevation, Subtle Gradients, Glassmorphism/Backdrop Filter, Surface Hierarchy, Hairline Borders)을 설계하세요.
+   - **타이포그래피 & 그리드:** Modular Type Scale, Tight Tracking(Display), `tabular-nums`, 8pt Spatial Grid System을 적용해 리듬감 있는 여백과 확실한 Visual Hierarchy를 만드세요.
+   - **마이크로 인터랙션 & 피드백:** Doherty Threshold(즉각적 반응감)를 고려해 Spring/Cubic-bezier Easing, Active Press Feedback, Skeleton/Empty State, Toast/Inline Status Transition, Smooth Tab/Panel Transitions를 정교하게 구현하세요.
+   - **접근성 & 어포던스:** WCAG AA 이상의 명도 대비(Contrast Ratio), 명확한 Focus Ring(`:focus-visible`), 충분한 Touch Target Size(Fitts's Law, 모바일 최소 44px), 직관적인 Affordance와 Signifier를 반영하세요.
 
-  <!-- 맨 아래: 탭 이동 -->
-  <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button class="nav-btn active" onclick="switchTab('today', this)">오늘</button>
-      <button class="nav-btn" onclick="switchTab('backlog', this)">대기함</button>
-      <button class="nav-btn" onclick="switchTab('add', this)">추가</button>
-      <button class="nav-btn" onclick="switchTab('report', this)">리포트</button>
-    </div>
-  </nav>
+### [출력 순서]
+1. **도메인 분석 및 UX 아키텍처 전략**
+   - 이 서비스가 어떤 멘탈 모델과 유저 플로우를 가져야 하는지, 그리고 왜 일반적인 템플릿 대신 **이 레이아웃 패러다임과 시각적 톤앤매너**를 선택했는지 3줄로 압축 설명하세요.
 
-  <!-- 부분 완료 & 중단 지점 메모 모달 -->
-  <div id="partialModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 class="card-title" style="margin-bottom: 6px;">부분 완료 기록</h3>
-      <p class="sub-text" id="partialTaskTitle" style="margin-bottom: 14px;"></p>
-      <div class="form-grid">
-        <input id="partialDoneMin" class="input" type="number" min="5" step="5" placeholder="방금 한 시간(분)" />
-        <input id="partialMemo" class="input" placeholder="직전 중단 지점 메모 (예: 32쪽 4번 문제까지)" />
-        <div class="row-2">
-          <button class="btn btn-soft" onclick="closeModal('partialModal')">취소</button>
-          <button class="btn btn-primary" onclick="savePartial()">쪼개서 이월</button>
-        </div>
-      </div>
-    </div>
-  </div>
+2. **적용한 디자인 시스템 토큰 요약**
+   - **Color Architecture:** Surface 계층(배경·서피스·오버레이), Primary/Secondary/Semantic Accent, Text 대비 단계를 구체적인 색상 코드와 함께 정의하세요.
+   - **Typography & Spatial Rhythm:** Type Scale, Font Weight 대비, Border Radius 체계, Elevation/Shadow 레이어, Motion Curve를 짧게 명시하세요.
 
-  <!-- 시험일 설정 모달 -->
-  <div id="examModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 class="card-title" style="margin-bottom: 12px;">시험 · 마감일 설정</h3>
-      <div class="form-grid">
-        <input id="examDaysInput" class="input" type="number" min="1" max="365" value="14" placeholder="남은 일수 (D-Day)" />
-        <div class="row-2">
-          <button class="btn btn-soft" onclick="closeModal('examModal')">닫기</button>
-          <button class="btn btn-primary" onclick="saveExamDays()">저장</button>
+3. **단일 HTML 프로덕트 코드 (반응형 · 모바일 지원)**
+   - 위 전략과 디자인 토큰을 CSS Custom Properties(`:root`)로 100% 반영해, 외부 설치 없이 브라우저에서 즉시 실행되는 완성도 높은 단일 HTML 파일(HTML + CSS + JS)을 코드블록으로 생성하세요.
+   - 정적 목업이 아니라, 상태 변화·데이터 연동·동적 전환 같은 핵심 인터랙션이 실제로 매끄럽게 작동하도록 작성하세요.
+   - PC와 모바일 뷰포트 모두 각 기기에 맞는 네비게이션과 레이아웃으로 유연하게 전환되게 구현하세요.
+
+### [출력 규칙]
+- 인사말이나 사족 없이 1번부터 바로 시작하세요.
+- 뻔한 회색 배경 + 흰 박스 + 원색 파랑 버튼 조합이 나오지 않도록, 서비스 성격에 맞는 독창적이고 다채로운 팔레트와 레이아웃을 과감하게 선택하세요.</pre>
+      </section>
+
+      <section class="prompt-card">
+        <div class="card-header">
+          <h2 class="card-title">프롬프트 3</h2>
+          <button type="button" class="copy-btn" data-target="prompt-3">복사하기</button>
         </div>
-      </div>
-    </div>
+        <pre id="prompt-3" class="prompt-body">당신은 시리즈 B 이상 성장 단계의 글로벌 테크 스타트업에서 프로덕트 디자인 시스템을 총괄한 Principal Product Designer이자 Staff Frontend Engineer입니다.
+현재 프로젝트(로컬)에 설치된 `impeccable` 스킬의 지침과 디자인 규칙을 먼저 읽고, **그 스킬의 기준과 시니어 디자이너의 감각을 자유롭게 결합해** 모바일 버전과 컴퓨터 화면을 모두 지원하는 단일 HTML 웹앱을 만들어 주세요.
+
+### [입력] (사용자 작성 영역)
+- 서비스 한 줄 정의: [1번 프롬프트의 1번 결과 붙여넣기]
+- 꼭 있어야 할 기능: [1번 프롬프트의 4번 기능 목록 붙여넣기]
+- 주로 쓸 기기: [휴대폰 / 컴퓨터 / 둘 다]
+
+### [진행 방식 & 설계 원칙]
+1. **로컬 스킬 우선 적용:** 현재 폴더에 설치된 `impeccable` 스킬 파일과 지침을 먼저 확인하고, 그 안에서 안내하는 원칙을 디자인의 출발점으로 삼으세요.
+2. **Context-Driven Adaptive UX (맥락 기반 유동적 UX):** 모든 입력에 똑같은 붕어빵 레이아웃(단순 카드 나열, 고정 4탭)을 복제하지 마세요. 도메인의 성격과 사용자 멘탈 모델에 맞춰 가장 적합한 내비게이션 패러다임(Split-Pane, Floating Dock, Spatial Canvas, Master-Detail, Command Palette 등)과 비주얼 아이덴티티를 자유롭게 결정하세요.
+3. **Progressive Disclosure & Hick's Law:** 한 화면에 많은 기능을 한꺼번에 쏟아붓지 말고, 현재 단계에서 가장 중요한 Core Action을 전면에 두고 부가 기능은 Contextual Drawer, Inline Expansion, Modal 등으로 자연스럽게 분산하세요.
+4. **Series B+ Craftsmanship:** 단순 MVP 수준의 평면 박스를 넘어 Layered Elevation, Surface Hierarchy, Hairline Borders, Modular Type Scale(`tabular-nums` 포함), 8pt Spatial Grid System, 그리고 Doherty Threshold를 고려한 마이크로 인터랙션(Spring/Cubic-bezier Easing, Active Press Feedback, Empty/Toast State)을 정교하게 구현하세요.
+5. **접근성 & 반응형:** WCAG AA 명도 대비, `:focus-visible`, Fitts's Law(모바일 터치 타깃 최소 44px)를 준수하며, PC와 모바일 각 기기에 맞는 레이아웃으로 유연하게 전환하세요.
+
+### [출력 순서]
+1. **적용한 UX 아키텍처 & 스킬 기준 요약** (스킬의 어떤 방향을 참고해, 이 서비스 맥락에 맞는 레이아웃 패러다임과 톤앤매너를 어떻게 결정했는지 3줄 이내)
+2. **바로 실행 가능한 HTML 코드**
+   - 파일 하나만 열어도 바로 동작하는 단일 HTML 코드(HTML + CSS + JavaScript 포함)를 코드블록으로 생성하세요.
+   - 디자인 토큰은 CSS Custom Properties(`:root`)로 체계화하고, 상태 변화·데이터 연동·동적 전환 같은 핵심 인터랙션이 실제로 매끄럽게 작동하게 작성하세요.
+
+### [출력 규칙]
+- 인사말이나 사족 없이 1번부터 바로 시작하세요.
+- 로컬 `impeccable` 스킬 파일을 찾을 수 없는 환경이라면, 그 사실만 먼저 알려 주세요.</pre>
+      </section>
+    </main>
   </div>
 
   <script>
-    let availMinutes = 90;
-    let examDays = 14;
-    let totalStudiedMinutes = 870; // 14.5시간 기본 누적
-    let totalCompletedCount = 12;
-    let activePartialId = null;
+    (function () {
+      var buttons = document.querySelectorAll('.copy-btn');
 
-    let tasks = [
-      { id: 1, title: "영어 단어 Day 12 암기", minutes: 30, priority: "high", done: false, memo: "" },
-      { id: 2, title: "자격증 기출 3회 오답노트", minutes: 50, priority: "high", done: false, memo: "24번 문제 해설부터" },
-      { id: 3, title: "리스닝 쉐도잉 1지문", minutes: 35, priority: "normal", done: false, memo: "" },
-      { id: 4, title: "심화 이론 챕터 5 읽기", minutes: 45, priority: "low", done: false, memo: "" }
-    ];
-
-    function showToast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      setTimeout(() => el.classList.remove("show"), 2200);
-    }
-
-    function switchTab(tab, btn) {
-      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
-      document.getElementById("screen-" + tab).classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      render();
-    }
-
-    function updateAvailTime(val) {
-      availMinutes = Number(val);
-      document.getElementById("availLabel").textContent = availMinutes + "분";
-      render();
-    }
-
-    function splitTasksByTime() {
-      const today = [];
-      const backlog = [];
-      let used = 0;
-
-      for (const t of tasks) {
-        if (t.done) {
-          today.push(t);
-          continue;
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
         }
-        if (used + t.minutes <= availMinutes || today.filter(x => !x.done).length === 0) {
-          today.push(t);
-          used += t.minutes;
-        } else {
-          backlog.push(t);
-        }
-      }
-      return { today, backlog, used };
-    }
-
-    function render() {
-      const { today, backlog, used } = splitTasksByTime();
-
-      document.getElementById("todayCount").textContent = today.length;
-      document.getElementById("todayTotalMin").textContent = used + "분 배정";
-      document.getElementById("backlogCount").textContent = backlog.length;
-
-      // 여유도 계산
-      const remainingTotal = tasks.filter(t => !t.done).reduce((a, b) => a + b.minutes, 0);
-      const capacity = examDays * availMinutes;
-      const pill = document.getElementById("marginPill");
-      const ddayBtn = document.getElementById("ddayBtn");
-
-      if (remainingTotal <= capacity * 0.85) {
-        pill.className = "margin-pill margin-good";
-        pill.textContent = "시험 전 완주 가능";
-        ddayBtn.textContent = `시험 D-${examDays} · 여유`;
-      } else {
-        pill.className = "margin-pill margin-warn";
-        pill.textContent = "핵심 위주 압축 권장";
-        ddayBtn.textContent = `시험 D-${examDays} · 빠듯함`;
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            ok ? resolve() : reject(new Error('Copy command failed'));
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
       }
 
-      // 오늘 목록 렌더링
-      const todayEl = document.getElementById("todayList");
-      todayEl.innerHTML = today.length ? "" : `<p class="sub-text">오늘 배정된 공부가 없습니다.</p>`;
-      today.forEach(t => todayEl.appendChild(createTaskCard(t, false)));
+      buttons.forEach(function (btn) {
+        var timer = null;
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var el = document.getElementById(targetId);
+          if (!el) return;
 
-      // 대기함 렌더링
-      const backlogEl = document.getElementById("backlogList");
-      backlogEl.innerHTML = backlog.length ? "" : `<p class="sub-text">대기함이 비어 있어요.</p>`;
-      backlog.forEach(t => backlogEl.appendChild(createTaskCard(t, true)));
-
-      // 리포트 업데이트
-      document.getElementById("statHours").textContent = (totalStudiedMinutes / 60).toFixed(1) + "시간";
-      document.getElementById("statDoneCount").textContent = totalCompletedCount + "개";
-    }
-
-    function createTaskCard(t, isBacklog) {
-      const div = document.createElement("div");
-      div.className = "task-item" + (t.done ? " done" : "");
-
-      const prioLabel = t.priority === "high" ? "핵심" : (t.priority === "normal" ? "보통" : "여유");
-      const prioClass = t.priority === "high" ? "tag tag-high" : "tag";
-
-      div.innerHTML = `
-        <div class="task-top">
-          <div>
-            <p class="task-name">${t.title}</p>
-            <div class="task-meta" style="margin-top:4px;">
-              <span class="${prioClass}">${prioLabel}</span>
-              <span>예상 ${t.minutes}분</span>
-            </div>
-          </div>
-        </div>
-        ${t.memo ? `<div class="memo-box">중단 메모: ${t.memo}</div>` : ""}
-        <div class="task-actions">
-          ${!t.done ? `
-            <button class="btn btn-soft btn-sm" onclick="completeTask(${t.id})">완료</button>
-            <button class="btn btn-outline btn-sm" onclick="openPartial(${t.id})">부분 완료</button>
-          ` : `<span class="sub-text">완료됨</span>`}
-          ${isBacklog ? `<button class="btn btn-outline btn-sm" onclick="pullToToday(${t.id})">오늘로 당기기</button>` : ""}
-        </div>
-      `;
-      return div;
-    }
-
-    function completeTask(id) {
-      const t = tasks.find(x => x.id === id);
-      if (!t) return;
-      t.done = true;
-      totalStudiedMinutes += t.minutes;
-      totalCompletedCount += 1;
-      showToast(`"${t.title}" 완료! 누적 시간이 쌓였어요.`);
-      render();
-    }
-
-    function openPartial(id) {
-      activePartialId = id;
-      const t = tasks.find(x => x.id === id);
-      document.getElementById("partialTaskTitle").textContent = `${t.title} (남은 ${t.minutes}분)`;
-      document.getElementById("partialDoneMin").value = Math.min(25, t.minutes - 5 > 0 ? 25 : t.minutes);
-      document.getElementById("partialMemo").value = t.memo || "";
-      document.getElementById("partialModal").classList.add("open");
-    }
-
-    function savePartial() {
-      const doneMin = Number(document.getElementById("partialDoneMin").value);
-      const memo = document.getElementById("partialMemo").value.trim();
-      const t = tasks.find(x => x.id === activePartialId);
-      if (!t || doneMin <= 0) return;
-
-      totalStudiedMinutes += Math.min(doneMin, t.minutes);
-      t.minutes = Math.max(5, t.minutes - doneMin);
-      if (memo) t.memo = memo;
-
-      closeModal("partialModal");
-      showToast(`${doneMin}분 완료, ${t.minutes}분 남음으로 이월했어요.`);
-      render();
-    }
-
-    function rolloverUnfinished() {
-      const unfinished = tasks.filter(t => !t.done);
-      if (!unfinished.length) {
-        showToast("오늘 공부를 모두 끝냈어요!");
-        return;
-      }
-      showToast(`미완료 ${unfinished.length}건을 내일 첫 순서로 이월했어요.`);
-    }
-
-    function activateRestMode() {
-      availMinutes = Math.max(30, Math.round((availMinutes * 0.5) / 15) * 15);
-      document.getElementById("availSlider").value = availMinutes;
-      document.getElementById("availLabel").textContent = availMinutes + "분";
-      showToast("야근·휴식 모드: 오늘 분량을 절반으로 줄였어요.");
-      render();
-    }
-
-    function crammingOptimize() {
-      const order = { high: 0, normal: 1, low: 2 };
-      tasks.sort((a, b) => order[a.priority] - order[b.priority]);
-      showToast("시험 효율이 높은 핵심 항목부터 앞으로 배치했어요.");
-      render();
-    }
-
-    function pullToToday(id) {
-      const idx = tasks.findIndex(x => x.id === id);
-      if (idx > -1) {
-        const [item] = tasks.splice(idx, 1);
-        tasks.unshift(item);
-        showToast("오늘 첫 번째 순서로 당겨왔어요.");
-        render();
-      }
-    }
-
-    function addTask() {
-      const title = document.getElementById("newTitle").value.trim();
-      const minutes = Number(document.getElementById("newMinutes").value) || 30;
-      const priority = document.getElementById("newPriority").value;
-      if (!title) {
-        showToast("공부할 내용을 입력해 주세요.");
-        return;
-      }
-      tasks.push({ id: Date.now(), title, minutes, priority, done: false, memo: "" });
-      document.getElementById("newTitle").value = "";
-      showToast("추가 완료! 가용 시간에 맞춰 자동 배치했어요.");
-      switchTab("today", document.querySelectorAll(".nav-btn")[0]);
-    }
-
-    function openExamModal() {
-      document.getElementById("examDaysInput").value = examDays;
-      document.getElementById("examModal").classList.add("open");
-    }
-
-    function saveExamDays() {
-      examDays = Math.max(1, Number(document.getElementById("examDaysInput").value) || 14);
-      closeModal("examModal");
-      render();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
-    }
-
-    render();
+          var text = el.textContent;
+          copyText(text).then(function () {
+            btn.textContent = '복사됨';
+            btn.classList.add('copied');
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.textContent = '복사하기';
+              btn.classList.remove('copied');
+            }, 1800);
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
