@@ -877,6 +877,73 @@ python-dotenv==1.0.1</div>
           </ul>
         </div>
       </article>
+
+      <!-- 챕터 5 -->
+      <article class="chapter">
+        <span class="chapter-badge">챕터 5</span>
+        <h2>AI에게 원하는 결과를 얻는 생각의 순서와 기본 틀</h2>
+        <p>AI에게 질문할 때 무작정 길게 쓰거나 단어 몇 개만 던지면, 내 의도와 다른 엉뚱한 대답이 나오기 쉽습니다. 말을 꺼내기 전에 머릿속으로 아래 4단계 순서대로 먼저 정리해 보세요.</p>
+
+        <ol>
+          <li><strong>상황과 목표 먼저 정하기:</strong> 지금 내가 무엇을 만들고 있으며, 이 대답을 어디에 쓸 것인가요?</li>
+          <li><strong>결과물을 볼 사람 떠올리기:</strong> 이 결과를 읽을 사람이 초보자인가요, 전문가인가요? 어떤 말투와 수준이 필요한가요?</li>
+          <li><strong>하지 말아야 할 것과 기준 정하기:</strong> 빼야 할 내용이나 꼭 지켜야 할 조건(길이, 언어, 형식 등)은 무엇인가요?</li>
+          <li><strong>원하는 모양 미리 그려보기:</strong> 표로 받을지, 단계별 목록으로 받을지, 바로 복사할 코드로 받을지 정합니다.</li>
+        </ol>
+
+        <h3>구글·앤트로픽(Anthropic)·OpenAI가 공통으로 권장하는 프롬프트 기본 틀</h3>
+        <p>주요 AI 기업들이 공통으로 안내하는 좋은 질문 구조는 아래 4가지 요소로 나뉩니다.</p>
+        <ul>
+          <li><strong>역할(Role):</strong> AI가 어떤 전문가의 시선으로 답할지 정합니다.</li>
+          <li><strong>맥락(Context):</strong> 현재 상황과 작업 목적, 참고할 정보를 알려줍니다.</li>
+          <li><strong>구체적 지시(Task) &amp; 제약(Constraints):</strong> 해야 할 일과 피해야 할 조건을 명확히 나눕니다.</li>
+          <li><strong>출력 형식(Output Format) &amp; 예시(Examples):</strong> 원하는 결과물의 구조와 참고할 짧은 예시를 줍니다.</li>
+        </ul>
+
+        <div class="sub-prompt-box" style="margin: 20px 0 24px;">
+          <div class="sub-prompt-header">
+            <h3 class="sub-prompt-title" style="margin: 0;">복사해서 바로 쓰는 4칸 기본 템플릿</h3>
+            <button type="button" class="copy-btn" data-target="prompt-template">복사</button>
+          </div>
+          <pre id="prompt-template" class="prompt-body">### 역할
+당신은 [원하는 전문가 역할, 예: 10년 차 서비스 기획자]입니다.
+
+### 맥락
+나는 현재 [내가 만들고 있는 서비스나 상황]을 준비하고 있습니다. 결과물은 [읽을 대상]이 볼 예정입니다.
+
+### 구체적 지시 &amp; 제약
+- 해야 할 일: [AI가 해 주길 바라는 핵심 작업]
+- 피해야 할 것: [어려운 전문 용어 금지, 인사말 생략 등 지키길 바라는 조건]
+
+### 출력 형식 &amp; 예시
+- [표 / 번호 목록 / HTML 코드 등 원하는 모양]으로 작성해 주세요.
+- 참고 예시: [원하는 느낌의 짧은 예시 1줄]</pre>
+        </div>
+
+        <h3>실전 적용 예시 (Before / After)</h3>
+        <p><strong>막연한 요청 (Before):</strong><br>
+        <span class="inline-code">"내 웹앱 소개 문구 좀 써줘."</span></p>
+
+        <p><strong>생각의 순서를 거친 요청 (After):</strong></p>
+        <div class="code-block">### 역할
+당신은 IT 서비스의 첫인상을 만드는 카피라이터입니다.
+
+### 맥락
+자취생이 냉장고 재료를 적으면 오늘 해 먹을 반찬을 알려주는 웹앱을 만들었습니다. 처음 방문한 20~30대 직장인이 3초 만에 이해하고 눌러보고 싶게 만들어야 합니다.
+
+### 구체적 지시 &amp; 제약
+- 해야 할 일: 웹앱 첫 화면 맨 위에 들어갈 제목 1줄과 설명 1줄을 써 주세요.
+- 피해야 할 것: '혁신적인', '최적화된' 같은 뻔한 광고 단어와 영어 약어는 쓰지 마세요.
+
+### 출력 형식 &amp; 예시
+- 제목과 설명을 짝지어 3가지 버전으로 보여주세요.
+- 참고 예시: 제목 "냉장고 속 재료로 10분 집밥" / 설명 "버리기 아까운 재료만 골라 오늘 반찬을 추천해 드려요."</div>
+
+        <div class="analogy-box">
+          <div class="analogy-title">[쉬운 비유] 신입 디자이너나 외주 작업자에게 업무 요청서 넘기기</div>
+          <p>"예쁘게 만들어 주세요"라고만 말하면 작업자도 막막해서 엉뚱한 시안을 가져옵니다. 반대로 "누가 볼 것이고, 어떤 느낌은 빼고, 가로세로 크기는 얼마로 맞춰 주세요"라고 업무 요청서를 적어 넘기면 한 번에 원하는 결과물이 나옵니다.</p>
+        </div>
+      </article>
     </section>
   </main>
 
