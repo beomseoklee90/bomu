@@ -3,855 +3,362 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>실전 프로덕트 빌더 프롬프트 치트시트 | 전체 흐름 및 상황별 가이드</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <title>12월 19일 바이브 코딩 모임 프롬프트</title>
   <style>
     :root {
-      --bg-page: #f8fafc;
-      --bg-surface: #ffffff;
-      --bg-subtle: #f1f5f9;
-      --bg-code: #0f172a;
-      --text-primary: #0f172a;
-      --text-secondary: #334155;
-      --text-muted: #64748b;
-      --border-color: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --accent: #1a73e8;
-      --accent-hover: #1557b0;
-      --accent-soft: #e8f0fe;
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --blank-bg: #fef08a;
-      --blank-text: #713f12;
-      --blank-border: #facc15;
-      --header-h: 64px;
-      --sidebar-w: 280px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.07);
+      --bg: #ffffff;
+      --surface: #f8fafc;
+      --border: #e2e8f0;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     body {
-      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.7;
-      font-size: 16px;
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic", "Segoe UI", sans-serif;
+      line-height: 1.65;
+      word-break: keep-all;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 상단 공통 내비게이션 바 */
-    .top-header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      height: var(--header-h);
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-color);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      z-index: 100;
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 56px 24px 88px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: var(--text-primary);
+    header {
+      margin-bottom: 48px;
     }
 
-    .brand-badge {
-      background-color: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 13px;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .brand-title {
-      font-size: 17px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .top-nav {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-    }
-
-    .top-nav a {
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 13.5px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 8px;
-      white-space: nowrap;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .top-nav a:hover {
-      background-color: var(--bg-subtle);
-      color: var(--accent);
-    }
-
-    .top-nav a.active {
-      background-color: var(--accent-soft);
-      color: var(--accent);
+    h1 {
+      font-size: 2rem;
       font-weight: 700;
-    }
-
-    .mobile-menu-btn {
-      display: none;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 7px 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-primary);
-      cursor: pointer;
-    }
-
-    /* 좌측 공통 사이드바 + 본문 레이아웃 */
-    .layout {
-      display: flex;
-      padding-top: var(--header-h);
-      min-height: 100vh;
-    }
-
-    .sidebar {
-      width: var(--sidebar-w);
-      background-color: var(--bg-surface);
-      border-right: 1px solid var(--border-color);
-      position: fixed;
-      top: var(--header-h);
-      bottom: 0;
-      left: 0;
-      overflow-y: auto;
-      padding: 24px 16px 40px;
-      z-index: 90;
-    }
-
-    .sidebar-section-label {
-      font-size: 11.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      padding: 0 12px;
-      margin-bottom: 10px;
-    }
-
-    .sidebar-nav {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 28px;
-    }
-
-    .sidebar-nav a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 8px;
-      text-decoration: none;
-      color: var(--text-secondary);
-      font-size: 14px;
-      font-weight: 600;
-      transition: background-color 0.15s, color 0.15s;
-    }
-
-    .sidebar-nav a:hover {
-      background-color: var(--bg-subtle);
-      color: var(--text-primary);
-    }
-
-    .sidebar-nav a.active {
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .step-num {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      background-color: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 12px;
-      font-weight: 800;
-      flex-shrink: 0;
-    }
-
-    .sidebar-nav a.active .step-num {
-      background-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .toc-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      border-left: 2px solid var(--border-color);
-      margin-left: 12px;
-      padding-left: 12px;
-    }
-
-    .toc-list a {
-      display: block;
-      padding: 6px 8px;
-      font-size: 13px;
-      color: var(--text-muted);
-      text-decoration: none;
-      border-radius: 6px;
-      line-height: 1.4;
-    }
-
-    .toc-list a:hover {
-      color: var(--accent);
-      background-color: var(--bg-subtle);
-    }
-
-    /* 메인 콘텐츠 영역 */
-    .main-content {
-      margin-left: var(--sidebar-w);
-      flex: 1;
-      max-width: 1040px;
-      padding: 44px 48px 96px;
-    }
-
-    .hero-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 16px;
-      padding: 36px 40px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 36px;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-
-    .hero-card h1 {
-      font-size: 32px;
-      font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.025em;
       line-height: 1.3;
       margin-bottom: 24px;
-      color: var(--text-primary);
+      color: var(--text-main);
     }
 
-    /* 이중 설명 구조 박스 (핵심 요약 + 상세 설명) */
-    .dual-explain {
+    .steps {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 8px;
-    }
-
-    .summary-box {
-      background-color: var(--accent-soft);
-      border-left: 4px solid var(--accent);
-      padding: 16px 20px;
-      border-radius: 0 10px 10px 0;
-    }
-
-    .summary-label {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.04em;
-      margin-bottom: 4px;
-    }
-
-    .summary-box p {
-      font-size: 15.5px;
-      font-weight: 700;
-      color: var(--text-primary);
-      line-height: 1.6;
-    }
-
-    .detail-box {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      padding: 20px 24px;
-      border-radius: 10px;
-    }
-
-    .detail-label {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text-secondary);
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
-    }
-
-    .detail-box p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-      word-break: keep-all;
-    }
-
-    /* 섹션 타이틀 */
-    .section-block {
-      margin-bottom: 44px;
-    }
-
-    .section-header {
-      margin-bottom: 20px;
-    }
-
-    .section-header h2 {
-      font-size: 23px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
-    }
-
-    .section-header p {
-      font-size: 15px;
-      color: var(--text-muted);
-    }
-
-    /* 사용법 3단계 배너 */
-    .howto-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .howto-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
+      gap: 12px;
+      padding: 22px 24px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
     }
 
-    .howto-step {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      background-color: var(--accent-soft);
-      padding: 3px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    .howto-card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .howto-card p {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.65;
-    }
-
-    .blank-sample {
-      background-color: var(--blank-bg);
-      color: var(--blank-text);
-      border: 1px solid var(--blank-border);
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 4px;
-      font-size: 13.5px;
-    }
-
-    /* 상황별 진단 바로가기 그리드 */
-    .situation-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .situation-card {
+    .step-item {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 24px;
-      text-decoration: none;
-      color: inherit;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.98rem;
+      color: var(--text-main);
     }
 
-    .situation-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow-md);
-    }
-
-    .situation-tag {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 800;
-      color: #b45309;
-      background-color: #fef3c7;
-      padding: 4px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-      align-self: flex-start;
-    }
-
-    .situation-card h3 {
-      font-size: 17px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      color: var(--text-primary);
-      line-height: 1.45;
-    }
-
-    .situation-card p {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-      line-height: 1.65;
-    }
-
-    .situation-cta {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* 6개 분야 연결 흐름 타임라인 */
-    .flow-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .flow-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 14px;
-      padding: 26px 28px;
-      box-shadow: var(--shadow-sm);
-      display: grid;
-      grid-template-columns: 72px 1fr auto;
-      gap: 22px;
-      align-items: start;
-    }
-
-    .flow-num {
-      width: 60px;
-      height: 60px;
-      border-radius: 14px;
-      background-color: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      flex-direction: column;
+    .step-badge {
+      flex-shrink: 0;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background-color: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 2px;
     }
 
-    .flow-num span {
-      font-size: 10px;
-      letter-spacing: 0.06em;
-    }
-
-    .flow-body h3 {
-      font-size: 19px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .flow-body p {
-      font-size: 14.5px;
-      color: var(--text-secondary);
-      line-height: 1.7;
-      margin-bottom: 12px;
-    }
-
-    .flow-io {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 13px;
-    }
-
-    .io-pill {
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      color: var(--text-secondary);
-      padding: 4px 10px;
-      border-radius: 6px;
+    .step-item code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: var(--accent);
       font-weight: 600;
     }
 
-    .io-pill strong {
-      color: var(--text-primary);
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
     }
 
-    .flow-btn {
-      display: inline-flex;
+    .prompt-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background-color: var(--bg);
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .card-header {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface);
+    }
+
+    .card-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      appearance: none;
+      border: 1px solid var(--accent);
       background-color: var(--accent);
       color: #ffffff;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 700;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 16px;
       border-radius: 8px;
-      white-space: nowrap;
-      transition: background-color 0.15s;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+      min-width: 88px;
+      text-align: center;
     }
 
-    .flow-btn:hover {
+    .copy-btn:hover {
       background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-    /* 하단 다음 페이지 네비게이션 */
-    .page-footer-nav {
-      margin-top: 48px;
-      padding-top: 28px;
-      border-top: 1px solid var(--border-color);
-      display: flex;
-      justify-content: flex-end;
+    .copy-btn:active {
+      transform: scale(0.98);
     }
 
-    .next-page-card {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-end;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      padding: 18px 24px;
-      text-decoration: none;
-      color: var(--text-primary);
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s;
-    }
-
-    .next-page-card:hover {
+    .copy-btn.copied {
+      background-color: var(--accent-soft);
+      color: var(--accent);
       border-color: var(--accent);
     }
 
-    .next-page-card small {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    .prompt-body {
+      padding: 24px;
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--text-main);
+      white-space: pre-wrap;
+      word-break: break-word;
+      background-color: var(--bg);
     }
 
-    .next-page-card strong {
-      font-size: 16px;
-      color: var(--accent);
-    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 36px 16px 64px;
+      }
 
-    @media (max-width: 1024px) {
-      .top-nav { display: none; }
-      .mobile-menu-btn { display: inline-block; }
-      .sidebar {
-        transform: translateX(-100%);
-        transition: transform 0.2s ease;
-        box-shadow: var(--shadow-md);
+      h1 {
+        font-size: 1.55rem;
+        margin-bottom: 20px;
       }
-      .sidebar.open { transform: translateX(0); }
-      .main-content {
-        margin-left: 0;
-        padding: 28px 20px 80px;
+
+      .steps {
+        padding: 18px 16px;
       }
-      .howto-grid, .situation-grid {
-        grid-template-columns: 1fr;
+
+      .step-item {
+        font-size: 0.93rem;
+        gap: 10px;
       }
-      .flow-card {
-        grid-template-columns: 1fr;
+
+      .card-header {
+        padding: 14px 16px;
+      }
+
+      .card-title {
+        font-size: 1.02rem;
+      }
+
+      .copy-btn {
+        padding: 7px 14px;
+        font-size: 0.86rem;
+        min-width: 80px;
+      }
+
+      .prompt-body {
+        padding: 18px 16px;
+        font-size: 0.91rem;
       }
     }
   </style>
 </head>
 <body>
+  <div class="container">
+    <header>
+      <h1>12월 19일 바이브 코딩 모임 프롬프트</h1>
+      <ol class="steps">
+        <li class="step-item">
+          <span class="step-badge">1단계</span>
+          <span>1번 프롬프트의 <code>[입력]</code> 3줄을 채워 AI에 보내 기능 목록을 정리합니다.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">2단계</span>
+          <span>1번에서 나온 결과를 2번 프롬프트의 <code>[입력]</code>에 붙여넣어 AI에 보냅니다.</span>
+        </li>
+        <li class="step-item">
+          <span class="step-badge">3단계</span>
+          <span>2번에서 나온 HTML 코드를 복사해 저장하고 브라우저로 열어 결과물을 확인합니다.</span>
+        </li>
+      </ol>
+    </header>
 
-  <!-- 상단 공통 내비게이션 바 -->
-  <header class="top-header">
-    <a href="index.html" class="brand">
-      <span class="brand-badge">PROMPT ARCH</span>
-      <span class="brand-title">실전 프로덕트 빌더 프롬프트 치트시트</span>
-    </a>
-    <nav class="top-nav" aria-label="상단 메뉴">
-      <a href="index.html" class="active">전체 가이드</a>
-      <a href="01_planning.html">1. 기획</a>
-      <a href="02_pdm.html">2. PdM</a>
-      <a href="03_marketing.html">3. 마케팅</a>
-      <a href="04_development.html">4. 개발</a>
-      <a href="05_testing.html">5. 테스트</a>
-      <a href="06_quality_security.html">6. 품질·보안</a>
-    </nav>
-    <button type="button" class="mobile-menu-btn" onclick="toggleSidebar()">메뉴 ☰</button>
-  </header>
-
-  <div class="layout">
-    <!-- 좌측 공통 내비게이션 바 -->
-    <aside class="sidebar" id="sidebar" aria-label="좌측 메뉴">
-      <div class="sidebar-section-label">6단계 프로덕트 파이프라인</div>
-      <ul class="sidebar-nav">
-        <li><a href="index.html" class="active"><span class="step-num">홈</span>전체 흐름 및 상황별 가이드</a></li>
-        <li><a href="01_planning.html"><span class="step-num">01</span>기획 (아이디어·MVP·플로우)</a></li>
-        <li><a href="02_pdm.html"><span class="step-num">02</span>PdM (우선순위·PRD·정책)</a></li>
-        <li><a href="03_marketing.html"><span class="step-num">03</span>마케팅 (페르소나·카피·홍보)</a></li>
-        <li><a href="04_development.html"><span class="step-num">04</span>개발 (스택·구현·안전 수정)</a></li>
-        <li><a href="05_testing.html"><span class="step-num">05</span>테스트 (QA·경계값·출시 점검)</a></li>
-        <li><a href="06_quality_security.html"><span class="step-num">06</span>품질 및 보안 취약점 진단</a></li>
-      </ul>
-
-      <div class="sidebar-section-label">이 페이지 목차</div>
-      <ul class="toc-list">
-        <li><a href="#intro">설계 철학 및 핵심 안내</a></li>
-        <li><a href="#howto">3초 실전 사용법</a></li>
-        <li><a href="#situation">내 상황별 바로가기 진단표</a></li>
-        <li><a href="#pipeline">6개 분야 산출물 연결 구조</a></li>
-      </ul>
-    </aside>
-
-    <!-- 본문 -->
-    <main class="main-content">
-      <section class="hero-card" id="intro">
-        <span class="eyebrow">Human-in-the-Loop Production Prompt Kit</span>
-        <h1>복사해서 [빈칸]만 채우면 상용 결과물이 나오는<br>6개 분야 실전 프롬프트 아키텍처</h1>
-
-        <div class="dual-explain">
-          <div class="summary-box">
-            <span class="summary-label">[핵심 요약]</span>
-            <p>아이디어 기획부터 명세화, 마케팅, 코드 구현, QA 테스트, 보안 점검까지 프로덕트 제작의 전 과정에서 사람이 직접 ChatGPT·Claude·Gemini·Cursor 채팅창에 붙여넣어 즉시 실무 산출물을 뽑아내는 복사·붙여넣기 전용 치트시트입니다.</p>
-          </div>
-          <div class="detail-box">
-            <span class="detail-label">[상세 설명]</span>
-            <p>많은 비전공 입문자와 초기 빌더들이 머릿속에 떠오른 아이디어만 가지고 곧바로 AI 채팅창에 "이런 앱 만들어줘"라고 한 줄로 지시하는 상황에서 출발합니다. 이렇게 앞단의 기준이 비어 있는 상태에서 무작정 코드를 생성하거나 홍보글을 요청하면, AI는 빈틈을 임의의 추측으로 메우면서 원치 않는 기능을 덕지덕지 붙이거나 수정할 때마다 기존 코드를 망가뜨리는 실패를 반복하게 됩니다. 따라서 성공적인 프로덕트 완성을 위해서는 인간 빌더가 각 단계에서 반드시 확정해야 할 의사결정 기준과 제약 조건을 명확히 쥐여주고, 앞 단계에서 확정된 산출물을 다음 단계의 입력값으로 이어 붙이는 체계적인 지시문이 필요합니다. 본 문서는 6개 핵심 실무 분야별로 출력 통제 장치가 내장된 총 27개의 검증된 프롬프트를 수록하고 있어, 현재 본인이 막혀 있는 단계의 프롬프트를 열어 노란색 빈칸만 채우면 시행착오 없이 다음 단계로 즉시 넘어갈 수 있습니다.</p>
-          </div>
+    <main>
+      <section class="prompt-card">
+        <div class="card-header">
+          <h2 class="card-title">프롬프트 1</h2>
+          <button type="button" class="copy-btn" data-target="prompt-1">복사하기</button>
         </div>
+        <pre id="prompt-1" class="prompt-body">당신은 10년 차 수석 프로덕트 기획자입니다.
+비전공자 사용자의 짧은 아이디어를 받아, 실제 시장에서 팔리고 쓰이는 서비스 구조로 구체화해 **초보자도 한눈에 이해할 수 있는 쉬운 말**로 정리해 주세요.
+
+### [입력] (사용자 작성 영역)
+- 만들고 싶은 서비스/게임: [한 줄로 입력]
+- 가장 먼저 쓸 사람: [누가 쓸지 입력]
+- 지금 겪는 가장 큰 불편함: [기존 방식의 답답한 점 입력]
+
+### [내부 분석 기준 - 전문가 모드로 판단할 것]
+1. **적극 수용:** 개인용 앱이든 스타트업 앱이든, 누가 봐도 절대 안 팔릴 만한 경우가 아니라면 사용자가 낸 아이디어를 모두 살려서 발전시키세요.
+2. **구현 난이도 제외:** 코딩이나 개발 난이도는 AI가 해결하므로 따지지 말고, 오직 **고객이 실제로 쓰고 돈을 낼 가치가 있는지**만 기준으로 판단하세요.
+3. **쉬운 번역:** 전문적인 기획 개념은 결과물에 쓸 때 어려운 용어 대신 **일상어와 구체적인 상황 묘사**로 풀어서 쓰세요.
+
+### [출력 순서] (위에서 아래로 깔끔하게 작성)
+1. **한 줄 핵심 정의**
+   - [대상]이 [불편한 상황]일 때, [우리 서비스]를 써서 [얻는 확실한 변화]를 한 문장으로 정의하세요.
+
+2. **기존 방식 vs 우리 서비스 (표)**
+   - 열: `지금 쓰는 방식` | `시간·노력이 새는 지점` | `우리 서비스로 바뀌는 점` (핵심 3가지)
+
+3. **첫 접속부터 가치를 느끼는 순서 (1~5단계)**
+   - 사용자가 들어와서 어떤 버튼을 누르고, 어느 순간에 "아, 이래서 쓰는구나!" 느끼는지 순서대로 적으세요.
+
+4. **만들 기능 목록**
+   - **사용자 요청 및 핵심 기능:** 입력한 아이디어와 불편함 해결에 필요한 기능들을 제한 없이 모두 정리하고, 각 기능이 왜 필요한지 한 줄로 붙이세요.
+   - **매력을 더하는 추가 아이디어 (최대 2개):** 더 잘 팔리게 만들 수 있는 아이디어를 이유와 함께 따로 구분해 제안하세요.
+
+5. **출시 전 확인할 현실 위험 2가지**
+   - 이 서비스가 안 팔리거나 외면받을 수 있는 가장 큰 이유와, 오늘 바로 확인해 볼 수 있는 현실적인 행동 1가지를 짝지어 쓰세요.
+
+### [출력 규칙]
+- 인사말, 서론, 마무리 응원 없이 1번부터 바로 시작하세요.
+- 영어 약어나 난해한 전문 용어 대신 누구나 아는 쉬운 말만 쓰세요.</pre>
       </section>
 
-      <!-- 사용법 3단계 -->
-      <section class="section-block" id="howto">
-        <div class="section-header">
-          <h2>이 치트시트를 200% 활용하는 3단계 사용법</h2>
-          <p>추상적인 프롬프트 이론을 공부할 필요 없이 아래 순서대로 채팅창에 바로 투입하세요.</p>
+      <section class="prompt-card">
+        <div class="card-header">
+          <h2 class="card-title">프롬프트 2</h2>
+          <button type="button" class="copy-btn" data-target="prompt-2">복사하기</button>
         </div>
-        <div class="howto-grid">
-          <div class="howto-card">
-            <span class="howto-step">STEP 1 · 프롬프트 선택</span>
-            <h3>내 상황에 맞는 프롬프트 열기</h3>
-            <p>6개 분야 중 지금 막혀 있는 단계의 프롬프트를 찾으세요. 무엇을 적을지 막막할 때는 각 카드 하단의 <strong>'빈칸 작성 실전 예시'</strong>를 펼쳐 참고할 수 있습니다.</p>
-          </div>
-          <div class="howto-card">
-            <span class="howto-step">STEP 2 · 화면 직접 입력 &amp; 복사</span>
-            <h3><span class="blank-sample">[노란색 빈칸]</span> 클릭해 바로 입력 후 복사</h3>
-            <p>브라우저 화면에서 노란색 빈칸을 클릭해 내 프로젝트 내용을 바로 타이핑하세요(입력 완료 시 연한 초록색으로 표시). 그 상태로 우측 상단 <strong>'원클릭 프롬프트 복사'</strong>를 눌러 채팅창에 붙여넣으면 됩니다.</p>
-          </div>
-          <div class="howto-card">
-            <span class="howto-step">STEP 3 · 산출물 연결</span>
-            <h3>확정된 결과를 다음 단계에 투입</h3>
-            <p>AI가 출력한 핵심 기능, 명세서(PRD), 에러 원인 분석 결과를 메모장에 저장해 두고 다음 분야 프롬프트의 배경 빈칸에 그대로 붙여넣으면 맥락 유실이 사라집니다.</p>
-          </div>
-        </div>
+        <pre id="prompt-2" class="prompt-body">당신은 상용 앱을 다수 출시한 시니어 UI/UX 디자이너이자 프론트엔드 개발자입니다.
+앞 단계의 기능 목록을 받아, **사용자가 설명서 없이도 바로 쓸 수 있는 상용 앱 수준의 화면**을 설계하고, 마지막에 **브라우저에서 바로 실행해 볼 수 있는 단일 HTML 파일**까지 생성해 주세요.
+
+### [입력] (사용자 작성 영역)
+- 서비스 한 줄 정의: [1번 프롬프트의 1번 결과 붙여넣기]
+- 꼭 있어야 할 기능: [1번 프롬프트의 4번 기능 목록 붙여넣기]
+- 주로 쓸 기기: [휴대폰 / 컴퓨터 / 둘 다]
+
+### [내부 설계 기준 - 전문가 모드로 판단할 것]
+1. **시각적 위계와 인지 부하 최소화:** 한 화면에 시선이 분산되지 않도록 여백, 정보 개수, 주요 버튼의 강조 수준을 전문 디자이너 기준으로 설계하세요.
+2. **상용 앱 기본기:** 촌스러운 기본 레이아웃을 피하고, 실제 인기 앱처럼 안정적인 색상 대비(배경/포인트/강조), 글자 크기 비율, 버튼 둥글기를 구체적인 수치로 잡으세요.
+3. **쉬운 번역:** '와이어프레임', '시각적 위계' 같은 말 대신 **'위에서 아래로 보이는 순서'**, **'눈에 띄는 규칙'** 같은 직관적인 표현으로 설명하세요.
+
+### [출력 순서] (위에서 아래로 깔끔하게 작성)
+1. **필요한 화면 목록 (최대 4개)**
+   - 화면 이름과 그 화면에서 사용자가 하는 일을 한 줄씩 정리하세요.
+
+2. **메인 화면 배치 순서 (위에서 아래로)**
+   - `맨 위(제목/메뉴)` → `가운데(핵심 기능)` → `맨 아래(주요 버튼/이동)` 순서로 무엇이 들어가는지 한눈에 보이게 적으세요.
+
+3. **깔끔해 보이는 디자인 기준**
+   - **전체 분위기:** 서비스 성격에 맞는 단어 2개 (예: 깔끔한, 신뢰감 있는)
+   - **색상 조합 3가지:** 배경색 / 주요 버튼색 / 보조 색상을 **쉬운 색 이름 + 색상 코드(#코드)**로 함께 적으세요.
+   - **보기 편한 규칙:** 한 화면에 넣을 최대 정보 개수, 제목·본문 글자 크기 차이, 버튼 둥글기를 구체적인 숫자로 정하세요.
+
+4. **바로 실행 가능한 HTML 코드**
+   - 위 1~3번의 화면 배치와 디자인 기준(색상, 여백, 글자 크기, 버튼 둥글기)을 모두 반영해, **파일 하나만 열어도 바로 동작하는 단일 HTML 코드**(HTML + CSS + JavaScript 포함)를 코드블록으로 생성하세요.
+   - 외부 설치 없이 브라우저에서 즉시 열려야 하며, 버튼 클릭이나 입력 같은 핵심 동작이 실제로 작동하도록 작성하세요.
+
+### [출력 규칙]
+- 인사말이나 사족 없이 1번부터 바로 시작하세요.
+- 화려한 장식보다 실제 출시된 인기 앱처럼 정돈된 느낌을 기준으로 잡으세요.</pre>
       </section>
-
-      <!-- 현재 내 상황에 맞는 페이지 바로가기 가이드 -->
-      <section class="section-block" id="situation">
-        <div class="section-header">
-          <h2>현재 내 상황에 맞는 페이지 바로가기 가이드</h2>
-          <p>처음부터 순서대로 진행해도 좋고, 지금 당장 내 프로젝트가 멈춰 서 있는 지점부터 바로 진입해도 됩니다.</p>
-        </div>
-        <div class="situation-grid">
-          <a href="01_planning.html" class="situation-card">
-            <div>
-              <span class="situation-tag">상황 A · 아이디어는 있는데 막막함</span>
-              <h3>"만들고 싶은 건 있는데, 기능이 자꾸 불어나고 첫 화면부터 뭘 넣어야 할지 모르겠어요."</h3>
-              <p>머릿속 구상을 한 줄 문제 정의로 압축하고, 첫 출시에 꼭 필요한 필수 핵심 기능과 유저의 화면 이동 경로를 확정해야 할 시점입니다.</p>
-            </div>
-            <span class="situation-cta">→ [1. 기획] 프롬프트 바로가기</span>
-          </a>
-
-          <a href="02_pdm.html" class="situation-card">
-            <div>
-              <span class="situation-tag">상황 B · 개발 지시가 자꾸 산으로 감</span>
-              <h3>"AI에게 화면을 만들어 달라고 하면 제가 생각한 동작과 전혀 다르게 제멋대로 구현해요."</h3>
-              <p>기능 이름만 던져주고 세부 동작 규칙과 예외 처리를 정의하지 않았기 때문입니다. 개발 투입 전 화면·기능 명세서(PRD)와 정책 기준표를 먼저 확정해야 합니다.</p>
-            </div>
-            <span class="situation-cta">→ [2. PdM] 프롬프트 바로가기</span>
-          </a>
-
-          <a href="03_marketing.html" class="situation-card">
-            <div>
-              <span class="situation-tag">상황 C · 유저 모집과 홍보가 막막함</span>
-              <h3>"서비스는 얼추 만들었는데 랜딩페이지에 뭐라고 써야 할지, 어디서 첫 유저를 모을지 막막해요."</h3>
-              <p>기능 자랑 대신 타깃 고객의 진짜 고통을 찌르는 핵심 소구점을 뽑아내고, 전환율 높은 랜딩 카피와 커뮤니티별 베타 테스터 모집글을 작성해야 합니다.</p>
-            </div>
-            <span class="situation-cta">→ [3. 마케팅] 프롬프트 바로가기</span>
-          </a>
-
-          <a href="04_development.html" class="situation-card">
-            <div>
-              <span class="situation-tag">상황 D · 코드 구현 및 수정 시 기존 기능 파괴</span>
-              <h3>"새 기능을 추가하거나 버그 하나를 고쳐 달라고 했더니 멀쩡하던 기존 코드까지 다 망가졌어요."</h3>
-              <p>초기 폴더 구조를 잡고, 단일 기능 단위로 쪼개 지시하며, 기존 코드 임의 변경 및 생략을 원천 차단하는 방어 제약 프롬프트로 개발을 통제해야 합니다.</p>
-            </div>
-            <span class="situation-cta">→ [4. 개발] 프롬프트 바로가기</span>
-          </a>
-
-          <a href="05_testing.html" class="situation-card">
-            <div>
-              <span class="situation-tag">상황 E · 출시 직전 버그와 장애가 불안함</span>
-              <h3>"제 컴퓨터에서는 잘 돌아가는데 실제 유저가 이상한 값을 넣거나 배포 후 먹통이 될까 봐 무서워요."</h3>
-              <p>핵심 시나리오 수동 QA 체크리스트, 비정상 입력·경계값 공격 테스트, 자동화 테스트 코드, 배포 직전 최종 점검표로 치명적 결함을 사전 차단해야 합니다.</p>
-            </div>
-            <span class="situation-cta">→ [5. 테스트] 프롬프트 바로가기</span>
-          </a>
-
-          <a href="06_quality_security.html" class="situation-card">
-            <div>
-              <span class="situation-tag">상황 F · 보안 사고 및 스파게티 코드 우려</span>
-              <h3>"AI가 짜준 코드를 그대로 쓰다 API 키가 털리거나, 파일 하나가 1,000줄이 넘어 손대기 겁나요."</h3>
-              <p>API 키·권한 우회 등 보안 취약점을 정밀 진단하고, 동작 변경 없이 스파게티 코드를 안전하게 모듈화하며, 누락된 에러 핸들링과 병목을 잡아야 합니다.</p>
-            </div>
-            <span class="situation-cta">→ [6. 품질·보안] 프롬프트 바로가기</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- 전체 6개 분야의 연결 흐름 안내 -->
-      <section class="section-block" id="pipeline">
-        <div class="section-header">
-          <h2>전체 6개 분야의 산출물 연결 흐름</h2>
-          <p>앞 단계의 결과물이 다음 단계의 가장 강력한 입력 재료가 됩니다. 각 단계가 무엇을 확정하고 무엇을 넘겨주는지 확인하세요.</p>
-        </div>
-        <div class="flow-list">
-          <div class="flow-card">
-            <div class="flow-num"><span>STAGE</span>01</div>
-            <div class="flow-body">
-              <h3>[1. 기획] 아이디어 구체화 · MVP 선별 · 유저 플로우</h3>
-              <p>막연한 상상을 '누구의 어떤 문제를 어떻게 해결하는가'로 좁히고, 첫 출시에 반드시 들어갈 필수 핵심 기능과 사용자의 시작~완료 화면 동선을 확정합니다.</p>
-              <div class="flow-io">
-                <span class="io-pill"><strong>입력:</strong> 머릿속 한 줄 아이디어</span>
-                <span class="io-pill"><strong>확정 산출물:</strong> 핵심 가치 정의서, 필수 핵심 기능 목록, 화면별 유저 플로우 → 2·3단계로 전달</span>
-              </div>
-            </div>
-            <a href="01_planning.html" class="flow-btn">1단계 열기</a>
-          </div>
-
-          <div class="flow-card">
-            <div class="flow-num"><span>STAGE</span>02</div>
-            <div class="flow-body">
-              <h3>[2. PdM] 우선순위 로드맵 · 화면 명세서(PRD) · 정책 및 예외 정의</h3>
-              <p>기획에서 뽑은 MVP 기능을 개발 순서대로 정렬하고, 각 화면의 버튼·입력값·상태 변화·예외 처리 규칙을 문서화하여 AI나 개발자가 오해할 여지를 없앱니다.</p>
-              <div class="flow-io">
-                <span class="io-pill"><strong>입력:</strong> MVP 기능 목록 & 유저 플로우</span>
-                <span class="io-pill"><strong>확정 산출물:</strong> 릴리즈 로드맵, 상세 PRD, 예외 정책표, 데이터 항목표 → 4·5단계로 전달</span>
-              </div>
-            </div>
-            <a href="02_pdm.html" class="flow-btn">2단계 열기</a>
-          </div>
-
-          <div class="flow-card">
-            <div class="flow-num"><span>STAGE</span>03</div>
-            <div class="flow-body">
-              <h3>[3. 마케팅] 타깃 페르소나 · 랜딩페이지 카피 · 초기 테스터 모집</h3>
-              <p>개발과 병행하거나 출시 직전에 우리 서비스를 가장 절실히 찾을 초기 고객군을 정의하고, 가입 전환을 일으키는 랜딩 문구와 채널별 홍보글을 완성합니다.</p>
-              <div class="flow-io">
-                <span class="io-pill"><strong>입력:</strong> 문제 정의 & MVP 핵심 혜택</span>
-                <span class="io-pill"><strong>확정 산출물:</strong> 핵심 소구점, 랜딩 섹션별 카피, 커뮤니티 모집글, 초기 유저 온보딩 문구</span>
-              </div>
-            </div>
-            <a href="03_marketing.html" class="flow-btn">3단계 열기</a>
-          </div>
-
-          <div class="flow-card">
-            <div class="flow-num"><span>STAGE</span>04</div>
-            <div class="flow-body">
-              <h3>[4. 개발] 웹앱·게임 1기능 사이클 · MVP 디자인 및 전체 리뉴얼</h3>
-              <p>프로젝트 유형(웹앱·게임)에 맞춰 첫 뼈대를 세우고 한 번에 기능 1개씩 안전하게 추가·수정·수리하며, 기능 파손 없이 MVP 컨셉 디자인부터 디자인 스킬 기반 전체 UI/UX 리뉴얼까지 결과 리포트로 확인하며 완성합니다.</p>
-              <div class="flow-io">
-                <span class="io-pill"><strong>입력:</strong> 기능 설명서(PRD) &amp; 현재 프로젝트</span>
-                <span class="io-pill"><strong>확정 산출물:</strong> 1기능 단위 구현·수리 코드, MVP 및 리뉴얼 UI 코드, 비전공자용 결과 리포트 → 5·6단계로 전달</span>
-              </div>
-            </div>
-            <a href="04_development.html" class="flow-btn">4단계 열기</a>
-          </div>
-
-          <div class="flow-card">
-            <div class="flow-num"><span>STAGE</span>05</div>
-            <div class="flow-body">
-              <h3>[5. 테스트] 수동 QA 체크리스트 · 비정상 경계값 검증 · 출시 최종 점검</h3>
-              <p>구현된 기능이 정상 경로뿐 아니라 빈 값, 중복 클릭, 권한 없는 접근 등 가혹한 조건에서도 버티는지 검증하고 배포 직전 누락 항목을 최종 확인합니다.</p>
-              <div class="flow-io">
-                <span class="io-pill"><strong>입력:</strong> PRD 정책표 & 구현된 화면/코드</span>
-                <span class="io-pill"><strong>확정 산출물:</strong> 수동 QA 시트, 경계값 테스트 케이스 및 테스트 코드, 배포 Go/No-Go 점검표</span>
-              </div>
-            </div>
-            <a href="05_testing.html" class="flow-btn">5단계 열기</a>
-          </div>
-
-          <div class="flow-card">
-            <div class="flow-num"><span>STAGE</span>06</div>
-            <div class="flow-body">
-              <h3>[6. 소스코드 품질 및 취약점 확인] 보안 진단 · 리팩토링 · 에러 및 성능 점검</h3>
-              <p>실제 유저 유입과 유지보수에 대비해 API 키 노출·인증 허점을 차단하고, 비대해진 스파게티 코드를 안전하게 정리하며, 통신 장애 대응과 속도 병목을 해결합니다.</p>
-              <div class="flow-io">
-                <span class="io-pill"><strong>입력:</strong> 동작 검증이 끝난 소스코드</span>
-                <span class="io-pill"><strong>확정 산출물:</strong> 보안 패치 코드, 모듈화 리팩토링 코드, 예외 방어 및 성능 최적화 코드</span>
-              </div>
-            </div>
-            <a href="06_quality_security.html" class="flow-btn">6단계 열기</a>
-          </div>
-        </div>
-      </section>
-
-      <div class="page-footer-nav">
-        <a href="01_planning.html" class="next-page-card">
-          <small>다음 단계로 이동</small>
-          <strong>01. 기획 실전 프롬프트 →</strong>
-        </a>
-      </div>
     </main>
   </div>
 
   <script>
-    function toggleSidebar() {
-      var sb = document.getElementById('sidebar');
-      sb.classList.toggle('open');
-    }
+    (function () {
+      var buttons = document.querySelectorAll('.copy-btn');
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text);
+        }
+        return new Promise(function (resolve, reject) {
+          var textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.left = '-9999px';
+          textarea.style.top = '0';
+          document.body.appendChild(textarea);
+          textarea.focus();
+          textarea.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(textarea);
+            ok ? resolve() : reject(new Error('Copy command failed'));
+          } catch (err) {
+            document.body.removeChild(textarea);
+            reject(err);
+          }
+        });
+      }
+
+      buttons.forEach(function (btn) {
+        var timer = null;
+        btn.addEventListener('click', function () {
+          var targetId = btn.getAttribute('data-target');
+          var el = document.getElementById(targetId);
+          if (!el) return;
+
+          var text = el.textContent;
+          copyText(text).then(function () {
+            btn.textContent = '복사됨';
+            btn.classList.add('copied');
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () {
+              btn.textContent = '복사하기';
+              btn.classList.remove('copied');
+            }, 1800);
+          });
+        });
+      });
+    })();
   </script>
 </body>
 </html>
