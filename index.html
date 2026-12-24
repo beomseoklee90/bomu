@@ -402,7 +402,10 @@
       color: var(--text-main);
     }
 
+    .chapter a { color: var(--accent); text-underline-offset: 3px; }
     @media (max-width: 640px) {
+      .nav-inner { flex-wrap: wrap; }
+      .nav-tabs { flex-shrink: 0; }
       .nav-inner {
         padding: 12px 16px;
       }
@@ -458,6 +461,7 @@
       <div class="nav-tabs" role="tablist">
         <button type="button" class="nav-tab active" data-tab="practice" role="tab" aria-selected="true">실습</button>
         <button type="button" class="nav-tab" data-tab="theory" role="tab" aria-selected="false">이론</button>
+        <button type="button" class="nav-tab" data-tab="methodology" role="tab" aria-selected="false">방법론</button>
       </div>
     </div>
   </nav>
@@ -945,6 +949,35 @@ python-dotenv==1.0.1</div>
         </div>
       </article>
     </section>
+    <section id="tab-methodology" class="tab-panel" role="tabpanel">
+      <header class="page-header"><h1>방법론: 1인 사업가의 바이브 코딩</h1><p>아이디어를 실제 제품으로 만들고, AI와 함께 지속적으로 발전시키는 업무 방식입니다. 아래 내용은 공식 단일 표준이 아니라 실제 도구의 권장 관행을 바탕으로 정리한 실전 가이드입니다.</p></header>
+      <article class="chapter"><span class="chapter-badge">01 · 시작</span><h2>무엇을 만들지 정하고 AI에게 요청하기</h2>
+      <p>바이브 코딩은 자연어로 원하는 결과를 설명하고 AI에게 코드 작성을 맡기는 방식입니다. 프로젝트 파일을 읽고 수정할 수 있는 코딩 AI를 사용하면 기존 제품도 계속 발전시킬 수 있습니다.</p>
+      <p>사업가의 역할은 고객의 문제를 찾고, 제품의 방향을 정하고, AI가 만든 결과가 목적에 맞는지 판단하는 것입니다.</p>
+      <div class="analogy-box"><div class="analogy-title">예시: 자기계발 앱</div><p>퇴근 후 공부를 미루는 사람을 위해 오늘의 목표를 등록하고 완료 여부를 확인하는 앱을 만들고 싶다고 AI에게 설명합니다.</p></div></article>
+      <article class="chapter"><span class="chapter-badge">02 · 구현 방식 선택</span><h2>즉흥적으로 만들거나 문서를 먼저 만들기</h2>
+      <h3>A. 즉흥형 — 결과를 보면서 아이디어 발전시키기</h3><p>아직 원하는 모습이 명확하지 않거나 작은 기능을 추가할 때 사용합니다.</p><ol><li>AI에게 원하는 기능을 말합니다.</li><li>AI가 만든 화면이나 기능을 직접 사용합니다.</li><li>마음에 들지 않는 부분을 설명하고 수정합니다.</li></ol>
+      <div class="analogy-box"><p>“오늘의 목표를 등록하는 화면을 만들어 줘.” → 화면 확인 → “완료하면 축하 메시지도 보여 줘.”</p></div>
+      <h3>B. 문서 기반 — 정해진 기능을 계획적으로 구현하기</h3><p>여러 기능이 서로 연결되거나 원하는 제품의 모습이 명확하다면, 먼저 AI와 기획서 또는 기능 명세서를 작성합니다. 기능 명세서는 각 기능이 어떤 상황에서 어떻게 작동해야 하는지 적은 문서입니다.</p><ol><li>제품의 목적과 필요한 기능을 문서로 정리합니다.</li><li>AI에게 문서를 읽고 구현 순서를 정하도록 요청합니다.</li><li>전체 구현을 맡기거나 기능별로 구현을 요청합니다.</li><li>완성된 기능을 문서와 비교해 확인합니다.</li></ol>
+      <p><strong>두 방식은 자유롭게 섞어도 됩니다.</strong> 즉흥적으로 만든 화면을 기획 문서에 반영할 수도 있고, 문서대로 구현하다가 새로운 아이디어를 바로 추가할 수도 있습니다.</p></article>
+      <article class="chapter"><span class="chapter-badge">03 · 정보 축적</span><h2>AI와 결정한 내용을 파일로 남기기</h2>
+      <p>기능이 늘어나면 이전 대화에서 정한 규칙과 결정 사항도 늘어납니다. 새 대화를 시작한 AI가 이전 대화를 모두 알고 있다고 가정하면 기존 기능을 잘못 수정할 수 있습니다.</p><p>이를 해결하기 위해 프로젝트 폴더에 MD 파일을 저장합니다. MD는 Markdown이라는 간단한 텍스트 문서 형식입니다. 제목과 목록을 쉽게 작성할 수 있으며 사람과 AI 모두 읽고 수정할 수 있습니다.</p>
+      <div class="table-wrap"><table><thead><tr><th>용도</th><th>파일 예시</th><th>저장할 내용</th></tr></thead><tbody>
+      <tr><td>제품 지식</td><td>PRODUCT.md</td><td>고객, 문제, 제품 목적</td></tr><tr><td>기능 명세</td><td>FEATURES.md</td><td>기능과 동작 조건</td></tr><tr><td>디자인</td><td>DESIGN.md</td><td>화면 구성과 디자인 기준</td></tr><tr><td>업무 목록</td><td>TASKS.md</td><td>앞으로 할 일과 완료 조건</td></tr><tr><td>작업 현황</td><td>PROGRESS.md</td><td>완료한 일과 남은 일</td></tr><tr><td>의사결정</td><td>DECISIONS.md</td><td>결정 사항과 이유</td></tr><tr><td>변경 이력</td><td>CHANGELOG.md</td><td>제품에 반영된 변경 사항</td></tr><tr><td>AI 업무 규칙</td><td>AGENTS.md</td><td>참조할 문서와 지켜야 할 규칙</td></tr></tbody></table></div>
+      <p>처음부터 모두 만들 필요는 없습니다. 필요한 정보가 생길 때 파일을 추가합니다. AGENTS.md는 Codex 등 지원 도구가 인식하는 규칙 파일이며, 나머지 이름은 예시입니다. 일반 MD 파일은 AI에게 읽도록 지시하거나 규칙 파일에 참조 경로를 적어야 합니다.</p>
+      <h3>MD 파일을 AI와의 인터페이스로 사용하는 순서</h3><ol><li>AI와 기능을 논의하고 결정된 내용을 FEATURES.md에 저장하도록 요청합니다.</li><li>직접 문서를 읽고 잘못된 부분을 수정합니다.</li><li>새 대화에서 AI에게 해당 문서를 읽고 기능을 구현하도록 요청합니다.</li><li>구현과 검증이 끝나면 작업 현황과 변경된 명세를 갱신합니다.</li></ol>
+      <p>이렇게 하면 MD 파일은 정보 창고, 업무 지시서, 공통 의사소통 수단, 대화 밖의 기억 장치가 됩니다. 비밀번호와 API 키는 이런 문서에 기록하지 않습니다.</p></article>
+      <article class="chapter"><span class="chapter-badge">04 · 업무 위임</span><h2>반복 업무를 AI에게 맡기기</h2><p>제품이 커지면 기획, 디자인, 구현, 테스트처럼 반복되는 업무가 생깁니다. 이때 파일을 읽고 도구를 사용해 작업을 수행하는 AI를 에이전트라고 부릅니다.</p><h3>C. 에이전트 기반 — 역할과 업무 절차를 정해 위임하기</h3><ol><li>공통 제품 문서와 업무 규칙을 준비합니다.</li><li>기획, 디자인, 개발 등 필요한 역할과 결과물의 기준을 정합니다.</li><li>반복되는 업무 절차는 지원 도구의 SKILL.md 같은 재사용 가능한 지시서로 저장합니다.</li><li>AI에게 필요한 역할의 업무를 맡기고 결과를 확인합니다.</li><li>다음 작업자가 이어받을 수 있도록 문서와 현황을 갱신합니다.</li></ol><p>여러 AI를 반드시 동시에 실행할 필요는 없습니다. 하나의 AI에 역할을 바꿔 요청해도 됩니다. A와 B는 구현 요청 방식이고, C는 업무를 조직하는 방식이므로 함께 사용할 수 있습니다.</p></article>
+      <article class="chapter"><span class="chapter-badge">05 · 출시와 개선</span><h2>완성된 제품을 확인하고 다음 기능으로 넘어가기</h2><ol><li>고객처럼 직접 사용하며 원하는 기능이 작동하는지 확인합니다.</li><li>AI에게 자동 테스트와 오류 검사를 요청합니다. 결제, 개인정보, 접근 권한은 별도로 검증합니다.</li><li>변경 내용을 Git에 기록합니다. Git은 이전 버전을 보관하고 필요할 때 되돌릴 수 있는 도구입니다.</li><li>검증된 제품을 인터넷에 공개하고 고객 반응을 확인합니다.</li><li>개선할 내용을 문서에 반영하고 즉흥형 또는 문서 기반 방식으로 다음 작업을 진행합니다.</li></ol><div class="analogy-box"><div class="analogy-title">전체 업무 흐름</div><p>아이디어 → 구현 방식 선택 → 결과 확인 → 필요한 지식 기록 → 반복 업무 위임 → 출시 및 고객 반응 확인 → 다음 개선</p></div></article>
+      <article class="chapter"><span class="chapter-badge">06 · 참고 사례</span><h2>실제 도구의 권장 관행과 연결하기</h2><p>아래 자료는 각각 앞에서 설명한 업무 방식의 참고 사례입니다. A·B·C라는 분류와 위 파일 구성은 이 가이드에서 교육용으로 정리한 것이며 각 기업의 공식 공통 표준은 아닙니다.</p>
+      <div class="table-wrap"><table><thead><tr><th>자료</th><th>참고할 관행</th></tr></thead><tbody>
+      <tr><td><a href="https://docs.replit.com/learn/foundations/vibe-coding-101">Replit — Vibe Coding 101</a></td><td>목표를 설명하고 구현 결과를 확인하며 반복 개선하기 (A)</td></tr>
+      <tr><td><a href="https://docs.lovable.dev/features/knowledge">Lovable — Knowledge</a></td><td>제품 요구사항과 프로젝트 지식을 유지하며 구현하기 (B)</td></tr>
+      <tr><td><a href="https://www.youtube.com/watch?v=0XNkUdzxiZI">Lazar Jovanovic — 전문 바이브 코딩 인터뷰</a></td><td>기획, 구현 계획, 디자인 지침, 작업 기록을 활용하는 실무 사례 (B)</td></tr>
+      <tr><td><a href="https://developers.openai.com/codex/guides/agents-md">OpenAI — AGENTS.md</a></td><td>프로젝트별 업무 규칙을 파일로 전달하기 (C)</td></tr>
+      <tr><td><a href="https://code.claude.com/docs/en/memory">Anthropic — Claude Code Memory</a></td><td>프로젝트 지침과 지속적인 맥락 관리 (C)</td></tr>
+      </tbody></table></div><p>핵심은 문서를 많이 만드는 것이 아니라, 제품의 방향과 중요한 결정이 사라지지 않도록 관리하면서 상황에 맞게 AI에게 일을 맡기는 것입니다.</p></article>
+    </section>
   </main>
 
   <script>
@@ -953,7 +986,8 @@ python-dotenv==1.0.1</div>
       var tabs = document.querySelectorAll('.nav-tab');
       var panels = {
         practice: document.getElementById('tab-practice'),
-        theory: document.getElementById('tab-theory')
+        theory: document.getElementById('tab-theory'),
+        methodology: document.getElementById('tab-methodology')
       };
 
       tabs.forEach(function (tab) {
